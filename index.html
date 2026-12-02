@@ -5900,7 +5900,7 @@ function renderTilawatList(){
 
     lBtn.style.cssText="margin:10px 6px";
 
-    lBtn.innerHTML='<div class="til-num" style="background:#2e7d32">۱</div>'+'<div class="til-info"><div class="til-name">دروس صوت و لحن استاد هاشمی</div></div>';
+    lBtn.innerHTML='<div class="tz-num"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="til-num" style="background:#2e7d32">۱</div></div>'+'<div class="til-info"><div class="til-name">دروس صوت و لحن استاد هاشمی</div></div>';
 
 lBtn.onclick=()=>openHashemiLessons();
 
@@ -5910,7 +5910,7 @@ lBtn.onclick=()=>openHashemiLessons();
     const olBtn=document.createElement("div");
     olBtn.className="til-card";
     olBtn.style.cssText="margin:10px 6px";
-    olBtn.innerHTML='<div class="til-num" style="background:#795548">🔒</div><div class="til-info"><div class="til-name">دروس آنلاین اختصاصی</div><div style="font-size:.75em;color:#999">صفحه اختصاصی سید منصور فاطمی</div></div>';
+    olBtn.innerHTML='<div class="tz-num"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="til-num" style="background:#795548">🔒</div></div><div class="til-info"><div class="til-name">دروس آنلاین اختصاصی</div><div style="font-size:.75em;color:#999">صفحه اختصاصی سید منصور فاطمی</div></div>';
     olBtn.onclick=()=>showOnlineLockScreen();
     el.appendChild(olBtn);
 
@@ -5930,7 +5930,7 @@ lBtn.onclick=()=>openHashemiLessons();
 
       const mIdx=['۱','۲','۳','۴','۵','۶','۷','۸'];
 
-      btn.innerHTML='<div class="til-num" style="background:'+m.c+'">'+mIdx[maqamIdx]+'</div>'+'<div class="til-info"><div class="til-name">مقام '+m.n+'</div></div>';
+      btn.innerHTML='<div class="tz-num"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="til-num" style="background:'+m.c+'">'+mIdx[maqamIdx]+'</div></div>'+'<div class="til-info"><div class="til-name">مقام '+m.n+'</div></div>';
 
 btn.onclick=()=>{ if(typeof Android!=="undefined"&&Android.openAsset){ Android.openAsset(m.u); } else { window.location.href=m.u; } };
 
@@ -5941,13 +5941,13 @@ btn.onclick=()=>{ if(typeof Android!=="undefined"&&Android.openAsset){ Android.o
     // اصطلاحات تخصصی — after maqam list
     var termsBtn=document.createElement("div"); termsBtn.className="til-card";
     termsBtn.style.cssText="margin:20px 6px 10px;border-right:3px solid #7B1FA2;cursor:pointer";
-    termsBtn.innerHTML='<div class="til-num" style="background:#7B1FA2">📚</div><div class="til-info"><div class="til-name">اصطلاحات تخصصی</div><div class="til-meta">واژه‌نامه مقامات و الحان</div></div><div class="til-arrow">›</div>';
+    termsBtn.innerHTML='<div class="tz-num"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="til-num" style="background:#7B1FA2">📚</div></div><div class="til-info"><div class="til-name">اصطلاحات تخصصی</div><div class="til-meta">واژه‌نامه مقامات و الحان</div></div><div class="til-arrow">›</div>';
     termsBtn.onclick=function(){openTermsPage()};
     el.appendChild(termsBtn);
     // جدول سلم موسیقی
     var diwanBtn=document.createElement("div"); diwanBtn.className="til-card";
     diwanBtn.style.cssText="margin:10px 6px;border-right:3px solid #1565C0;cursor:pointer";
-    diwanBtn.innerHTML='<div class="til-num" style="background:#1565C0">📖</div><div class="til-info"><div class="til-name">جدول کامل سُلم موسیقی عربی</div><div class="til-detail">تمام ۴۹ پرده/‌ربع‌پرده در دو اکتاو کامل</div></div>';
+    diwanBtn.innerHTML='<div class="tz-num"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="til-num" style="background:#1565C0">📖</div></div><div class="til-info"><div class="til-name">جدول کامل سُلم موسیقی عربی</div><div class="til-detail">تمام ۴۹ پرده/‌ربع‌پرده در دو اکتاو کامل</div></div>';
     diwanBtn.onclick=function(){ if(typeof Android!=="undefined"&&Android.openAsset){ Android.openAsset("_maqam_piano_demo/diwan_reference.html"); } else { window.location.href="_maqam_piano_demo/diwan_reference.html"; } };
     el.appendChild(diwanBtn);
 
@@ -7027,7 +7027,7 @@ function renderHashemiLessonsList(){
 
     d.style.setProperty('--qcolor','#00897B');
 
-    d.innerHTML='<div class="til-num" style="background:#00897B">'+l.num+'</div><div class="til-info"><div class="til-name">'+l.title+'</div><div class="til-meta">⏱ '+mm+':'+(ss<10?'0':'')+ss+' دقیقه</div></div><div class="til-arrow">&#8250;</div>';
+    d.innerHTML='<div class="tz-num"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="til-num" style="background:#00897B">'+l.num+'</div></div><div class="til-info"><div class="til-name">'+l.title+'</div><div class="til-meta">⏱ '+mm+':'+(ss<10?'0':'')+ss+' دقیقه</div></div><div class="til-arrow">&#8250;</div>';
 
     d.onclick=()=>openHashemiLessonPlayer(i);
 
@@ -10980,7 +10980,7 @@ function openOnlineLessonsList(){
     const badgeNum=['۱','۲','۳','۴','۵','۶','۷','۸','۹','۱۰'][idx]||String(idx+1);
     const dlId='ondl_'+idx;
     const prId='onpr_'+idx;
-    c.innerHTML='<div class="til-num" style="background:#795548">'+badgeNum+'</div><div class="til-info"><div class="til-name">'+les.name+'</div><div style="font-size:.75em;color:#999">'+les.date+' — '+les.phrases.length+' فراز</div><div class="til-dl-progress" id="'+prId+'"></div></div><button class="til-dl-btn" id="'+dlId+'" title="دانلود برای پخش آفلاین">⬇️</button>';
+    c.innerHTML='<div class="tz-num"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="til-num" style="background:#795548">'+badgeNum+'</div></div><div class="til-info"><div class="til-name">'+les.name+'</div><div style="font-size:.75em;color:#999">'+les.date+' — '+les.phrases.length+' فراز</div><div class="til-dl-progress" id="'+prId+'"></div></div><button class="til-dl-btn" id="'+dlId+'" title="دانلود برای پخش آفلاین">⬇️</button>';
     c.onclick=(e)=>{if(!e.target.closest('.til-dl-btn'))openOnlineLesson(idx);};
     el.appendChild(c);
     // setup download button
