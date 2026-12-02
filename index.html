@@ -684,6 +684,7 @@
 .tz-sh{position:relative;width:150px;margin:0 auto 6px}.tz-sh img{width:100%;display:block}.tz-sh .tz-disc{background:#1f2a24;color:#fff;font-weight:700;font-size:.78em;padding:8%}
 .tz-num{position:relative;width:72px;height:72px;flex-shrink:0;margin-left:-14px;z-index:2}.tz-num>img.sh-fr{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}.tz-num .til-num{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;margin:0;border-radius:50%;font-size:1.05em;filter:none;background:radial-gradient(circle at 38% 32%,#81c784,#388e3c 45%,#1b5e20 100%);box-shadow:0 2px 6px rgba(0,0,0,.3)}.tz-num .til-num::before,.tz-num .til-num::after{display:none}
 .tz-ban{width:56px;height:56px;margin-left:8px}.tz-ban .qari-avatar{font-size:.95em;background:#1f2a24!important}
+.tz-fr{position:relative;width:min(270px,92%);margin:2px auto 6px}.tz-fr img{display:block;width:100%}.tz-fr-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.55em;color:#1b5e20;line-height:1}.dark-mode .tz-fr-num{color:#1b5e20!important}
 
 
 .about-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:500;align-items:center;justify-content:center;padding:20px}
@@ -1757,7 +1758,7 @@ body:not(.dark-mode) .dm-toggle{color:#555}
 
       <div class="trans" id="tT"></div>
 
-      <div class="badge-row"><div class="badge-chain bleft"><div class="chain-line"></div><div class="chain-diamond"></div><div class="chain-line"></div><div class="chain-arr">&#9668;</div></div><div class="badge" id="fB"><span class="btext"></span></div><div class="badge-chain bright"><div class="chain-arr">&#9658;</div><div class="chain-line"></div><div class="chain-diamond"></div><div class="chain-line"></div></div></div>
+      <div class="tz-fr"><img src="tazhib/frame.png" alt=""><div class="tz-fr-num" id="fB"><span class="btext"></span></div></div>
 
       <div class="mr"><span class="tag" id="mT"></span><span class="tag" id="oT"></span></div>
 
@@ -7240,7 +7241,7 @@ function upd(autoPlay){
 
   document.getElementById("tT").textContent=f.tr||"";
 
-  document.getElementById("fB").querySelector(".btext").textContent="فراز "+f.n;
+  document.getElementById("fB").querySelector(".btext").textContent=f.n;
 
   const mqc=MCOLORS[f.m]||curQari.color;
 
