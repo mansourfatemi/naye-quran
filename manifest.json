@@ -4,8 +4,8 @@
   "description": "نوای قرآن — چند قاری",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#1a1a2e",
-  "theme_color": "#1a1a2e",
+  "background_color": "#fffdf7",
+  "theme_color": "#fffdf7",
   "orientation": "portrait",
   "icons": [
     {
