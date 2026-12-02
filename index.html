@@ -688,6 +688,8 @@
 .til-card{border:1px solid transparent!important;border-image:url("tazhib/cardframe.png") 300 / 34px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;padding:10px 14px 10px 10px!important;margin:12px 8px!important;background:#fffdf7!important}.til-card .tz-num{margin-left:0}.dark-mode .til-card{background:#151520!important}
 /* صفحهٔ مقامات منشاوی */
 .maqam-card{border:1px solid transparent!important;border-image:url("tazhib/cardframe.png") 300 / 34px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;background:#fffdf7!important;padding:12px 14px 12px 10px!important;margin:14px 6px!important}.maqam-card .tz-num{margin-left:6px}.maqam-card .tz-num .maqam-icon{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;margin:0;border-radius:50%;font-size:1em;box-shadow:0 1px 4px rgba(0,0,0,.3)}.maqam-name{color:#1b5e20!important}.maqam-count{background:#fdf9ec!important;color:#8a6a1f!important;border:1px solid #c9962b;border-radius:2px!important}.dark-mode .maqam-card{background:#151520!important}.dark-mode .maqam-name{color:#e0b453!important}.dark-mode .maqam-count{background:#1f2a24!important;color:#c9a84c!important}
+/* کارت معرفی استاد منشاوی */
+.maq-intro{background:#fffdf7!important;color:#333!important;border:1px solid transparent;border-image:url("tazhib/cardframe.png") 300 / 34px / 0 stretch;border-radius:0!important;padding:16px 22px 14px!important;margin:14px 6px 18px!important}.maq-intro .tz-num{margin:0 auto 6px}.maq-intro .tz-num .qari-avatar{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;font-size:1em;background:radial-gradient(circle at 38% 32%,#81c784,#388e3c 45%,#1b5e20 100%)}.maq-intro-title{color:#1b5e20}.maq-intro-text{color:#3a3a3a!important}.maq-intro-source{color:#8a6a1f!important}.dark-mode .maq-intro{background:#151520!important}.dark-mode .maq-intro-title{color:#e0b453!important}.dark-mode .maq-intro-text{color:#ccc!important}.dark-mode .maq-intro-source{color:#c9a84c!important}
 /* فهرست فرازها: قاب طلایی هر فراز + شمارهٔ شمسهای */
 .fi{border:1px solid transparent!important;border-image:url("tazhib/cardframe.png") 300 / 30px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;background:#fffdf7!important;padding:8px 12px 8px 10px!important;margin:10px 4px!important}.fi.act{background:#fbf1d6!important}.dark-mode .fi.act{background:#2a2a3c!important}.tz-num-s{width:56px;height:56px;margin-left:0}.tz-num-s .fn{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;font-size:.8em;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 /* کارتهای آواتاری (صفحهٔ اصلی و غیره): قاب طلایی 9-slice */
@@ -6748,7 +6750,7 @@ function renderMaqamatIntro(){
 
   // Intro section
 
-  el.innerHTML='<div class="maq-intro"><div class="maq-intro-img">📖</div><div class="maq-intro-title">'+MANSHAWY_MAQAMAT.intro.title+'</div><div class="maq-intro-text">'+MANSHAWY_MAQAMAT.intro.text+'</div><div class="maq-intro-source">'+MANSHAWY_MAQAMAT.intro.source+'</div></div>';
+  el.innerHTML='<div class="maq-intro"><div class="tz-num"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="qari-avatar">📖</div></div><div class="maq-intro-title">'+MANSHAWY_MAQAMAT.intro.title+'</div><div class="maq-intro-text">'+MANSHAWY_MAQAMAT.intro.text+'</div><div class="maq-intro-source">'+MANSHAWY_MAQAMAT.intro.source+'</div></div>';
 
   
 
