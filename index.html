@@ -1453,7 +1453,7 @@ body:not(.dark-mode) .dm-toggle{color:#555}
   <div class="sub" id="hSub">انتخاب قاری</div>
   <button class="dm-toggle" id="dmToggle" onclick="toggleDarkMode()" title="حالت شب / روز">🌙</button>
 </div>
-<script>(function(){var q=document.getElementById("qariListPage"),h=document.querySelector(".header");if(!q||!h)return;function f(){h.classList.toggle("tz-home",q.style.display!=="none");}f();new MutationObserver(f).observe(q,{attributes:true,attributeFilter:["style"]});})();</script>
+<script>document.addEventListener("DOMContentLoaded",function(){var q=document.getElementById("qariListPage"),h=document.querySelector(".header");if(!q||!h)return;function f(){h.classList.toggle("tz-home",q.style.display!=="none");}f();new MutationObserver(f).observe(q,{attributes:true,attributeFilter:["style"]});});</script>
 
 <div id="qariListPage">
 
