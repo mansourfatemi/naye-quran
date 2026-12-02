@@ -692,8 +692,6 @@
 .qari-card{border:1px solid transparent!important;border-image:url("tazhib/cardframe.png") 300 / 34px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;background:#fffdf7!important;padding:12px 16px 12px 12px!important;margin:20px 6px!important}
 /* هدر: قاب طلایی روی زمینهٔ سرمهای + عنوان طلایی */
 .header{border:1px solid transparent;border-image:url("tazhib/cardframe.png") 300 / 24px / 0 stretch;padding:14px 56px 12px!important;min-height:70px;box-sizing:border-box}.header h1{color:#e0b453;letter-spacing:.3px}.header .sub{color:#f3e9cf;opacity:.85}.back-btn{left:12px!important}.dm-toggle{right:12px!important;top:50%!important;transform:translateY(-50%)}.dark-mode .header h1{color:#e0b453!important}.dark-mode .header .sub{color:#d8d0b8!important}
-/* سرلوح فقط در صفحهٔ اصلی */
-.header.tz-home{border:none!important;border-image:none!important;padding:0!important;min-height:0;background-image:url("tazhib/headpiece.png");background-size:100% auto;background-repeat:no-repeat;background-position:center top}.header.tz-home::before{content:"";display:block;width:100%;aspect-ratio:1910/640}.header.tz-home h1{position:absolute;left:0;right:0;bottom:7%;margin:0;font-size:1.25em}.header.tz-home .sub{display:none}
 .tz-md{position:relative;width:132px;height:132px;margin:4px auto 2px}.tz-md img{display:block;width:100%;height:100%}.tz-md-in{position:absolute;inset:21.7%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.tz-md-num{font-weight:800;font-size:1.6em;color:#1b5e20;line-height:1}.tz-md-in #mT.tag{border:none!important;background:none!important;padding:0!important;font-size:.82em;font-weight:700;line-height:1.2}.mr{margin-top:2px}.dark-mode .tz-md-num{color:#9ccc9c!important}
 /* قاب طلایی تمامصفحه کارت فراز (9-slice) */
 .pc{border:1px solid transparent!important;border-image:url("tazhib/pageframe.png") 400 / 80px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;padding:34px 16px 14px!important;background:#fffdf7!important}.pc::before,.pc::after,.pc .corner{display:none!important}.fd{border:none!important;border-radius:0!important}.fd::before,.fd::after{display:none!important}
@@ -1453,7 +1451,6 @@ body:not(.dark-mode) .dm-toggle{color:#555}
   <div class="sub" id="hSub">انتخاب قاری</div>
   <button class="dm-toggle" id="dmToggle" onclick="toggleDarkMode()" title="حالت شب / روز">🌙</button>
 </div>
-<script>document.addEventListener("DOMContentLoaded",function(){var q=document.getElementById("qariListPage"),h=document.querySelector(".header");if(!q||!h)return;function f(){h.classList.toggle("tz-home",q.style.display!=="none");}f();new MutationObserver(f).observe(q,{attributes:true,attributeFilter:["style"]});});</script>
 
 <div id="qariListPage">
 
