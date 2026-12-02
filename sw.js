@@ -1,6 +1,6 @@
-const CACHE='mt-mq-v20261202114618';
+const CACHE='mt-mq-v20261202114924';
 
-const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./avatar_manshawy.jpg','./avatar_mostafa_ismail.jpg','./avatar_hashemi.jpg','./avatar_shahhat_anwar.jpg','./creator.jpg','./tazhib/shamsa.png','./tazhib/medal.png','./tazhib/cardframe.png','./tazhib/pageframe.png','./tazhib/div_R4_y.png','./tazhib/div_R4_yd.png','./tazhib/div_R6_y.png','./tazhib/div_R6_yd.png'];
+const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./avatar_manshawy.jpg','./avatar_mostafa_ismail.jpg','./avatar_hashemi.jpg','./avatar_shahhat_anwar.jpg','./creator.jpg','./tazhib/shamsa.png','./tazhib/medal.png','./tazhib/cardframe.png','./tazhib/pageframe.png','./tazhib/div_R6_y.png','./tazhib/div_R6_yd.png'];
 
 self.addEventListener('install',e=>{
 
