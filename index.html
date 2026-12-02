@@ -683,9 +683,9 @@
 .sh-av{position:relative;width:88px;height:88px;flex-shrink:0}.sh-av.sm{width:72px;height:72px}.sh-av>img.sh-fr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}.sh-av .qari-avatar{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;font-size:1.15em;overflow:hidden}
 .tz-sh{position:relative;width:150px;margin:0 auto 6px}.tz-sh img{width:100%;display:block}.tz-sh .tz-disc{background:#1f2a24;color:#fff;font-weight:700;font-size:.78em;padding:8%}
 .tz-num{position:relative;width:72px;height:72px;flex-shrink:0;margin-left:-14px;z-index:2}.tz-num>img.sh-fr{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}.tz-num .til-num{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;margin:0;border-radius:50%;font-size:1.05em;filter:none;background:radial-gradient(circle at 38% 32%,#81c784,#388e3c 45%,#1b5e20 100%);box-shadow:0 2px 6px rgba(0,0,0,.3)}.tz-num .til-num::before,.tz-num .til-num::after{display:none}
-.tz-ban{width:56px;height:56px;margin-left:8px}.tz-ban .qari-avatar{font-size:.95em;background:#1f2a24!important}
+.tz-ban{width:56px;height:56px;margin-left:8px}.tz-ban .qari-avatar{font-size:.95em;background:radial-gradient(circle at 38% 32%,#81c784,#388e3c 45%,#1b5e20 100%)!important}
 /* قاب طلایی تکتک کارتهای تلاوت (9-slice) */
-.til-card:not(.maqamat-btn){border:1px solid transparent!important;border-image:url("tazhib/cardframe.png") 300 / 34px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;padding:10px 14px 10px 10px!important;margin:12px 8px!important;background:#fffdf7!important}.til-card .tz-num{margin-left:0}.dark-mode .til-card:not(.maqamat-btn){background:#151520!important}
+.til-card{border:1px solid transparent!important;border-image:url("tazhib/cardframe.png") 300 / 34px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;padding:10px 14px 10px 10px!important;margin:12px 8px!important;background:#fffdf7!important}.til-card .tz-num{margin-left:0}.dark-mode .til-card{background:#151520!important}
 /* فهرست فرازها: قاب طلایی هر فراز + شمارهٔ شمسهای */
 .fi{border:1px solid transparent!important;border-image:url("tazhib/cardframe.png") 300 / 30px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;background:#fffdf7!important;padding:8px 12px 8px 10px!important;margin:10px 4px!important}.fi.act{background:#fbf1d6!important}.dark-mode .fi.act{background:#2a2a3c!important}.tz-num-s{width:56px;height:56px;margin-left:0}.tz-num-s .fn{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;font-size:.8em;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 /* کارتهای آواتاری (صفحهٔ اصلی و غیره): قاب طلایی 9-slice */
@@ -5877,17 +5877,15 @@ function renderTilawatList(){
 
     mBtn.className="til-card maqamat-btn";
 
-    mBtn.style.background="linear-gradient(135deg,#9C27B0,#E91E63)";
 
-    mBtn.style.color="#fff";
 
-    mBtn.style.marginBottom="15px";
+    mBtn.style.marginTop="22px";
 
-    mBtn.innerHTML='<div class="sh-av sm tz-ban"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="qari-avatar">📚</div></div><div class="til-info"><div class="til-name" style="color:#fff">آموزش مقامات استاد منشاوی</div><div class="til-meta" style="color:#fff9">۷ مقام · ۴۱ نمونه صوتی</div></div><div class="til-arrow" style="color:#fff">&#8250;</div>';
+    mBtn.innerHTML='<div class="sh-av sm tz-ban"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="qari-avatar">📚</div></div><div class="til-info"><div class="til-name" style="color:#1b5e20">آموزش مقامات استاد منشاوی</div><div class="til-meta" style="color:#8a6a1f">۷ مقام · ۴۱ نمونه صوتی</div></div><div class="til-arrow" style="color:#c9962b">&#8250;</div>';
 
     mBtn.onclick=()=>openManshawyMaqamat();
 
-    el.appendChild(mBtn);
+    Promise.resolve().then(()=>el.appendChild(mBtn)); // move to end of list after tilawat cards render
 
   }
 
