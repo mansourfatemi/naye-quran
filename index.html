@@ -682,6 +682,8 @@
 .tz-hero{position:relative;width:240px;max-width:70%;margin:4px auto 0}.tz-hero img{display:block;width:100%}.tz-disc{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;border-radius:50%;background:#fffdf7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7%}.tz-disc .t1{font-weight:800;font-size:1.05em;color:#1a1a2e;line-height:1.2}.tz-disc .t2{font-size:.62em;color:#888;margin-top:4px;line-height:1.4}.dark-mode .tz-disc{background:#1f2a24}.dark-mode .tz-disc .t1{color:#eee}.dark-mode .tz-disc .t2{color:#aaa}
 .sh-av{position:relative;width:88px;height:88px;flex-shrink:0}.sh-av.sm{width:72px;height:72px}.sh-av>img.sh-fr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}.sh-av .qari-avatar{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;font-size:1.15em;overflow:hidden}
 .tz-sh{position:relative;width:150px;margin:0 auto 6px}.tz-sh img{width:100%;display:block}.tz-sh .tz-disc{background:#1f2a24;color:#fff;font-weight:700;font-size:.78em;padding:8%}
+.tz-num{position:relative;width:72px;height:72px;flex-shrink:0;margin-left:-14px;z-index:2}.tz-num>img.sh-fr{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}.tz-num .til-num{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;margin:0;border-radius:50%;font-size:1.05em;filter:none;background:radial-gradient(circle at 38% 32%,#81c784,#388e3c 45%,#1b5e20 100%);box-shadow:0 2px 6px rgba(0,0,0,.3)}.tz-num .til-num::before,.tz-num .til-num::after{display:none}
+.tz-ban{width:56px;height:56px;margin-left:8px}.tz-ban .qari-avatar{font-size:.95em;background:#1f2a24!important}
 
 
 .about-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:500;align-items:center;justify-content:center;padding:20px}
@@ -1544,6 +1546,7 @@ body:not(.dark-mode) .dm-toggle{color:#555}
 <div id="tilawatListPage">
 
   <div id="tilCards"></div>
+  <div class="orn orn-gold" style="--src:url('tazhib/div_R6.png');width:220px;max-width:70%;height:45px;margin:14px auto 10px"></div>
 
 </div>
 
@@ -5870,7 +5873,7 @@ function renderTilawatList(){
 
     mBtn.style.marginBottom="15px";
 
-    mBtn.innerHTML='<div style="font-size:1.8em;margin-left:12px">📚</div><div class="til-info"><div class="til-name" style="color:#fff">آموزش مقامات استاد منشاوی</div><div class="til-meta" style="color:#fff9">۷ مقام · ۴۱ نمونه صوتی</div></div><div class="til-arrow" style="color:#fff">&#8250;</div>';
+    mBtn.innerHTML='<div class="sh-av sm tz-ban"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="qari-avatar">📚</div></div><div class="til-info"><div class="til-name" style="color:#fff">آموزش مقامات استاد منشاوی</div><div class="til-meta" style="color:#fff9">۷ مقام · ۴۱ نمونه صوتی</div></div><div class="til-arrow" style="color:#fff">&#8250;</div>';
 
     mBtn.onclick=()=>openManshawyMaqamat();
 
@@ -5963,7 +5966,7 @@ btn.onclick=()=>{ if(typeof Android!=="undefined"&&Android.openAsset){ Android.o
 
     d.className='til-card';
 
-    const _deco='<div class="til-deco"><div class="til-deco-line"></div><div class="til-deco-diamond"></div><div class="til-deco-line"></div></div>';d.innerHTML='<div class="til-num">'+(i+1)+'</div>'+_deco+'<div class="til-info"><div class="til-name">'+t.name+'</div><div class="til-meta">'+t.faraz.length+' فراز</div><div class="til-dl-progress" id="dlprog_'+curQari.id+'_'+t.id+'"></div></div>'+_deco+'<button class="til-dl-btn" id="dlbtn_'+curQari.id+'_'+t.id+'" title="دانلود">⬇️</button>'
+    const _deco='<div class="til-deco"><div class="til-deco-line"></div><div class="til-deco-diamond"></div><div class="til-deco-line"></div></div>';d.innerHTML='<div class="tz-num"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="til-num">'+(i+1)+'</div></div>'+_deco+'<div class="til-info"><div class="til-name">'+t.name+'</div><div class="til-meta">'+t.faraz.length+' فراز</div><div class="til-dl-progress" id="dlprog_'+curQari.id+'_'+t.id+'"></div></div>'+_deco+'<button class="til-dl-btn" id="dlbtn_'+curQari.id+'_'+t.id+'" title="دانلود">⬇️</button>'
 
     d.onclick=()=>openTilawat(i);el.appendChild(d);
 
