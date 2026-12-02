@@ -678,7 +678,7 @@
 
 .about-link{color:#888;font-size:.85em;text-decoration:underline;cursor:pointer}
 /* ---- تذهیب: شمسه + جداکنندهها (2026-12-02) ---- */
-.orn{display:block;margin:0 auto;background:#2e7d32;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}.orn.orn-gold{background:#c9962b}.orn-r3{--src:url("tazhib/div_R3.png");width:260px;max-width:85%;height:26px;margin:2px auto 8px}.dark-mode .orn{background:#5cb860}.dark-mode .orn.orn-gold{background:#e0b453}
+.orn{display:block;margin:0 auto;background:transparent center/contain no-repeat}.orn-r3{background-image:url("tazhib/div_R3_g.png");width:260px;max-width:85%;height:26px;margin:2px auto 8px}.orn-r4{background-image:url("tazhib/div_R4_y.png")}.orn-r6{background-image:url("tazhib/div_R6_y.png")}.dark-mode .orn-r3{background-image:url("tazhib/div_R3_gd.png")}.dark-mode .orn-r4{background-image:url("tazhib/div_R4_yd.png")}.dark-mode .orn-r6{background-image:url("tazhib/div_R6_yd.png")}
 .tz-hero{position:relative;width:240px;max-width:70%;margin:4px auto 0}.tz-hero img{display:block;width:100%}.tz-disc{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;border-radius:50%;background:#fffdf7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7%}.tz-disc .t1{font-weight:800;font-size:1.05em;color:#1a1a2e;line-height:1.2}.tz-disc .t2{font-size:.62em;color:#888;margin-top:4px;line-height:1.4}.dark-mode .tz-disc{background:#1f2a24}.dark-mode .tz-disc .t1{color:#eee}.dark-mode .tz-disc .t2{color:#aaa}
 .sh-av{position:relative;width:88px;height:88px;flex-shrink:0}.sh-av.sm{width:72px;height:72px}.sh-av>img.sh-fr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}.sh-av .qari-avatar{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;font-size:1.15em;overflow:hidden}
 .tz-sh{position:relative;width:150px;margin:0 auto 6px}.tz-sh img{width:100%;display:block}.tz-sh .tz-disc{background:#1f2a24;color:#fff;font-weight:700;font-size:.78em;padding:8%}
@@ -686,7 +686,7 @@
 .tz-ban{width:56px;height:56px;margin-left:8px}.tz-ban .qari-avatar{font-size:.95em;background:#1f2a24!important}
 .tz-fr{position:relative;width:min(270px,92%);margin:2px auto 6px}.tz-fr img{display:block;width:100%}.tz-fr-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.55em;color:#1b5e20;line-height:1}.dark-mode .tz-fr-num{color:#1b5e20!important}
 /* قاب طلایی تمامصفحه کارت فراز (9-slice) */
-.pc{border:1px solid transparent!important;border-image:url("tazhib/pageframe.png") 400 / 80px / 0 stretch;border-radius:0!important;box-shadow:none!important;padding:34px 16px 14px!important;background:#fffdf7!important}.pc::before,.pc::after,.pc .corner{display:none!important}.fd{border:none!important;border-radius:0!important}.fd::before,.fd::after{display:none!important}
+.pc{border:1px solid transparent!important;border-image:url("tazhib/pageframe.png") 400 / 80px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;padding:34px 16px 14px!important;background:#fffdf7!important}.pc::before,.pc::after,.pc .corner{display:none!important}.fd{border:none!important;border-radius:0!important}.fd::before,.fd::after{display:none!important}
 
 
 .about-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:500;align-items:center;justify-content:center;padding:20px}
@@ -1446,7 +1446,7 @@ body:not(.dark-mode) .dm-toggle{color:#555}
 
 
   <div id="qariCards"></div>
-  <div class="orn orn-gold" style="--src:url('tazhib/div_R4.png');width:280px;max-width:82%;height:48px;margin:14px auto"></div>
+  <div class="orn orn-r4" style="width:280px;max-width:82%;height:48px;margin:14px auto"></div>
 
   <div class="qari-card" style="border-right-color:#1a1a2e" onclick="curQari=null;openMaqamPage()">
 
@@ -1492,7 +1492,7 @@ body:not(.dark-mode) .dm-toggle{color:#555}
     <div class="qari-arrow">&#8250;</div>
 
   </div>
-<div class="orn orn-gold" style="--src:url('tazhib/div_R6.png');width:220px;max-width:70%;height:45px;margin:18px auto 0"></div>
+<div class="orn orn-r6" style="width:220px;max-width:70%;height:45px;margin:18px auto 0"></div>
 <div class="about-link-wrap"><a class="about-link" href="help.html">📖 راهنمای استفاده</a> &nbsp;|&nbsp; <a class="about-link" onclick="openAboutPage()">درباره سازنده</a> &nbsp;|&nbsp; <a class="about-link" onclick="openFeedback(false)">&#128172; نظر شما</a></div>
 
 </div>
@@ -1549,7 +1549,7 @@ body:not(.dark-mode) .dm-toggle{color:#555}
 <div id="tilawatListPage">
 
   <div id="tilCards"></div>
-  <div class="orn orn-gold" style="--src:url('tazhib/div_R6.png');width:220px;max-width:70%;height:45px;margin:14px auto 10px"></div>
+  <div class="orn orn-r6" style="width:220px;max-width:70%;height:45px;margin:14px auto 10px"></div>
 
 </div>
 
