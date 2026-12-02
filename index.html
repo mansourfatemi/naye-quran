@@ -691,6 +691,7 @@
 /* کارت معرفی استاد منشاوی */
 .maq-intro{background:#fffdf7!important;color:#333!important;border:1px solid transparent;border-image:url("tazhib/cardframe.png") 300 / 34px / 0 stretch;border-radius:0!important;padding:16px 22px 14px!important;margin:14px 6px 18px!important}.maq-intro .tz-num{margin:0 auto 6px}.maq-intro .tz-num .qari-avatar{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;font-size:1em;background:radial-gradient(circle at 38% 32%,#81c784,#388e3c 45%,#1b5e20 100%)}.maq-intro-title{color:#1b5e20}.maq-intro-text{color:#3a3a3a!important}.maq-intro-source{color:#8a6a1f!important}.maq-intro{cursor:pointer}.maq-intro-short{font-size:.9em;line-height:1.9;text-align:justify;color:#3a3a3a}.maq-intro-text{display:none;margin-top:6px}.maq-intro.open .maq-intro-text{display:block}.maq-intro-text h4{color:#1b5e20;font-size:.95em;margin:12px 0 4px;border-bottom:1px solid #c9962b;padding-bottom:3px}.maq-intro-text ul{padding-right:16px;margin:0}.maq-intro-text li{margin:5px 0}.maq-intro-text b{color:#1b5e20}.maq-intro-more{text-align:center;color:#8a6a1f;font-size:.82em;margin-top:10px;font-weight:600}.dark-mode .maq-intro-short{color:#ccc!important}.dark-mode .maq-intro-text h4,.dark-mode .maq-intro-text b{color:#9ccc9c!important}/* صفحهٔ جزئیات مقام منشاوی */
 .maq-detail-desc{border:1px solid transparent!important;border-image:url("tazhib/cardframe.png") 300 / 34px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;background:#fffdf7!important;padding:14px 16px!important;margin:12px 6px 16px!important;align-items:center!important}.maq-detail-desc .sh-av .maq-desc-icon{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;border-radius:50%;font-size:1em;box-shadow:0 1px 4px rgba(0,0,0,.3)}.maq-desc-text{color:#3a3a3a!important}.section-header{background:#fdf9ec!important;border:1px solid #c9962b!important;outline:1px solid #c9962b;outline-offset:2px;border-radius:2px!important;box-shadow:none!important;margin:22px 10px 12px!important;padding:12px 14px!important}.section-title{color:#1b5e20!important}.section-desc{color:#555!important}.sample-card{border:1px solid transparent!important;border-image:url("tazhib/cardframe.png") 300 / 34px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;background:#fffdf7!important;padding:10px 12px 10px 8px!important;margin:12px 6px!important;align-items:center!important}.sample-card .tz-num-s{margin-left:4px}.sample-card .tz-num-s .sample-num{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;margin:0;border-radius:50%;font-size:.8em;box-shadow:0 1px 4px rgba(0,0,0,.3)}.sample-verse{color:#8a6a1f!important}.sample-note{background:#fdf9ec!important;color:#8a6a1f!important;border:1px solid #c9962b;border-radius:2px!important}.sample-play{background:#fdf9ec!important;border:1px solid #c9962b!important;border-radius:4px!important;width:42px!important;height:42px!important}.dark-mode .maq-detail-desc,.dark-mode .sample-card{background:#151520!important}.dark-mode .section-header{background:#1f2a24!important}.dark-mode .section-title{color:#e0b453!important}.dark-mode .sample-note,.dark-mode .sample-play{background:#1f2a24!important;color:#c9a84c!important}
+.sample-taqlid{width:42px;height:42px;border-radius:4px;border:1px solid #c9962b;background:#fdf9ec;color:#1b5e20;font-size:1.1em;cursor:pointer;flex-shrink:0;margin-right:6px;font-family:inherit}.dark-mode .sample-taqlid{background:#1f2a24!important}.tz-virtual .badd,.tz-virtual .bfav{display:none!important}
 .dark-mode .maq-intro{background:#151520!important}.dark-mode .maq-intro-title{color:#e0b453!important}.dark-mode .maq-intro-text{color:#ccc!important}.dark-mode .maq-intro-source{color:#c9a84c!important}
 /* فهرست فرازها: قاب طلایی هر فراز + شمارهٔ شمسهای */
 .fi{border:1px solid transparent!important;border-image:url("tazhib/cardframe.png") 300 / 30px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;background:#fffdf7!important;padding:8px 12px 8px 10px!important;margin:10px 4px!important}.fi.act{background:#fbf1d6!important}.dark-mode .fi.act{background:#2a2a3c!important}.tz-num-s{width:56px;height:56px;margin-left:0}.tz-num-s .fn{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;font-size:.8em;box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -6852,7 +6853,7 @@ function renderMaqamDetail2(){
 
       let verseHtml = s.verse ? '<div class="sample-verse">'+s.verse+'</div>' : '';
 
-      d.innerHTML='<div class="tz-num tz-num-s"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="sample-num" style="background:'+currentMaqam.color+'">'+s.num+'</div></div><div class="sample-content"><div class="sample-text">'+s.text+'</div>'+verseHtml+noteHtml+'</div><button class="sample-play" style="background:'+currentMaqam.color+'" onclick="playMaqamSample2('+si+','+i+',event)">🔊</button>';
+      d.innerHTML='<div class="tz-num tz-num-s"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="sample-num" style="background:'+currentMaqam.color+'">'+s.num+'</div></div><div class="sample-content"><div class="sample-text">'+s.text+'</div>'+verseHtml+noteHtml+'</div><button class="sample-play" style="background:'+currentMaqam.color+'" onclick="playMaqamSample2('+si+','+i+',event)">🔊</button><button class="sample-taqlid" title="تقلید و تمرین در پخشکننده" onclick="openMaqamSampleInPlayer('+si+','+i+',event)">🎯</button>';
 
       el.appendChild(d);
 
@@ -13168,6 +13169,40 @@ function fbSend(){
   });
 }
 window.addEventListener('online',fbFlushQueue); setTimeout(fbFlushQueue,4000);
+
+// ═══ تقلید/تمرین نمونههای مقام در پخشکنندهٔ اصلی (تلاوت مجازی) ═══
+let tzVirtual=null;
+function openMaqamSampleInPlayer(secIdx,sampleIdx,e){
+  if(e){e.stopPropagation();}
+  try{ if(typeof maqamAudio!=="undefined"&&maqamAudio){maqamAudio.pause();} maqamPlaying=false; document.querySelectorAll(".sample-play").forEach(b=>b.textContent="🔊"); }catch(_){}
+  const sec=currentMaqam.sections[secIdx];
+  const base="https://archive.org/download/naye-quran-audio/qaris/manshawy/maqamat/audio/";
+  const faraz=sec.samples.map(s=>({n:s.num,a:s.text,m:currentMaqam.name,o:"",t:"",tr:s.verse?("📖 "+s.verse):"",d:s.note||"",au:s.audio,auFull:base+s.audio}));
+  tzVirtual={maqamIdx:MANSHAWY_MAQAMAT.maqamat.indexOf(currentMaqam),prevQari:curQari,prevT:cT,prevI:cI};
+  if(!curQari||curQari.id!=="manshawy"){const q=QARIS.find(x=>x.id==="manshawy");if(q)curQari=q;}
+  cT={id:"mq_"+tzVirtual.maqamIdx+"_"+secIdx,name:currentMaqam.name+" — "+sec.title,faraz:faraz};
+  cI=sampleIdx;pl=false;au.pause();plMode=null;cameFromMaqamDetail=null;
+  document.getElementById("maqamSamplesPage").style.display="none";
+  document.getElementById("playerPage").style.display="block";
+  document.getElementById("bBtn").style.display="block";
+  document.getElementById("hTitle").textContent=currentMaqam.icon+" "+currentMaqam.name;
+  document.getElementById("hSub").textContent=sec.title+" — "+faraz.length+" نمونه";
+  document.body.classList.add("tz-virtual");
+  sTab("p");upd(false);window.scrollTo(0,0);
+}
+const _origGoBack9=goBack;
+goBack=function(){
+  if(tzVirtual&&document.getElementById("playerPage").style.display==="block"){
+    au.pause();pl=false;
+    document.getElementById("playerPage").style.display="none";
+    document.body.classList.remove("tz-virtual");
+    const v=tzVirtual;tzVirtual=null;
+    curQari=v.prevQari;cT=v.prevT;cI=v.prevI;
+    openMaqamDetail2(v.maqamIdx);
+    window.scrollTo(0,0);return;
+  }
+  _origGoBack9();
+};
 
 </script>
 
