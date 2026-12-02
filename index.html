@@ -9146,7 +9146,7 @@ function renderMqdTilawatList(maqam, color){
 
     card.style.borderRightColor=color;
 
-    card.innerHTML=`<div class="qari-avatar" style="background:linear-gradient(135deg,${q.color},${q.color}bb)"><img src="avatar_${q.id}.jpg" alt="${q.name}" style="width:56px;height:56px;object-fit:cover;border-radius:50%;position:absolute;top:0;left:0" onerror="this.remove()"></div>
+    card.innerHTML=`<div class="sh-av"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="qari-avatar" style="background:linear-gradient(135deg,${q.color},${q.color}bb)"><img src="avatar_${q.id}.jpg" alt="${q.name}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;position:absolute;top:0;left:0" onerror="this.remove()"></div></div>
 
       <div class="qari-info">
 
@@ -9174,7 +9174,7 @@ function renderMqdTilawatList(maqam, color){
 
     shCard.style.borderRightColor=color;
 
-    shCard.innerHTML=`<div class="qari-avatar" style="background:linear-gradient(135deg,#795548,#795548bb)"><img src="avatar_shahhat.jpg" alt="شحات انور" style="width:56px;height:56px;object-fit:cover;border-radius:50%;position:absolute;top:0;left:0" onerror="this.remove()"></div>
+    shCard.innerHTML=`<div class="sh-av"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="qari-avatar" style="background:linear-gradient(135deg,#795548,#795548bb)"><img src="avatar_shahhat.jpg" alt="شحات انور" style="width:100%;height:100%;object-fit:cover;border-radius:50%;position:absolute;top:0;left:0" onerror="this.remove()"></div></div>
 
       <div class="qari-info">
 
@@ -12117,7 +12117,7 @@ function renderTajweedFolder() {
   var c1 = document.createElement('div');
   c1.className = 'qari-card';
   c1.style.cssText = 'cursor:pointer;margin:12px 0';
-  c1.innerHTML = '<div class="qari-avatar" style="background:linear-gradient(135deg,#1a237e,#283593);display:flex;align-items:center;justify-content:center;font-size:2em">🎧</div><div class="qari-info"><div class="qari-name">دروس صوتی تجوید</div><div class="qari-meta">۵۵ درس صوتی — قرائت حفص از عاصم</div></div><div class="qari-arrow">›</div>';
+  c1.innerHTML = '<div class="sh-av sm"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="qari-avatar" style="background:linear-gradient(135deg,#1a237e,#283593);display:flex;align-items:center;justify-content:center">🎧</div></div><div class="qari-info"><div class="qari-name">دروس صوتی تجوید</div><div class="qari-meta">۵۵ درس صوتی — قرائت حفص از عاصم</div></div><div class="qari-arrow">›</div>';
   c1.onclick = function(){ openTajweedPage(); };
   el.appendChild(c1);
   
@@ -12125,20 +12125,20 @@ function renderTajweedFolder() {
   var c2 = document.createElement('div');
   c2.className = 'qari-card';
   c2.style.cssText = 'cursor:pointer;margin:12px 0';
-  c2.innerHTML = '<div class="qari-avatar" style="background:linear-gradient(135deg,#4a148c,#7b1fa2);display:flex;align-items:center;justify-content:center;font-size:2em">📖</div><div class="qari-info"><div class="qari-name">‏کتاب حلیة القرآن</div><div class="qari-desc">آموزش تجوید سطح ۲ — متن کامل</div><div class="qari-meta">۱۸ فصل · سید محسن موسوی بلده</div></div><div class="qari-arrow">›</div>';
+  c2.innerHTML = '<div class="sh-av sm"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="qari-avatar" style="background:linear-gradient(135deg,#4a148c,#7b1fa2);display:flex;align-items:center;justify-content:center">📖</div></div><div class="qari-info"><div class="qari-name">‏کتاب حلیة القرآن</div><div class="qari-desc">آموزش تجوید سطح ۲ — متن کامل</div><div class="qari-meta">۱۸ فصل · سید محسن موسوی بلده</div></div><div class="qari-arrow">›</div>';
   c2.onclick = function(){ openHalyaPage(); };
   el.appendChild(c2);
 
   // Card 3: کارتهای تجوید
   var c3 = document.createElement('div');
   c3.className = 'qari-card'; c3.style.cssText = 'cursor:pointer;margin:12px 0';
-  c3.innerHTML = '<div class="qari-avatar" style="background:linear-gradient(135deg,#1b5e20,#43a047);display:flex;align-items:center;justify-content:center;font-size:2em">🃏</div><div class="qari-info"><div class="qari-name">کارت‌های تجوید</div><div class="qari-meta" id="tjcFolderMeta">۲۰ عنوان — یادگیری کارتی</div></div><div class="qari-arrow">›</div>';
+  c3.innerHTML = '<div class="sh-av sm"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="qari-avatar" style="background:linear-gradient(135deg,#1b5e20,#43a047);display:flex;align-items:center;justify-content:center">🃏</div></div><div class="qari-info"><div class="qari-name">کارت‌های تجوید</div><div class="qari-meta" id="tjcFolderMeta">۲۰ عنوان — یادگیری کارتی</div></div><div class="qari-arrow">›</div>';
   c3.onclick = function(){ openTjcList(); };
   el.appendChild(c3);
   // Card 4: کارتهای حفظشده
   var c4 = document.createElement('div');
   c4.className = 'qari-card'; c4.style.cssText = 'cursor:pointer;margin:12px 0';
-  c4.innerHTML = '<div class="qari-avatar" style="background:linear-gradient(135deg,#b71c1c,#e63950);display:flex;align-items:center;justify-content:center;font-size:2em">⭐</div><div class="qari-info"><div class="qari-name">کارت‌های حفظ‌شده</div><div class="qari-meta" id="tjcFavMeta">مرور با تکرار فاصله‌دار</div></div><div class="qari-arrow">›</div>';
+  c4.innerHTML = '<div class="sh-av sm"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="qari-avatar" style="background:linear-gradient(135deg,#b71c1c,#e63950);display:flex;align-items:center;justify-content:center">⭐</div></div><div class="qari-info"><div class="qari-name">کارت‌های حفظ‌شده</div><div class="qari-meta" id="tjcFavMeta">مرور با تکرار فاصله‌دار</div></div><div class="qari-arrow">›</div>';
   c4.onclick = function(){ tjcFavOrigin='folder'; openTjcFav(); };
   el.appendChild(c4);
   tjcUpdateFolderMeta();
