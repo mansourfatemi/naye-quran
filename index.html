@@ -686,6 +686,8 @@
 .tz-ban{width:56px;height:56px;margin-left:8px}.tz-ban .qari-avatar{font-size:.95em;background:radial-gradient(circle at 38% 32%,#81c784,#388e3c 45%,#1b5e20 100%)!important}
 /* قاب طلایی تکتک کارتهای تلاوت (9-slice) */
 .til-card{border:1px solid transparent!important;border-image:url("tazhib/cardframe.png") 300 / 34px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;padding:10px 14px 10px 10px!important;margin:12px 8px!important;background:#fffdf7!important}.til-card .tz-num{margin-left:0}.dark-mode .til-card{background:#151520!important}
+/* صفحهٔ مقامات منشاوی */
+.maqam-card{border:1px solid transparent!important;border-image:url("tazhib/cardframe.png") 300 / 34px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;background:#fffdf7!important;padding:12px 14px 12px 10px!important;margin:14px 6px!important}.maqam-card .tz-num{margin-left:6px}.maqam-card .tz-num .maqam-icon{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;margin:0;border-radius:50%;font-size:1em;box-shadow:0 1px 4px rgba(0,0,0,.3)}.maqam-name{color:#1b5e20!important}.maqam-count{background:#fdf9ec!important;color:#8a6a1f!important;border:1px solid #c9962b;border-radius:2px!important}.dark-mode .maqam-card{background:#151520!important}.dark-mode .maqam-name{color:#e0b453!important}.dark-mode .maqam-count{background:#1f2a24!important;color:#c9a84c!important}
 /* فهرست فرازها: قاب طلایی هر فراز + شمارهٔ شمسهای */
 .fi{border:1px solid transparent!important;border-image:url("tazhib/cardframe.png") 300 / 30px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;background:#fffdf7!important;padding:8px 12px 8px 10px!important;margin:10px 4px!important}.fi.act{background:#fbf1d6!important}.dark-mode .fi.act{background:#2a2a3c!important}.tz-num-s{width:56px;height:56px;margin-left:0}.tz-num-s .fn{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;font-size:.8em;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 /* کارتهای آواتاری (صفحهٔ اصلی و غیره): قاب طلایی 9-slice */
@@ -6770,9 +6772,8 @@ function renderMaqamatIntro(){
 
     d.className="maqam-card";
 
-    d.style.borderRight='4px solid '+m.color;
 
-    d.innerHTML='<div class="maqam-icon" style="background:'+m.color+'">'+m.icon+'</div><div class="maqam-info"><div class="maqam-name">'+m.name+'</div><div class="maqam-sub">'+sectionNames+'</div><div class="maqam-count">'+totalSamples+' نمونه صوتی · '+m.sections.length+' بخش</div></div><div class="maqam-arrow">&#8250;</div>';
+    d.innerHTML='<div class="tz-num"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="maqam-icon" style="background:'+m.color+'">'+m.icon+'</div></div><div class="maqam-info"><div class="maqam-name">'+m.name+'</div><div class="maqam-sub">'+sectionNames+'</div><div class="maqam-count">'+totalSamples+' نمونه صوتی · '+m.sections.length+' بخش</div></div><div class="maqam-arrow">&#8250;</div>';
 
     d.onclick=()=>openMaqamDetail2(i);
 
