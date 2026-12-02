@@ -5848,9 +5848,9 @@ function openQari(qi){
 
   document.getElementById("bBtn").style.display="block";
 
-  document.getElementById("hTitle").textContent="🎵 "+curQari.name;
+  document.getElementById("hTitle").textContent=curQari.name;
 
-  document.getElementById("hSub").textContent=curQari.full_name||curQari.desc;
+  document.getElementById("hSub").textContent="";
 
   document.querySelector(".header").style.background=`linear-gradient(135deg,${curQari.color},${curQari.color}dd)`;
 
@@ -7094,7 +7094,7 @@ function openTilawat(ti){
 
   document.getElementById("playerPage").style.display="block";
 
-  document.getElementById("hTitle").textContent="🎵 "+cT.name;
+  document.getElementById("hTitle").textContent=cT.name;
 
   document.getElementById("hSub").textContent=curQari.name+" — "+cT.faraz.length+" فراز";
 
@@ -7144,9 +7144,9 @@ function goBack(){
 
       document.getElementById("tilawatListPage").style.display="block";
 
-      document.getElementById("hTitle").textContent="🎵 "+curQari.name;
+      document.getElementById("hTitle").textContent=curQari.name;
 
-      document.getElementById("hSub").textContent=curQari.full_name||curQari.desc;
+      document.getElementById("hSub").textContent="";
 
     }
 
@@ -9590,7 +9590,7 @@ function jumpToFaraz(qari, til, idx, maqam, color){
 
   document.getElementById("playerPage").style.display="block";
 
-  document.getElementById("hTitle").textContent="🎵 "+til.name;
+  document.getElementById("hTitle").textContent=til.name;
 
   document.getElementById("hSub").textContent=curQari.name+" — "+til.faraz.length+" فراز";
 
@@ -10170,9 +10170,9 @@ goBack=function(){
 
     document.getElementById("tilawatListPage").style.display="block";
 
-    document.getElementById("hTitle").textContent="🎵 "+curQari.name;
+    document.getElementById("hTitle").textContent=curQari.name;
 
-    document.getElementById("hSub").textContent=curQari.full_name||curQari.desc;
+    document.getElementById("hSub").textContent="";
 
     document.querySelector(".header").style.background=`linear-gradient(135deg,${curQari.color},${curQari.color}dd)`;
 
@@ -10198,9 +10198,9 @@ goBack=function(){
 
       document.getElementById("tilawatListPage").style.display="block";
 
-      document.getElementById("hTitle").textContent="🎵 "+curQari.name;
+      document.getElementById("hTitle").textContent=curQari.name;
 
-      document.getElementById("hSub").textContent=curQari.full_name||curQari.desc;
+      document.getElementById("hSub").textContent="";
 
       document.querySelector(".header").style.background=`linear-gradient(135deg,${curQari.color},${curQari.color}dd)`;
 
@@ -11085,8 +11085,8 @@ goBack=function(){
   if(document.getElementById("onlineLessonsListPage") && document.getElementById("onlineLessonsListPage").style.display==="block"){
     document.getElementById("onlineLessonsListPage").style.display="none";
     document.getElementById("tilawatListPage").style.display="block";
-    document.getElementById("hTitle").textContent="🎵 "+curQari.name;
-    document.getElementById("hSub").textContent=curQari.full_name||curQari.desc;
+    document.getElementById("hTitle").textContent=curQari.name;
+    document.getElementById("hSub").textContent="";
     document.querySelector(".header").style.background=`linear-gradient(135deg,${curQari.color},${curQari.color}dd)`;
     return;
   }
@@ -11094,8 +11094,8 @@ goBack=function(){
   if(document.getElementById("onlineLockPage") && document.getElementById("onlineLockPage").style.display==="block"){
     document.getElementById("onlineLockPage").style.display="none";
     document.getElementById("tilawatListPage").style.display="block";
-    document.getElementById("hTitle").textContent="🎵 "+curQari.name;
-    document.getElementById("hSub").textContent=curQari.full_name||curQari.desc;
+    document.getElementById("hTitle").textContent=curQari.name;
+    document.getElementById("hSub").textContent="";
     document.querySelector(".header").style.background=`linear-gradient(135deg,${curQari.color},${curQari.color}dd)`;
     return;
   }
@@ -11106,9 +11106,9 @@ goBack=function(){
 
     document.getElementById("tilawatListPage").style.display="block";
 
-    document.getElementById("hTitle").textContent="🎵 "+curQari.name;
+    document.getElementById("hTitle").textContent=curQari.name;
 
-    document.getElementById("hSub").textContent=curQari.full_name||curQari.desc;
+    document.getElementById("hSub").textContent="";
 
     document.querySelector(".header").style.background=`linear-gradient(135deg,${curQari.color},${curQari.color}dd)`;
 
@@ -11771,7 +11771,7 @@ function renderHistory(){
 
       document.getElementById("playerPage").style.display="block";
 
-      document.getElementById("hTitle").textContent="🎵 "+cT.name;
+      document.getElementById("hTitle").textContent=cT.name;
 
       document.getElementById("hSub").textContent=curQari.name+" — "+cT.faraz.length+" فراز";
 
