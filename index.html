@@ -686,6 +686,8 @@
 .tz-ban{width:56px;height:56px;margin-left:8px}.tz-ban .qari-avatar{font-size:.95em;background:#1f2a24!important}
 /* قاب طلایی تکتک کارتهای تلاوت (9-slice) */
 .til-card:not(.maqamat-btn){border:1px solid transparent!important;border-image:url("tazhib/cardframe.png") 300 / 34px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;padding:10px 14px 10px 10px!important;margin:12px 8px!important;background:#fffdf7!important}.til-card .tz-num{margin-left:0}.dark-mode .til-card:not(.maqamat-btn){background:#151520!important}
+/* فهرست فرازها: قاب طلایی هر فراز + شمارهٔ شمسهای */
+.fi{border:1px solid transparent!important;border-image:url("tazhib/cardframe.png") 300 / 30px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;background:#fffdf7!important;padding:8px 12px 8px 10px!important;margin:10px 4px!important}.fi.act{background:#fbf1d6!important}.dark-mode .fi.act{background:#2a2a3c!important}.tz-num-s{width:56px;height:56px;margin-left:0}.tz-num-s .fn{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;font-size:.8em;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .tz-md{position:relative;width:132px;height:132px;margin:4px auto 2px}.tz-md img{display:block;width:100%;height:100%}.tz-md-in{position:absolute;inset:21.7%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.tz-md-num{font-weight:800;font-size:1.6em;color:#1b5e20;line-height:1}.tz-md-in #mT.tag{border:none!important;background:none!important;padding:0!important;font-size:.82em;font-weight:700;line-height:1.2}.mr{margin-top:2px}.dark-mode .tz-md-num{color:#9ccc9c!important}
 /* قاب طلایی تمامصفحه کارت فراز (9-slice) */
 .pc{border:1px solid transparent!important;border-image:url("tazhib/pageframe.png") 400 / 80px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;padding:34px 16px 14px!important;background:#fffdf7!important}.pc::before,.pc::after,.pc .corner{display:none!important}.fd{border:none!important;border-radius:0!important}.fd::before,.fd::after{display:none!important}
@@ -8459,7 +8461,7 @@ function renderList(){
 
     d.className="fi"+(i===cI?" act":"");
 
-    d.innerHTML=`<div class="fn ${ha?"ha":"na2"}">${f.n}</div>
+    d.innerHTML=`<div class="tz-num tz-num-s"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="fn ${ha?"ha":"na2"}">${f.n}</div></div>
 
       <div style="flex:1;min-width:0;text-align:right">
 
