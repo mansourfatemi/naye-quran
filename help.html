@@ -1,301 +1,183 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>راهنمای نوای قرآن</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Segoe UI",Tahoma,"Droid Arabic Naskh","Noto Sans Arabic",Arial,sans-serif;background:#121218;color:#e0e0e0;line-height:2.4;direction:rtl;word-spacing:3px;letter-spacing:0.3px}
-
-.top{background:linear-gradient(135deg,#1a1a2e,#16213e);padding:24px 20px 20px;text-align:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.4)}
-.top h1{color:#c9a84c;font-size:1.3em}
-.top p{color:#aaa;font-size:.88em;margin-top:2px}
-.top a{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#c9a84c;text-decoration:none;font-size:.95em}
-
-.welcome{text-align:center;padding:28px 20px 20px;background:linear-gradient(160deg,#1a1a2e,#0d1b0d)}
-.welcome .big{font-size:2.8em;margin-bottom:6px}
-.welcome h2{color:#c9a84c;font-size:1.15em;margin-bottom:6px}
-.welcome .ayah{font-family:"Traditional Arabic",serif;font-size:1.15em;color:#f0e6c8;margin:8px 0 2px}
-.welcome .tr{color:#888;font-size:.88em;margin-bottom:14px}
-.welcome .nums{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
-.welcome .n{background:#252538;padding:8px 14px;border-radius:12px;text-align:center;min-width:65px}
-.welcome .n b{color:#c9a84c;font-size:1.3em;display:block}
-.welcome .n small{color:#777;font-size:.8em}
-
-.card{margin:14px 12px;background:#1c1c2c;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.card-head{padding:14px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;border-bottom:1px solid transparent}
-.card-head.open{border-bottom-color:#2a2a3a}
-.card-head .em{font-size:1.5em;width:36px;text-align:center;flex-shrink:0}
-.card-head .tt{font-size:.98em;font-weight:bold;color:#e8e0d0;flex:1}
-.card-head .ar{color:#666;font-size:1em;transition:transform .3s}
-.card-head.open .ar{transform:rotate(90deg)}
-
-.card-body{max-height:0;overflow:hidden;transition:max-height .4s ease;padding:0 16px}
-.card-body.open{max-height:5000px;padding:16px 20px}
-
-.card-body p{color:#bbb;font-size:.92em;margin-bottom:12px;word-spacing:4px}
-.hl{color:#c9a84c;font-weight:bold}
-.g{color:#81c784}
-
-.row{display:flex;align-items:flex-start;gap:10px;margin:8px 0}
-.row .num{background:#c9a84c;color:#1a1a2e;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:.88em;flex-shrink:0;margin-top:3px}
-.row .txt{color:#ccc;font-size:.92em}
-.row .txt b{color:#e8e0d0}
-
-.note{background:#1a2a1a;border-right:3px solid #4caf50;padding:12px 16px;border-radius:8px;margin:12px 0;font-size:.92em;color:#a5d6a7;word-spacing:3px;line-height:2.2}
-.note::before{content:"💡 "}
-
-.btn-x{display:inline-flex;align-items:center;gap:4px;background:#252538;border:1px solid #3a3a4a;padding:3px 10px;border-radius:16px;font-size:.88em;color:#ddd;margin:2px}
-
-.colors{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
-.colors span{padding:3px 11px;border-radius:10px;font-size:.85em;color:#fff}
-
-.foot{text-align:center;padding:28px 20px;color:#555;font-size:.85em}
-.foot a{color:#c9a84c;text-decoration:none}
+*{box-sizing:border-box}
+body{margin:0;background:#efe6cf;color:#2b2b2b;font-family:'Vazirmatn','Segoe UI',Tahoma,sans-serif;line-height:1.9}
+.app{max-width:480px;margin:0 auto;background:#f7f1e1;min-height:100vh;padding-bottom:30px}
+.hdr{background:#fffdf7;border-bottom:1px solid #c9962b;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.hdr .back{background:#fdf9ec;border:1px solid #c9962b;border-radius:14px;color:#1b5e20;text-decoration:none;font-weight:600;font-size:.85em;padding:5px 12px;white-space:nowrap}
+.hdr h1{font-size:1.05em;margin:0;color:#1b5e20;flex:1;text-align:center}
+.hero{text-align:center;padding:16px 14px 6px}
+.sh{position:relative;width:96px;height:96px;margin:0 auto 6px}
+.sh img{position:absolute;inset:0;width:100%;height:100%}
+.sh .ic{position:absolute;left:27.2%;top:27.2%;width:45.6%;height:45.6%;border-radius:50%;background:radial-gradient(circle at 38% 32%,#81c784,#388e3c 45%,#1b5e20 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4em;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.hero .ttl{font-weight:700;color:#1b5e20;font-size:1.15em}
+.hero .ar{font-family:'Uthmanic','Traditional Arabic',serif;font-size:1.35em;color:#5d4a14;margin:4px 0 0}
+.hero .tr{color:#8a6a1f;font-size:.85em}
+.orn{display:block;margin:8px auto 4px;width:200px;max-width:70%;height:40px;background:url("tazhib/div_R6_y.png") center/contain no-repeat}
+.stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:6px 12px 10px}
+.st{background:#fffdf7;border:1px solid #d8c48a;border-radius:12px;min-width:92px;padding:8px 6px;text-align:center}
+.st b{display:block;color:#1b5e20;font-size:1.2em}
+.st span{color:#8a6a1f;font-size:.78em}
+.card{border:1px solid transparent;border-image:url("tazhib/cardframe.png") 300 / 30px / 0 stretch;background:#fffdf7;margin:12px 10px;padding:6px 10px}
+.card-head{display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:#1b5e20;font-weight:700;font-size:1em;padding:8px 4px}
+.card-head::after{content:"▾";color:#c9962b;transition:transform .2s}
+.card-head.open::after{transform:rotate(180deg)}
+.card-body{display:none;border-top:1px solid #e9dcb5;padding:8px 4px 10px;font-size:.92em;color:#333}
+.card-body.open{display:block}
+.card-body p{margin:6px 0;text-align:justify}
+ol.steps{padding-right:4px;margin:4px 0;list-style:none;counter-reset:s}
+ol.steps li{position:relative;padding-right:34px;margin:7px 0;counter-increment:s}
+ol.steps li::before{content:counter(s,persian);position:absolute;right:0;top:3px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#81c784,#388e3c 45%,#1b5e20 100%);color:#fff;font-size:.78em;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+ul.k{list-style:none;padding:0;margin:4px 0}
+ul.k li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed #efe6cf}
+ul.k li:last-child{border-bottom:none}
+.btn{flex-shrink:0;min-width:40px;height:34px;padding:0 8px;border-radius:8px;background:#fdf9ec;border:1px solid #c9962b;display:flex;align-items:center;justify-content:center;font-size:1em;color:#1b5e20;font-weight:700}
+.btn.g{background:#1b5e20;color:#fff;box-shadow:inset 0 0 0 2px #c9962b}
+ul.k b{color:#1b5e20}
+.tip{background:#fdf9ec;border:1px solid #d8c48a;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:.9em;color:#5d4a14}
+.mq{display:inline-block;padding:1px 10px;border-radius:10px;color:#fff;font-size:.82em;margin:2px}
+.wa{display:block;text-align:center;background:#fdf9ec;border:1px solid #c9962b;border-radius:14px;padding:9px 12px;color:#1b5e20;text-decoration:none;font-weight:600;margin:10px 0 2px}
+.foot{text-align:center;color:#8a6a1f;font-size:.85em;padding:14px}
+.foot a{color:#1b5e20;font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
+<div class="app">
+  <div class="hdr"><a class="back" href="index.html">← بازگشت</a><h1>راهنمای استفاده از نوای قرآن</h1><span style="width:70px"></span></div>
 
-<div class="top">
-  <a href="index.html">بازگشت ←</a>
-  <h1>📖 راهنمای نوای قرآن</h1>
-  <p>آموزش ساده استفاده از برنامه</p>
-</div>
-
-<div class="welcome">
-  <div class="big">🎵</div>
-  <h2>نوای قرآن</h2>
-  <div class="ayah">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
-  <div class="tr">و قرآن را شمرده شمرده بخوان</div>
-  <div class="nums">
-    <div class="n"><b>۴</b><small>قاری</small></div>
-    <div class="n"><b>۳۵</b><small>تلاوت</small></div>
-    <div class="n"><b>۲۸۰۰+</b><small>فراز</small></div>
-    <div class="n"><b>۷</b><small>مقام</small></div>
+  <div class="hero">
+    <div class="sh"><img src="tazhib/shamsa.png" alt=""><div class="ic">📖</div></div>
+    <div class="ttl">نوای قرآن</div>
+    <div class="ar">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
+    <div class="tr">و قرآن را شمرده‌شمرده بخوان</div>
+    <div class="orn"></div>
   </div>
-</div>
-
-<!-- ۱. شروع کار -->
-<div class="card">
-  <div class="card-head" onclick="tog(this)">
-    <div class="em">🏠</div>
-    <div class="tt">شروع کار با برنامه</div>
-    <div class="ar">◂</div>
+  <div class="stats">
+    <div class="st"><b>۳</b><span>قاری</span></div>
+    <div class="st"><b>۴۱</b><span>تلاوت</span></div>
+    <div class="st"><b>۳٬۳۶۰</b><span>فراز</span></div>
+    <div class="st"><b>۷</b><span>مقام اصلی</span></div>
+    <div class="st"><b>۹۰</b><span>قطعهٔ آموزشی</span></div>
   </div>
-  <div class="card-body">
-    <p>وقتی برنامه را باز می‌کنید، صفحه اصلی را می‌بینید:</p>
-    <div class="row"><div class="num">۱</div><div class="txt"><b>یک قاری را انتخاب کنید</b> — روی عکس و نام قاری ضربه بزنید</div></div>
-    <div class="row"><div class="num">۲</div><div class="txt"><b>یک تلاوت را انتخاب کنید</b> — لیست تلاوت‌ها نمایش داده می‌شود</div></div>
-    <div class="row"><div class="num">۳</div><div class="txt"><b>گوش دهید!</b> — متن عربی + ترجمه + صوت قاری پخش می‌شود</div></div>
-    <p>همین! به همین سادگی. 😊</p>
-  </div>
-</div>
 
-<!-- ۲. گوش دادن -->
-<div class="card">
-  <div class="card-head" onclick="tog(this)">
-    <div class="em">🎧</div>
-    <div class="tt">گوش دادن به تلاوت</div>
-    <div class="ar">◂</div>
-  </div>
-  <div class="card-body">
-    <p>وقتی تلاوتی را باز می‌کنید، هر بخش از تلاوت یک <span class="hl">«فراز»</span> نام دارد. در هر فراز می‌بینید:</p>
-    <div class="row"><div class="num">📜</div><div class="txt"><b>متن عربی آیه</b> — با خط قرآنی زیبا</div></div>
-    <div class="row"><div class="num">📝</div><div class="txt"><b>ترجمه فارسی</b></div></div>
-    <div class="row"><div class="num">🎵</div><div class="txt"><b>نام مقام</b> — مثلاً «بیات» یا «راست» (نوع آهنگ تلاوت)</div></div>
-    <div class="row"><div class="num">🔊</div><div class="txt"><b>صدای قاری</b> — خودکار پخش می‌شود</div></div>
-
-    <p style="margin-top:10px">دکمه‌های پخش:</p>
-    <div>
-      <span class="btn-x">⏮ قبلی</span>
-      <span class="btn-x">▶️ پخش</span>
-      <span class="btn-x">⏭ بعدی</span>
+  <div class="card">
+    <div class="card-head" onclick="tog(this)">🏠 صفحهٔ اصلی و شروع کار</div>
+    <div class="card-body">
+      <p>برنامه با فهرست قاریان آغاز می‌شود: <b>استاد منشاوی</b>، <b>استاد مصطفی اسماعیل</b> و <b>استاد شحات محمد انور</b>. بخش <b>استاد هاشمی</b> دروس صوت و لحن ایشان را دارد.</p>
+      <ol class="steps">
+        <li>روی کارت یک قاری بزنید → فهرست تلاوت‌های او را می‌بینید.</li>
+        <li>روی یک تلاوت بزنید → پخش‌کننده با نخستین فراز باز می‌شود.</li>
+        <li>گوش دهید؛ هر فراز متن عربی، ترجمهٔ فارسی و نام مقام خود را دارد.</li>
+      </ol>
+      <p>در پایین صفحهٔ اصلی این بخش‌ها را می‌یابید: <b>تلاوت‌ها بر اساس مقام</b>، <b>آموزش مقامات</b>، <b>ردیف‌های صوتی من</b>، <b>آموزش تجوید</b>، و پیوند‌های <b>راهنما</b>، <b>دربارهٔ سازنده</b> و <b>نظر شما</b>.</p>
+      <p>دکمهٔ 🌙 در بالای صفحه حالت شب/روز را تغییر می‌دهد و انتخاب شما به خاطر می‌ماند.</p>
     </div>
-    <div class="note">نوار زمان را با انگشت بکشید تا به هر جای فراز بروید.</div>
   </div>
-</div>
 
-<!-- ۳. دکمه‌ها -->
-<div class="card">
-  <div class="card-head" onclick="tog(this)">
-    <div class="em">🎛️</div>
-    <div class="tt">دکمه‌های کاربردی</div>
-    <div class="ar">◂</div>
-  </div>
-  <div class="card-body">
-    <p>زیر هر فراز چند دکمه مفید وجود دارد:</p>
-
-    <div class="row"><div class="num">⭐</div><div class="txt"><b>علاقه‌مندی</b><br>فراز را نشانه‌گذاری کنید تا بعداً راحت پیدا کنید</div></div>
-
-    <div class="row"><div class="num">🔄</div><div class="txt"><b>تکرار</b><br>همین فراز را پشت سر هم تکرار کنید — مناسب برای حفظ کردن</div></div>
-
-    <div class="row"><div class="num">🎯</div><div class="txt"><b>تمرین تقلید</b><br>برنامه فراز را به ۳ بخش تقسیم می‌کند و هر بخش را چند بار پخش می‌کند تا یاد بگیرید. <span class="g">بهترین روش یادگیری!</span></div></div>
-
-    <div class="row"><div class="num">🎤</div><div class="txt"><b>ضبط صدا</b><br>صدای خودتان را ضبط کنید و با قاری مقایسه کنید. دو اسلایدر برای تنظیم صدای قاری و صدای خودتان</div></div>
-
-    <div class="row"><div class="num">🐌</div><div class="txt"><b>سرعت پخش</b><br>قاری تند می‌خواند؟ سرعت را کم کنید: عادی → کند → خیلی کند</div></div>
-
-    <div class="row"><div class="num">📤</div><div class="txt"><b>اشتراک‌گذاری</b><br>فراز را برای دوستان بفرستید</div></div>
-
-    <div class="row"><div class="num">🎧</div><div class="txt"><b>افزودن به ردیف صوتی</b><br>فراز‌های دلخواه را در یک لیست جمع کنید (مثل پلی‌لیست موسیقی)</div></div>
-  </div>
-</div>
-
-<!-- ۴. سه تب -->
-<div class="card">
-  <div class="card-head" onclick="tog(this)">
-    <div class="em">📋</div>
-    <div class="tt">سه تب در پایین صفحه</div>
-    <div class="ar">◂</div>
-  </div>
-  <div class="card-body">
-    <p>وقتی داخل یک تلاوت هستید، در پایین صفحه سه تب می‌بینید:</p>
-
-    <div class="row"><div class="num">📋</div><div class="txt"><b>لیست</b><br>همه فراز‌ها را ببینید. روی هر کدام بزنید تا مستقیماً برود</div></div>
-
-    <div class="row"><div class="num">⭐</div><div class="txt"><b>علاقه‌مندی</b><br>فراز‌هایی که ⭐ زده‌اید اینجا جمع می‌شوند</div></div>
-
-    <div class="row"><div class="num">📊</div><div class="txt"><b>آمار</b><br>ببینید قاری از کدام مقام‌ها بیشتر استفاده کرده</div></div>
-  </div>
-</div>
-
-<!-- ۵. دانلود آفلاین -->
-<div class="card">
-  <div class="card-head" onclick="tog(this)">
-    <div class="em">⬇️</div>
-    <div class="tt">دانلود — گوش دادن بدون اینترنت</div>
-    <div class="ar">◂</div>
-  </div>
-  <div class="card-body">
-    <p>می‌خواهید بدون اینترنت گوش دهید؟</p>
-    <div class="row"><div class="num">۱</div><div class="txt">در لیست تلاوت‌ها، دکمه <span class="btn-x">⬇️</span> کنار تلاوت را بزنید</div></div>
-    <div class="row"><div class="num">۲</div><div class="txt">صبر کنید تا دانلود تمام شود (شمارنده نشان می‌دهد)</div></div>
-    <div class="row"><div class="num">۳</div><div class="txt">وقتی ✅ شد، اینترنت را قطع کنید و گوش دهید!</div></div>
-    <div class="note">برای حذف از حافظه گوشی، روی ✅ بزنید.</div>
-  </div>
-</div>
-
-<!-- ۶. حالت شب -->
-<div class="card">
-  <div class="card-head" onclick="tog(this)">
-    <div class="em">🌙</div>
-    <div class="tt">حالت شب</div>
-    <div class="ar">◂</div>
-  </div>
-  <div class="card-body">
-    <p>در شب چشمتان اذیت می‌شود؟</p>
-    <div class="row"><div class="num">🌙</div><div class="txt">دکمه <span class="hl">🌙</span> در بالای صفحه را بزنید → صفحه تاریک می‌شود</div></div>
-    <div class="row"><div class="num">☀️</div><div class="txt">دوباره بزنید → صفحه روشن می‌شود</div></div>
-    <p>برنامه انتخاب شما را به خاطر می‌سپارد.</p>
-  </div>
-</div>
-
-<!-- ۷. مقامات -->
-<div class="card">
-  <div class="card-head" onclick="tog(this)">
-    <div class="em">🎵</div>
-    <div class="tt">مقام چیست؟</div>
-    <div class="ar">◂</div>
-  </div>
-  <div class="card-body">
-    <p>وقتی قاری قرآن می‌خواند، از <span class="hl">آهنگ‌های مختلفی</span> استفاده می‌کند. به هر کدام از این آهنگ‌ها یک <span class="hl">«مقام»</span> می‌گویند.</p>
-
-    <p>۷ مقام اصلی:</p>
-    <div class="colors">
-      <span style="background:#4CAF50">بیات — ملایم و آرام</span>
-      <span style="background:#2196F3">راست — شاد و روشن</span>
-      <span style="background:#FF9800">نهاوند — غمگین و عاطفی</span>
-      <span style="background:#9C27B0">سه‌گاه — معنوی و عمیق</span>
-      <span style="background:#E91E63">حجاز — حزین و تأثیرگذار</span>
-      <span style="background:#00BCD4">صبا — سوزناک و دلنشین</span>
-      <span style="background:#3F51B5">عجم — باشکوه و قوی</span>
+  <div class="card">
+    <div class="card-head" onclick="tog(this)">🎧 پخش‌کننده و دکمه‌های آن</div>
+    <div class="card-body">
+      <p>هر تلاوت به بخش‌های کوتاهی به نام <b>فراز</b> تقسیم شده است — واحد طبیعی تمرین تلاوت.</p>
+      <ul class="k">
+        <li><span class="btn g">▶</span><div><b>پخش / توقف</b> — همراه با ⏮ قبلی و ⏭ بعدی. نوار زمان را بکشید تا به هر نقطه بروید.</div></li>
+        <li><span class="btn">🎯</span><div><b>حالت تقلید</b> — فراز را به سه بخش تقسیم می‌کند و هر بخش را چند بار پخش می‌کند؛ اول با سرعت کمتر، سپس عادی. بهترین راه یادگیری یک فراز تازه.</div></li>
+        <li><span class="btn">A·B</span><div><b>حلقهٔ A–B</b> — دو نقطه در فراز را نشان کنید تا همان بازه تکرار شود؛ با دکمه‌های کوچک، A و B را نیم‌ثانیه جلو/عقب ببرید و «وقفه برابر طول بازه» را فعال کنید تا بین هر تکرار برای تقلید فرصت داشته باشید.</div></li>
+        <li><span class="btn">1x</span><div><b>سرعت پخش</b> — با هر لمس: ۱ → ۰٫۷۵ → ۰٫۵ → ۱٫۲۵. سرعت انتخابی تا تغییر بعدی می‌ماند.</div></li>
+        <li><span class="btn">🔁</span><div><b>تکرار</b> — فراز پشت سر هم تکرار می‌شود؛ با «پخش خودکار» می‌توان شمار تکرار و وقفهٔ بین تکرار‌ها را تعیین کرد.</div></li>
+        <li><span class="btn">🎤</span><div><b>حالت تمرین</b> — صدای خود را ضبط کنید و با قاری مقایسه کنید؛ دو اسلایدر جداگانه برای «صدای قاری» و «صدای من». ضبط‌ها با 💾 ذخیره و در «ضبط‌هایم» 📂 پخش، اشتراک یا حذف می‌شوند.</div></li>
+        <li><span class="btn">⭐</span><div><b>علاقه‌مندی</b> — فراز را نشان کنید تا در تب «علاقه‌مندی» جمع شود.</div></li>
+        <li><span class="btn">🎧</span><div><b>افزودن به ردیف صوتی</b> — فراز را به یک فهرست شخصی اضافه کنید (بخش بعد).</div></li>
+        <li><span class="btn">📤</span><div><b>اشتراک‌گذاری</b> و <b>نظر دربارهٔ این فراز</b> 💬 (ارسال پیشنهاد یا گزارش اشکال برای همان فراز).</div></li>
+      </ul>
+      <p>سه تب زیر پخش‌کننده: <b>لیست</b> (همهٔ فراز‌ها)، <b>علاقه‌مندی</b>، و <b>آمار</b> (سهم هر مقام در این تلاوت).</p>
     </div>
-
-    <p>در نوای قرآن، هر فراز با <span class="hl">رنگ مقام</span> آن مشخص شده. به مرور با گوش دادن، تفاوت مقام‌ها را حس خواهید کرد! 🎶</p>
-
-    <div class="note">نیازی نیست از اول همه مقام‌ها را بشناسید. فقط گوش دهید و لذت ببرید — شناخت با تکرار می‌آید.</div>
   </div>
+
+  <div class="card">
+    <div class="card-head" onclick="tog(this)">🎼 تلاوت‌ها بر اساس مقام</div>
+    <div class="card-body">
+      <p>می‌خواهید فقط فراز‌های <b>بیات</b> یا <b>صبا</b> را از همهٔ قاریان بشنوید؟ از صفحهٔ اصلی وارد «تلاوت‌ها بر اساس مقام» شوید:</p>
+      <ol class="steps">
+        <li>مقام را از فهرست انتخاب کنید (یا در جعبهٔ جستجو نامش را بنویسید).</li>
+        <li>قاری را انتخاب کنید → تلاوت‌هایی که در این مقام فراز دارند.</li>
+        <li>تلاوت را انتخاب کنید → فهرست فراز‌های همان مقام با دکمهٔ پخش کنار هر یک.</li>
+      </ol>
+      <p>در پوشهٔ <b>استاد شحات انور</b>، کارت آخر «<b>قطعات دیگر</b>» قطعات آموزشی کوتاه ایشان در آن مقام است.</p>
+      <p>رنگ‌های مقام‌ها در همهٔ برنامه یکسان است:
+        <span class="mq" style="background:#2e7d32">بیات</span><span class="mq" style="background:#1565c0">راست</span><span class="mq" style="background:#6a1b9a">نهاوند</span><span class="mq" style="background:#00838f">سه‌گاه</span><span class="mq" style="background:#c62828">حجاز</span><span class="mq" style="background:#ef6c00">صبا</span><span class="mq" style="background:#4e342e">عجم</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" onclick="tog(this)">🎓 آموزش مقامات</div>
+    <div class="card-body">
+      <p>برای هر مقام یک صفحهٔ آموزشی هست با سه لایه:</p>
+      <ul class="k">
+        <li><span class="btn">۱</span><div><b>بخش‌های مقام</b> (مثلاً قرار، جنس، جواب، غمّاز...) هر یک با توضیح فارسی و <b>نمونه‌های واقعی</b> از تلاوت‌های استاد منشاوی. 🔊 نمونه را همانجا پخش می‌کند و 🎯 آن را در پخش‌کننده برای تقلید باز می‌کند.</div></li>
+        <li><span class="btn">۲</span><div><b>قطعات آموزشی استاد شحات انور</b> — ۹۰ قطعهٔ کوتاه در ۷ مقام.</div></li>
+        <li><span class="btn">🎹</span><div><b>آموزش تعاملی</b> — دیاگرام فواصل (شماره و نام هر درجه را لمس کنید تا بشنوید)، سلسله‌مراتب ثلاثی ← جنس ← عقد ← مقام، ترکیبات مقام با پخش پیدرپی، و پیانوی تاشو برای شنیدن سیر کامل مقام.</div></li>
+      </ul>
+      <p><b>🎤 تیونر</b> نُتِ صدای شما را لحظه‌ای نشان می‌دهد تا با نت استقرار مقام مقایسه کنید.</p>
+      <div class="tip">لازم نیست همهٔ مقام‌ها را از آغاز بشناسید؛ با گوش دادن به نمونه‌ها و تقلید، شناخت کم‌کم می‌آید.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" onclick="tog(this)">📚 آموزش تجوید</div>
+    <div class="card-body">
+      <ul class="k">
+        <li><span class="btn">🔊</span><div><b>دروس صوتی تجوید</b> — ۵۵ درس با پخشکنندهٔ داخلی، از مبتدی تا پیشرفته.</div></li>
+        <li><span class="btn">📖</span><div><b>کتاب حلیة القرآن</b> (سطح ۲) — ۱۶ فصل با متن کامل، خلاصهٔ هر بخش و <b>فلش‌کارت‌های مرور</b> (پرسش و پاسخ با تکرار فاصله‌دار).</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" onclick="tog(this)">🎧 ردیف‌های صوتی من</div>
+    <div class="card-body">
+      <p>فراز‌های دلخواه را از تلاوت‌ها و قاریان گوناگون در یک فهرست جمع کنید و پشت سر هم بشنوید:</p>
+      <ol class="steps">
+        <li>در هر فراز دکمهٔ 🎧 را بزنید و یک ردیف را انتخاب یا بسازید.</li>
+        <li>از صفحهٔ اصلی → «ردیف‌های صوتی من» → پخش پشت سر هم.</li>
+        <li>ترتیب فراز‌ها را جابه‌جا کنید یا ردیف را تغییر نام دهید.</li>
+      </ol>
+      <div class="tip">مثلاً ردیف «تمرین بیات» بسازید و فراز‌های بیات استادان مختلف را کنار هم بگذارید.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" onclick="tog(this)">⬇️ گوش دادن بدون اینترنت</div>
+    <div class="card-body">
+      <p><b>نسخهٔ نصبی (APK):</b> همهٔ صوت‌ها داخل برنامه است و بدون اینترنت کار می‌کند.</p>
+      <p><b>نسخهٔ وب (PWA):</b> در فهرست تلاوتها، ⬇️ کنار هر تلاوت را بزنید؛ شمارنده پیشرفت را نشان می‌دهد و با ✅ تلاوت برای همیشه در حافظه می‌ماند. برای حذف، دوباره روی ✅ بزنید. هر فرازی که یک‌بار پخش شود هم خودکار ذخیره می‌شود.</p>
+      <div class="tip">اگر اینترنت ضعیف باشد، پیام «در حال بارگذاری...» می‌آید و برنامه تا سه بار دوباره تلاش می‌کند.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" onclick="tog(this)">💡 نکته‌ها و پیشنهاد‌ها</div>
+    <div class="card-body">
+      <ul class="k">
+        <li><span class="btn">🎯</span><div>برای یادگیری یک فراز تازه: اول <b>تقلید</b>، بعد <b>حلقهٔ A–B</b> روی بخش سخت، سپس <b>ضبط</b> و مقایسه.</div></li>
+        <li><span class="btn">🐢</span><div>اگر قاری تند می‌خواند، سرعت را روی ۰٫۷۵ بگذارید؛ زیر و بمی تغییر نمی‌کند.</div></li>
+        <li><span class="btn">📊</span><div>در تب آمار ببینید هر قاری در هر تلاوت از کدام مقام‌ها بیشتر استفاده کرده است.</div></li>
+        <li><span class="btn">📱</span><div>نسخهٔ وب را با «Add to Home Screen» مانند یک برنامه نصب کنید.</div></li>
+      </ul>
+      <p>پیشنهاد یا اشکالی دارید؟ از «نظر شما» در صفحهٔ اصلی، یا مستقیم در واتساپ:</p>
+      <a class="wa" href="https://wa.me/436764083638" target="_blank" rel="noopener">💬 پیشنهاد برای ارتقای برنامه — <span dir="ltr">+43 676 408 3638</span></a>
+    </div>
+  </div>
+
+  <div class="foot">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا<br><a href="index.html">← بازگشت به برنامه</a></div>
 </div>
-
-<!-- ۸. آموزش مقامات -->
-<div class="card">
-  <div class="card-head" onclick="tog(this)">
-    <div class="em">🎓</div>
-    <div class="tt">میخواهم مقامات را یاد بگیرم</div>
-    <div class="ar">◂</div>
-  </div>
-  <div class="card-body">
-    <p>در صفحه اصلی، پایین لیست قاری‌ها:</p>
-    <div class="row"><div class="num">🎵</div><div class="txt"><b>آموزش مقامات</b><br>۹۰ قطعه صوتی کوتاه از استاد شحات انور — هر مقام جداگانه با توضیح فارسی</div></div>
-    <div class="row"><div class="num">🎹</div><div class="txt"><b>پیانوی مقامی</b><br>هر مقام را روی پیانو ببینید و بشنوید — درجات و فواصل صوتی</div></div>
-
-    <p style="margin-top:10px">همچنین تلاوت‌های <span class="hl">شحات محمد انور</span> (سوره انسان، انعام، نجم و قمر) هر فراز را با <b>تحلیل مقامی</b> نشان می‌دهند — یعنی توضیح می‌دهند قاری در هر لحظه از کدام مقام استفاده می‌کند.</p>
-
-    <div class="note">این تلاوت‌ها بهترین منبع یادگیری عملی هستند. ابتدا فراز را گوش دهید، سپس توضیح مقامی را بخوانید.</div>
-  </div>
-</div>
-
-<!-- ۹. آموزش تجوید -->
-<div class="card">
-  <div class="card-head" onclick="tog(this)">
-    <div class="em">📚</div>
-    <div class="tt">آموزش تجوید</div>
-    <div class="ar">◂</div>
-  </div>
-  <div class="card-body">
-    <p>در صفحه اصلی، بخش <span class="hl">«آموزش تجوید»</span>:</p>
-    <div class="row"><div class="num">🔊</div><div class="txt"><b>۵۵ درس صوتی</b><br>دروس تجوید با پخش‌کننده داخلی — از مبتدی تا پیشرفته</div></div>
-    <div class="row"><div class="num">📖</div><div class="txt"><b>کتاب حلیة القرآن</b><br>۱۶ فصل با متن کامل — قواعد تجوید به زبان ساده</div></div>
-  </div>
-</div>
-
-<!-- ۱۰. ردیف صوتی -->
-<div class="card">
-  <div class="card-head" onclick="tog(this)">
-    <div class="em">🎧</div>
-    <div class="tt">ردیف صوتی من (پلی‌لیست شخصی)</div>
-    <div class="ar">◂</div>
-  </div>
-  <div class="card-body">
-    <p>فراز‌های مورد علاقه را از تلاوت‌های مختلف جمع کنید:</p>
-    <div class="row"><div class="num">۱</div><div class="txt">در هر فراز، دکمه <span class="btn-x">🎧</span> را بزنید</div></div>
-    <div class="row"><div class="num">۲</div><div class="txt">یک ردیف انتخاب کنید یا جدید بسازید</div></div>
-    <div class="row"><div class="num">۳</div><div class="txt">از صفحه اصلی → «ردیفهای صوتی من» → پخش پشت سر هم</div></div>
-    <div class="note">مثلاً یک ردیف «تمرین بیات» بسازید و فراز‌های بیات از قاریان مختلف را جمع کنید!</div>
-  </div>
-</div>
-
-<!-- ۱۱. نکات -->
-<div class="card">
-  <div class="card-head" onclick="tog(this)">
-    <div class="em">💡</div>
-    <div class="tt">نکات مفید</div>
-    <div class="ar">◂</div>
-  </div>
-  <div class="card-body">
-    <div class="note">اگر اینترنت ضعیف است، تلاوت را دانلود ⬇️ کنید تا بدون قطعی گوش دهید</div>
-    <div class="note">برای نصب روی گوشی: در مرورگر «Add to Home Screen» را بزنید</div>
-    <div class="note">حالت تقلید 🎯 بهترین روش یادگیری فراز جدید است — حتماً امتحان کنید!</div>
-    <div class="note">در تب «آمار» 📊 می‌توانید ببینید هر قاری چقدر از هر مقام استفاده کرده</div>
-    <div class="note">اگر قاری خیلی تند می‌خواند، دکمه سرعت 🐌 را بزنید تا کندتر شود</div>
-    <div class="note">بخش «درباره سازنده» در پایین صفحه اصلی → منابع و اطلاعات بیشتر</div>
-  </div>
-</div>
-
-<div class="foot">
-  <p>🎵 نوای قرآن</p>
-  <p>وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</p>
-  <p style="margin-top:10px"><a href="index.html">بازگشت به برنامه ←</a></p>
-</div>
-
 <script>
-function tog(h){
-  var b=h.nextElementSibling, o=b.classList.contains('open');
-  document.querySelectorAll('.card-body').forEach(function(x){x.classList.remove('open')});
-  document.querySelectorAll('.card-head').forEach(function(x){x.classList.remove('open')});
-  if(!o){b.classList.add('open');h.classList.add('open');setTimeout(function(){h.scrollIntoView({behavior:'smooth',block:'start'})},100)}
-}
+function tog(h){var b=h.nextElementSibling,o=b.classList.contains('open');if(o){b.classList.remove('open');h.classList.remove('open');}else{b.classList.add('open');h.classList.add('open');}}
 document.querySelector('.card-head').click();
 </script>
 </body>
