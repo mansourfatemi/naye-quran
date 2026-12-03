@@ -1,0 +1,39 @@
+/* تذهیب — پوستهٔ مشترک صفحات آموزش تعاملی مقامات (_maqam_piano_demo) */
+body{background:#efe6cf!important;color:#222!important}
+.app{background:#f7f1e1!important}
+.header{background:#fffdf7!important;color:#1b5e20!important;box-shadow:none!important;border-bottom:1px solid #c9962b;padding:14px 16px 12px!important}
+.header h1{color:#1b5e20!important}
+.header .sub{color:#8a6a1f!important;opacity:1!important}
+.card{border:1px solid transparent!important;border-image:url("../tazhib/cardframe.png") 300 / 30px / 0 stretch!important;border-radius:0!important;box-shadow:none!important;background:#fffdf7!important;margin:14px 10px!important;padding:18px 14px!important}
+.card h2{color:#1b5e20!important}
+.card .sub{color:#8a6a1f!important}
+.card.fs-active{background:#f7f1e1!important;border:none!important;border-image:none!important;margin:0!important}
+.card.fs-active h2,.card.fs-active .sub{color:#1b5e20!important}
+.about-box{color:#2b2b2b!important}
+.legend-title{color:#5d4a14!important}
+.legend-list{background:#fffdf7!important;color:#333!important;border:1px solid #d8c48a!important;border-radius:10px!important}
+.legend-list li{border-bottom:1px solid #efe6cf!important}
+.note-box{background:#fdf9ec!important;color:#5d4a14!important;border:1px solid #d8c48a!important}
+.combo-item{background:#fdf9ec!important;border:1px solid #e3d5ad!important}
+.combo-name{color:#1b5e20!important}
+.combo-note{color:#8a6a1f!important}
+.combo-playbtn{background:#1b5e20!important;color:#fff!important}
+.combo-playbtn.playing{background:#c9962b!important}
+.btn-play{background:#1b5e20!important;color:#fff!important;box-shadow:inset 0 0 0 2px #c9962b!important}
+.btn-loop,.btn-fullscreen{background:#fdf9ec!important;color:#5d4a14!important;border:1px solid #c9962b!important;box-shadow:none!important}
+.btn-loop.on{background:#1b5e20!important;color:#fff!important}
+.explain-box{background:#fdf9ec!important;border-color:#c9962b!important}
+.explain-box.idle{background:#f7f1e1!important;border-color:#d8c48a!important}
+.explain-box .name{color:#1b5e20!important}
+.numrow,.numrow2{color:#3a3a3a!important}
+.degnames span{color:#5d4a14!important}
+/* کارت پیانو: تاشو */
+.tz-fold-card > h2{cursor:pointer;position:relative;padding-right:22px}
+.tz-fold-card > h2::before{content:"▾";position:absolute;right:0;top:0;color:#c9962b;transition:transform .2s}
+.tz-fold-card.tz-closed > h2::before{transform:rotate(-90deg)}
+.tz-fold-hint{display:none;text-align:center;color:#8a6a1f;font-size:.78em;margin:-2px 0 2px;cursor:pointer}
+.tz-fold-card.tz-closed .tz-fold-hint{display:block}
+.tz-fold-card.tz-closed{padding-bottom:12px!important}
+.tz-fold-card.tz-closed .tz-fold-body{max-height:0;overflow:hidden;visibility:hidden}
+.tz-fold-card.fs-active .tz-fold-body{max-height:none!important;overflow:visible!important;visibility:visible!important}
+.tz-fold-card.fs-active .tz-fold-hint{display:none!important}
