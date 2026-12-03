@@ -35,3 +35,42 @@ window.addEventListener('load', function(){
     try{ new MutationObserver(function(){ hideNoteLists(document); }).observe(document.body, {childList:true, subtree:true}); }catch(e){}
   });
 })();
+
+/* دیاگرام فواصل: شمارهها و نام درجهها قابل پخش میشوند (در همهٔ صفحات یکسان).
+   آفست هر درجه از جمع برچسبهای فاصله (frac-chip) محاسبه و با freqFromOffset(0) صفحه به فرکانس تبدیل میشود. */
+(function(){
+  function parseTones(t){
+    t = (t||'').replace(/(\d)\s*([\u00BC-\u00BE])/g,'$1 $2').replace(/\u00BD/g,'1/2').replace(/\u00BE/g,'3/4').replace(/\u00BC/g,'1/4').replace(/[\u2044\u2215]/g,'/').replace(/[\u06F0-\u06F9]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x06F0+48);}).trim();
+    var sum = 0, ok = false, parts = t.split(/\s+/);
+    for(var i=0;i<parts.length;i++){ var m = parts[i].match(/^(\d+)(?:\/(\d+))?$/); if(!m) return null; sum += m[2] ? (+m[1])/(+m[2]) : (+m[1]); ok = true; }
+    return ok ? sum : null;
+  }
+  function tonic(){ return (typeof freqFromOffset === 'function') ? freqFromOffset(0) : 293.665; }
+  function hit(el){ el.classList.add('tz-hit'); setTimeout(function(){ el.classList.remove('tz-hit'); }, 350); }
+  function bind(el, semi){
+    if(!el || el.onclick || el.getAttribute('data-tz')) return;
+    el.setAttribute('data-tz','1'); el.style.cursor = 'pointer'; el.title = 'پخش این درجه';
+    el.addEventListener('click', function(e){
+      e.stopPropagation();
+      try{ if(typeof ensureCtx === 'function') ensureCtx(); if(typeof playNote === 'function') playNote(tonic()*Math.pow(2, semi/12), null); hit(el); }catch(err){}
+    });
+  }
+  function enhance(){
+    var rows = document.querySelectorAll('.numrow:not([data-tz-row])');
+    for(var r=0;r<rows.length;r++){
+      var nr = rows[r], par = nr.parentNode; if(!par) continue;
+      var chips = par.querySelectorAll('.frac-chip'); if(!chips.length) continue;
+      var offs = [0], bad = false;
+      for(var i=0;i<chips.length;i++){ var tn = parseTones(chips[i].textContent); if(tn === null){ bad = true; break; } offs.push(offs[offs.length-1] + tn*2); }
+      if(bad) continue;
+      nr.setAttribute('data-tz-row','1');
+      var nums = nr.querySelectorAll('span'); for(i=0;i<nums.length && i<offs.length;i++) bind(nums[i], offs[i]);
+      var names = par.querySelector('.namerow'); if(names){ var ns = names.querySelectorAll('span'); for(i=0;i<ns.length && i<offs.length;i++) bind(ns[i], offs[i]); }
+      for(i=0;i<chips.length && i+1<offs.length;i++) bind(chips[i], offs[i+1]);
+    }
+  }
+  window.addEventListener('load', function(){
+    enhance();
+    try{ new MutationObserver(function(){ enhance(); }).observe(document.body, {childList:true, subtree:true}); }catch(e){}
+  });
+})();

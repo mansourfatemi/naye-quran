@@ -37,3 +37,7 @@ body{background:#efe6cf!important;color:#222!important}
 .tz-fold-card.tz-closed .tz-fold-body{max-height:0;overflow:hidden;visibility:hidden}
 .tz-fold-card.fs-active .tz-fold-body{max-height:none!important;overflow:visible!important;visibility:visible!important}
 .tz-fold-card.fs-active .tz-fold-hint{display:none!important}
+/* دیاگرام فواصل: درجههای قابل پخش */
+.numrow span[data-tz],.namerow span[data-tz]{cursor:pointer;transition:color .15s,transform .15s}
+.numrow span.tz-hit,.namerow span.tz-hit{color:#c9962b!important;transform:translateX(-50%) scale(1.25)}
+.frac-chip.tz-hit{filter:brightness(1.35)}
