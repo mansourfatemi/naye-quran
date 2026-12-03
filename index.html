@@ -9195,11 +9195,10 @@ function renderMqdTilawatList(maqam, color){
   source.forEach(q=>{
 
     const cnt=q.tilawat.reduce((s,t)=>s+t.faraz.filter(f=>maqamPrimary(f.m)===maqam).length,0);
-
-    if(!cnt)return;
-
-    grand+=cnt;
-
+    const qClips=(q.id==='shahhat_anwar')?shClips.length:0;
+    if(!cnt && !qClips)return;
+    grand+=cnt+qClips;
+    const metaTxt=cnt?(cnt+' فراز'+(qClips?' · '+qClips+' قطعهٔ آموزشی':'')):(qClips+' قطعهٔ آموزشی');
     const card=document.createElement("div"); card.className="qari-card";
 
     card.style.setProperty('--qcolor',q.color);
@@ -9214,48 +9213,16 @@ function renderMqdTilawatList(maqam, color){
 
         <div class="qari-desc">مقام ${maqam}</div>
 
-        <div class="qari-meta">${cnt} فراز</div>
-
+        <div class="qari-meta">${metaTxt}</div>
       </div>
-
       <div class="qari-arrow">&#8592;</div>`;
-
     card.onclick=()=>openMaqamQariDetail(maqam,color,q.id);
 
     wrap.appendChild(card);
 
   });
 
-  if(shClips.length){
-
-    const shCard=document.createElement("div"); shCard.className="qari-card";
-
-    shCard.style.setProperty('--qcolor','#795548');
-
-    shCard.style.borderRightColor=color;
-
-    shCard.innerHTML=`<div class="sh-av"><img class="sh-fr" src="tazhib/shamsa.png" alt=""><div class="qari-avatar" style="background:linear-gradient(135deg,#795548,#795548bb)"><img src="avatar_shahhat.jpg" alt="شحات انور" style="width:100%;height:100%;object-fit:cover;border-radius:50%;position:absolute;top:0;left:0" onerror="this.remove()"></div></div>
-
-      <div class="qari-info">
-
-        <div class="qari-name">شحات انور</div>
-
-        <div class="qari-desc">مقام ${maqam} — قطعات آموزشی</div>
-
-        <div class="qari-meta">${shClips.length} قطعه</div>
-
-      </div>
-
-      <div class="qari-arrow">&#8592;</div>`;
-
-    shCard.onclick=()=>openShahhatMaqamDetail(maqam,color);
-
-    wrap.appendChild(shCard);
-
-  }
-
-  if(grand===0 && shClips.length===0){
-
+  if(grand===0){
     wrap.innerHTML='<div style="text-align:center;padding:40px;color:#bbb">فرازی یافت نشد</div>';
 
   }
@@ -9303,16 +9270,13 @@ function buildShahhatVirtualTilawat(maqam){
 }
 
 function openShahhatMaqamDetail(maqam, color){
-
-  mqdNavStack.push(()=>renderMqdTilawatList(maqam, color));
-
+  mqdNavStack.push(()=>openMaqamQariDetail(maqam, color, 'shahhat_anwar'));
   mqdSubLevel=true;
-
   const shClips = SHAHHAT_MAQAM_CLIPS[maqam] || [];
-
-  document.getElementById("hTitle").textContent="🎤 شحات انور";
-
-  document.getElementById("hSub").textContent="مقام "+maqam;
+  const info=MAQAM_INFO[maqam]||{icon:"🎵",desc:""};
+  const shQ=QARIS.find(x=>x.id==='shahhat_anwar'); const shName=shQ?shQ.name:'شحات محمد انور';
+  document.getElementById("hTitle").textContent=shName;
+  document.getElementById("hSub").textContent="مقام "+maqam+" — قطعات دیگر";
 
   document.getElementById("mqdHeader").innerHTML=`
 
@@ -9320,14 +9284,10 @@ function openShahhatMaqamDetail(maqam, color){
 
     <div class="mqd-info">
 
-      <div class="mqd-name">شحات انور</div>
-
-      <div class="mqd-sub">مقام ${maqam}</div>
-
+      <div class="mqd-name">${shName}</div>
+      <div class="mqd-sub">مقام ${maqam} — قطعات دیگر</div>
     </div>`;
-
   const wrap=document.getElementById("mqdSections"); wrap.innerHTML="";
-
   if(!shClips.length){
 
     wrap.innerHTML='<div style="text-align:center;padding:40px;color:#bbb">قطعهای یافت نشد</div>';
@@ -9342,7 +9302,7 @@ function openShahhatMaqamDetail(maqam, color){
 
   const sec=document.createElement("div"); sec.className="mqd-sec";
 
-  sec.innerHTML=`<div class="mqd-sec-title">🎤 شحات انور — ${shClips.length} قطعه</div>`;
+  sec.innerHTML=`<div class="mqd-sec-title">قطعات دیگر — ${shClips.length} قطعه</div>`;
 
   shClips.forEach((clip,idx)=>{
 
@@ -9451,19 +9411,26 @@ function openMaqamQariDetail(maqam, color, qId){
       <div class="mqd-til-arrow">&#8592;</div>`;
 
     card.onclick=()=>openMaqamTilawatDetail(maqam,color,q.id,t.id);
-
     wrap.appendChild(card);
-
   });
-
-  if(grand===0){
-
-    wrap.innerHTML='<div style="text-align:center;padding:40px;color:#bbb">فرازی یافت نشد</div>';
-
+  const qClips=(q.id==='shahhat_anwar')?(SHAHHAT_MAQAM_CLIPS[maqam]||[]):[];
+  if(qClips.length){
+    const card=document.createElement("div"); card.className="mqd-til-card";
+    card.style.borderRightColor=color;
+    card.innerHTML=`<div class="mqd-til-icon">🎼</div>
+      <div class="mqd-til-info">
+        <div class="mqd-til-name">قطعات دیگر</div>
+        <div class="mqd-til-cnt">${qClips.length} قطعهٔ آموزشی</div>
+      </div>
+      <div class="mqd-til-arrow">&#8592;</div>`;
+    card.onclick=()=>openShahhatMaqamDetail(maqam,color);
+    wrap.appendChild(card);
+    grand+=qClips.length;
   }
-
+  if(grand===0){
+    wrap.innerHTML='<div style="text-align:center;padding:40px;color:#bbb">فرازی یافت نشد</div>';
+  }
 }
-
 function openMaqamTilawatDetail(maqam, color, qId, tId){
 
   mqdNavStack.push(()=>openMaqamQariDetail(maqam, color, qId));
