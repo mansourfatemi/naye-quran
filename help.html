@@ -48,7 +48,7 @@ ul.k b{color:#1b5e20}
 </head>
 <body>
 <div class="app">
-  <div class="hdr"><a class="back" href="index.html">← بازگشت</a><h1>راهنمای استفاده از نوای قرآن</h1><span style="width:70px"></span></div>
+  <div class="hdr"><a class="back" href="index.html" onclick="return goHome()">← بازگشت</a><h1>راهنمای استفاده از نوای قرآن</h1><span style="width:70px"></span></div>
 
   <div class="hero">
     <div class="sh"><img src="tazhib/shamsa.png" alt=""><div class="ic">📖</div></div>
@@ -174,9 +174,10 @@ ul.k b{color:#1b5e20}
     </div>
   </div>
 
-  <div class="foot">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا<br><a href="index.html">← بازگشت به برنامه</a></div>
+  <div class="foot">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا<br><a href="index.html" onclick="return goHome()">← بازگشت به برنامه</a></div>
 </div>
 <script>
+function goHome(){try{if(history.length>1){history.back();return false;}if(location.protocol==='file:'&&/MadreseTelavat_MultiQari\/help\.html$/i.test(location.pathname)){location.href='madrese_telavat.html';return false;}}catch(e){}return true;}
 function tog(h){var b=h.nextElementSibling,o=b.classList.contains('open');if(o){b.classList.remove('open');h.classList.remove('open');}else{b.classList.add('open');h.classList.add('open');}}
 document.querySelector('.card-head').click();
 </script>
