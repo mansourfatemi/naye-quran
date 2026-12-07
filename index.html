@@ -5626,6 +5626,12 @@ au.addEventListener('playing',function(){
   clearNetTimers();
   netRetryCount=0;hideNetMsg();
 });
+// ── حفظ سرعت پخش هنگام تغییر فراز: WebView/Chrome بعد از load() سرعت را به 1x برمیگرداند ──
+function reapplySpeed(){try{if(!taqlidMode&&Math.abs(au.playbackRate-curSpeed)>0.001){au.playbackRate=curSpeed;}}catch(e){}}
+au.addEventListener('loadedmetadata',reapplySpeed);
+au.addEventListener('canplay',reapplySpeed);
+au.addEventListener('play',reapplySpeed);
+au.addEventListener('playing',reapplySpeed);
 au.addEventListener('canplaythrough',function(){
   clearNetTimers();
   hideNetMsg();
@@ -5638,7 +5644,7 @@ au.addEventListener('error',function(){
     var wasPlaying=pl,curTime=au.currentTime,srcNow=au.src;
     setTimeout(function(){
       au.src='';au.load();
-      au.src=srcNow;au.load();
+      au.src=srcNow;au.load();au.playbackRate=curSpeed;
       if(curTime>0){try{au.currentTime=curTime;}catch(e){}}
       if(wasPlaying){au.play().then(function(){pl=true;document.getElementById('pBtn').innerHTML='<span>&#9208;</span>';}).catch(function(){pl=false;});}
     },NET_RETRY_DELAY);
@@ -5710,7 +5716,7 @@ function setColor(c){document.documentElement.style.setProperty('--qcolor',c);}
 
 const AU_ITEM_OVERRIDE={"manshawy/audio_t21/":"https://archive.org/download/naye-quran-audio-2026/qaris/","manshawy/audio_t22/":"https://archive.org/download/naye-quran-audio-2026/qaris/","manshawy/audio_t23/":"https://archive.org/download/naye-quran-audio-2026/qaris/"};
 function auBase(rel){for(const k in AU_ITEM_OVERRIDE){if(rel.startsWith(k))return AU_ITEM_OVERRIDE[k];}return "https://archive.org/download/naye-quran-audio/qaris/";}
-function getAudioUrl(qari,f){ if(f.auFull) return f.auFull; /* NEVER add audio_t shortcut here — always route through qaris/{id}/ */ const rel=qari.id+"/"+f.au; return auBase(rel)+rel; }
+function getAudioUrl(qari,f){ if(f.auFull && location.protocol!=='file:') return f.auFull; /* NEVER add audio_t shortcut here — always route through qaris/{id}/ */ const rel=qari.id+"/"+f.au; return (location.protocol==='file:'?'qaris/':auBase(rel))+rel; }
 
 function openAboutPage(){
 
