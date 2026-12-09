@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تست کلید ریموت</title>
+<style>
+body{font-family:Tahoma,sans-serif;background:#f7f3ea;color:#333;margin:0;padding:16px;min-height:200vh}
+h2{color:#2e7d32;margin:8px 0}
+.box{background:#fff;border:2px solid #c9a94a;border-radius:12px;padding:14px;margin-bottom:12px}
+.big{font-size:2.2em;font-weight:bold;color:#2e7d32;text-align:center;min-height:1.4em}
+table{width:100%;border-collapse:collapse;font-size:.95em}
+td,th{border:1px solid #ddd;padding:6px;text-align:center}
+th{background:#efe6cc}
+button{font-size:1em;padding:8px 14px;border-radius:8px;border:1px solid #2e7d32;background:#e8f5e9}
+.note{font-size:.85em;color:#666}
+</style>
+</head>
+<body>
+<h2>🔑 تست دکمههای ریموت</h2>
+<div class="box">
+  <div>آخرین کلید دریافتشده:</div>
+  <div class="big" id="last">— منتظر فشار دکمه —</div>
+</div>
+<div class="box">
+  <label><input type="checkbox" id="pd" checked> جلوگیری از اسکرول صفحه (preventDefault)</label>
+  <br><br>
+  <button onclick="log.innerHTML='';cnt=0">پاک کردن</button>
+  <span class="note">تعداد: <b id="n">0</b></span>
+</div>
+<div class="box">
+<table>
+<thead><tr><th>#</th><th>نوع</th><th>key</th><th>code</th><th>keyCode</th></tr></thead>
+<tbody id="log"></tbody>
+</table>
+</div>
+<div class="box note">
+اگر با فشار دکمه هیچ ردیفی اضافه نشد ولی صدا تغییر کرد → ریموت کلید Volume میفرستد (به صفحه نمیرسد).<br>
+اگر ردیف اضافه شد → کلید کیبورد است و قابل استفاده در اپ.
+</div>
+<script>
+var cnt=0;
+function show(e,type){
+  cnt++;
+  document.getElementById('n').textContent=cnt;
+  var k=e.key||'', c=e.code||'', kc=e.keyCode||e.which||'';
+  document.getElementById('last').textContent=type+': '+(k||'?')+' / '+(c||'?')+' / '+kc;
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td>'+cnt+'</td><td>'+type+'</td><td>'+k+'</td><td>'+c+'</td><td>'+kc+'</td>';
+  var log=document.getElementById('log');
+  log.insertBefore(tr,log.firstChild);
+  if(document.getElementById('pd').checked){e.preventDefault();}
+}
+document.addEventListener('keydown',function(e){show(e,'keydown');},{passive:false});
+document.addEventListener('keyup',function(e){show(e,'keyup');},{passive:false});
+window.addEventListener('wheel',function(e){show({key:'wheel',code:'deltaY='+Math.round(e.deltaY),keyCode:''},'wheel');},{passive:true});
+if(navigator.mediaSession){
+  ['nexttrack','previoustrack','play','pause'].forEach(function(a){
+    try{navigator.mediaSession.setActionHandler(a,function(){show({key:a,code:'mediaSession',keyCode:''},'media');});}catch(x){}
+  });
+}
+</script>
+</body>
+</html>
