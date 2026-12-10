@@ -7348,7 +7348,7 @@ function upd(autoPlay){
 
   document.getElementById("mT").textContent=f.m;
 
-  document.getElementById("oT").textContent="اکتاو "+f.o;
+  document.getElementById("oT").textContent=f.o?"اکتاو "+f.o:"";
 
   document.getElementById("oT").style.display=(curQari.id==="manshawy"||curQari.id==="hashemi"||curQari.id==="shahhat"||(curQari.id==="mostafa_ismail"&&cT.id===12))?"none":"inline-block";
 
@@ -8585,7 +8585,7 @@ function renderList(){
 
         <div class="fa">${fv?"⭐ ":""}${ha?"🎵 ":""}${f.a}</div>
 
-        <div class="fm">${f.m}${(curQari.id==="mostafa_ismail"&&cT.id===12)?"":" | اکتاو "+f.o} | ${f.t}</div>
+        <div class="fm">${f.m}${f.o?" | اکتاو "+f.o:""} | ${f.t}</div>
 
       </div>`;
 
@@ -8631,7 +8631,7 @@ function renderFavs(){
 
         <div class="fa">${f.au?"🎵 ":""}${f.a}</div>
 
-        <div class="fm">${f.m}${(curQari.id==="mostafa_ismail"&&cT.id===12)?"":" | اکتاو "+f.o} | ${f.t}</div>
+        <div class="fm">${f.m}${f.o?" | اکتاو "+f.o:""} | ${f.t}</div>
 
       </div>
 
@@ -9549,7 +9549,7 @@ function openMaqamTilawatDetail(maqam, color, qId, tId){
 
         <div class="mqd-ayah">${f.a}</div>
 
-        <div class="mqd-meta">${f.m&&f.m!==maqam?"🔗 "+f.m+" | ":""}اکتاو ${f.o}${f.t?" | "+f.t:""}${f.d?" | "+f.d:""}</div>
+        <div class="mqd-meta">${f.m&&f.m!==maqam?"🔗 "+f.m+" | ":""}${f.o?"اکتاو "+f.o+(f.t||f.d?" | ":""):""}${f.t?f.t:""}${f.d?(f.t?" | ":"")+f.d:""}</div>
 
       </div>
 
@@ -9847,7 +9847,7 @@ function renderPlaylistDetail(id){
 
           <div class="pl-ayah">${f.a}</div>
 
-          <div class="pl-meta">${q.name} · ${t.name} — ${f.m} | اکتاو ${f.o}</div>
+          <div class="pl-meta">${q.name} · ${t.name} — ${f.m}${f.o?" | اکتاو "+f.o:""}</div>
 
         </div>
 
