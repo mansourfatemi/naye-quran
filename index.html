@@ -7825,7 +7825,7 @@ function abOnPhraseChange(){
 
 /* ── ریموت بلوتوث (Xiaomi Magnetic Remote Stand و امثال آن): بالا=فراز قبلی، پایین=فراز بعدی، وسط=پخش/توقف ── */
 function _rcPlayerOpen(){var p=document.getElementById('playerPage');if(!p||p.style.display==='none'||!cT)return false;var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable))return false;return true;}
-function _rcToast(t){if(!(window.IS_APK||localStorage.getItem('nq_keydbg')==='1'))return;if(!_rcPlayerOpen())return;showNetMsg('کلید: '+t);clearTimeout(window.__rcTT);window.__rcTT=setTimeout(hideNetMsg,3000);}
+function _rcToast(t){if(localStorage.getItem('nq_keydbg')!=='1')return;if(!_rcPlayerOpen())return;showNetMsg('کلید: '+t);clearTimeout(window.__rcTT);window.__rcTT=setTimeout(hideNetMsg,3000);}
 window.__remoteKey=function(act){if(!_rcPlayerOpen())return false;if(act==='prev')pF(true);else if(act==='next')nF(true);else if(act==='toggle')tPlay();else return false;return true;};
 window.__rcNative=function(k){_rcToast('native '+k);};
 setInterval(function(){try{if(window.NQ&&NQ.setPlayerOpen)NQ.setPlayerOpen(!!_rcPlayerOpen());}catch(_e){}},400);
