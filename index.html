@@ -7823,6 +7823,16 @@ function abOnPhraseChange(){
   abRender();
 }
 
+/* ── ریموت بلوتوث (Xiaomi Magnetic Remote Stand و امثال آن): بالا=فراز قبلی، پایین=فراز بعدی، وسط=پخش/توقف ── */
+function _rcPlayerOpen(){var p=document.getElementById('playerPage');if(!p||p.style.display==='none'||!cT)return false;var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable))return false;return true;}
+function _rcToast(t){if(!(window.IS_APK||localStorage.getItem('nq_keydbg')==='1'))return;if(!_rcPlayerOpen())return;showNetMsg('کلید: '+t);clearTimeout(window.__rcTT);window.__rcTT=setTimeout(hideNetMsg,1500);}
+window.__remoteKey=function(act){if(!_rcPlayerOpen())return false;if(act==='prev')pF(true);else if(act==='next')nF(true);else if(act==='toggle')tPlay();else return false;return true;};
+window.__rcNative=function(k){_rcToast('native '+k);};
+const RC_KEYS={ArrowUp:'prev',PageUp:'prev',ArrowRight:'prev',MediaTrackPrevious:'prev',ArrowDown:'next',PageDown:'next',ArrowLeft:'next',MediaTrackNext:'next',Enter:'toggle',' ':'toggle',MediaPlayPause:'toggle',MediaPlay:'toggle',MediaPause:'toggle'};
+const RC_CODES={38:'prev',33:'prev',39:'prev',40:'next',34:'next',37:'next',13:'toggle',32:'toggle'};
+window.addEventListener('keydown',function(e){if(e.repeat||!_rcPlayerOpen())return;var act=RC_KEYS[e.key]||RC_CODES[e.keyCode];var a=document.activeElement;if(act==='toggle'&&a&&(a.tagName==='BUTTON'||a.tagName==='A'))return;if(!act){_rcToast(e.key+' / '+e.code+' / '+e.keyCode);return;}if(window.__remoteKey(act)){e.preventDefault();e.stopPropagation();}},true);
+window.addEventListener('wheel',function(e){if(!window.IS_APK||!_rcPlayerOpen())return;var tp=document.getElementById('tP');if(!tp||tp.style.display==='none')return;e.preventDefault();var now=Date.now();if(now-(window.__rcWheelT||0)<500)return;window.__rcWheelT=now;window.__remoteKey(e.deltaY>0?'next':'prev');},{passive:false,capture:true});
+if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('previoustrack',function(){window.__remoteKey('prev');});navigator.mediaSession.setActionHandler('nexttrack',function(){window.__remoteKey('next');});navigator.mediaSession.setActionHandler('play',function(){if(!pl)window.__remoteKey('toggle');});navigator.mediaSession.setActionHandler('pause',function(){if(pl)window.__remoteKey('toggle');});}catch(_e){}}
 function tSpeed(){const speeds=[1,0.75,0.5,1.25];let idx=speeds.indexOf(curSpeed);if(idx<0)idx=0;idx=(idx+1)%speeds.length;curSpeed=speeds[idx];au.playbackRate=curSpeed;const b=document.getElementById("speedBtn");b.textContent=(curSpeed===1?"1x":curSpeed+"x");b.classList.toggle("on",curSpeed!==1);}
 
 function tFav(){
