@@ -64,7 +64,7 @@
     audio.onended=function(){ if(cur>=0) setBtn(cur,false); cur=-1; };
     clips.forEach(function(c,i){
       var v=(c.verses&&c.verses[0])||{ar:'',fa:''};
-      var meta=[v.fa, c.name, c.duration].filter(Boolean).map(esc).join(' | ');
+      var meta=[c.name, c.duration].filter(Boolean).map(esc).join(' | ');   /* ترجمهٔ فارسی فقط در پخشکنندهٔ اصلی (لمس فراز) نمایش داده میشود */
       var row=document.createElement('div'); row.className='hc-fi';
       row.innerHTML='<div class="hc-sh"><img src="../tazhib/shamsa.png" alt=""><div class="hc-num">'+(i+1)+'</div></div>'+
         '<div class="hc-txt"><div class="hc-ayah">'+esc(v.ar)+'</div><div class="hc-meta">'+meta+'</div></div>'+
