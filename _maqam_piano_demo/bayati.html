@@ -131,7 +131,7 @@
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" style="display:none">
     <h2>فواصل موسیقایی مقام بیات</h2>
     <div class="sub">جنس بیات (۱–۴) + جنس نهاوند (۴–۸، مشترک در درجه۴)</div>
     <div class="diagwrap-scroll"><div class="diagwrap">
@@ -158,7 +158,7 @@
   <!-- ساختار جنسهای مقام بیات -->
   <div class="card" id="bayatiJinsCard">
     <h2>ساختار جنسهای مقام بیات</h2>
-    <div class="sub">مقام بیات از چهار جنس متداخل ساخته شده است</div>
+    <div class="sub">چهار جنس متداخل، نام درجات، پردهها و سلسلهمراتب ثلاثی ← جنس ← عقد ← مقام</div>
 
     <div style="overflow-x:auto;padding:4px 0;box-sizing:border-box;min-width:0;margin-top:12px">
       <svg id="svgBayatiJins" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:hidden;max-width:100%"></svg>
@@ -683,7 +683,7 @@ document.addEventListener('click', function(e){
 
   var c1='#2e7d32', c2='#e65100', c3='#1565c0', c4='#6a1b9a';
   var ns='http://www.w3.org/2000/svg';
-  var step=52, startX=36, endPad=36, noteY=115, H=225, N=notes.length;
+  var step=52, startX=36, endPad=36, noteY=115, H=300, N=notes.length;
   var W=startX+step*(N-1)+endPad;
 
   svg.innerHTML='';
@@ -753,6 +753,9 @@ document.addEventListener('click', function(e){
     // شماره درجه داخل دایره، نام زیر دایره
     svg.appendChild(txt(x,noteY,String(i+1),'11','bold','#fff'));
     svg.appendChild(txt(x,noteY+r+13,name,'10','bold','#555'));
+    // نام اصیل درجه + پرده (از کارت «فواصل موسیقایی»)
+    if(typeof BAYATI_NAMES!=='undefined') svg.appendChild(txt(x,noteY+r+45,BAYATI_NAMES[i]||'','9.5','bold','#a35a00'));
+    if(typeof BAYATI_SCALE!=='undefined'&&BAYATI_SCALE[i]) svg.appendChild(txt(x,noteY+r+60,(i===0?'تونیک':faDec(BAYATI_SCALE[i].offset/2)+' پرده'),'8.5',(i===0?'bold':'normal'),(i===0?'#c99b1f':'#777')));
 
     // کلیک → صدا
     var freq=NOTE_FREQ_D4*Math.pow(2,(cumOff[i]||0)/12);
@@ -771,6 +774,16 @@ document.addEventListener('click', function(e){
     svg.appendChild(el('rect',{x:x-14,y:noteY+27,width:28,height:20,rx:'10',fill:'none',stroke:c,'stroke-width':'1.5'}));
     svg.appendChild(txt(x,noteY+37,interval,'11','bold',c));
   });
+  // سلسلهمراتب: ثلاثی ← جنس ← عقد ← مقام (از کارت «فواصل موسیقایی»)
+  if(typeof HIER_LAYERS!=='undefined'){
+    var by=noteY+r0()+78, bh=17;
+    HIER_LAYERS.forEach(function(l,k){
+      var y=by+k*(bh+5), x1=X(0)-16, x2=X(l.endDeg-1)+16;
+      svg.appendChild(el('rect',{x:x1,y:y,width:x2-x1,height:bh,rx:'8.5',fill:l.color}));
+      svg.appendChild(txt((x1+x2)/2,y+bh/2+0.5,l.name,'9.5','bold','#fff'));
+    });
+  }
+  function r0(){ return 16; }
 })();
 </script>
 
