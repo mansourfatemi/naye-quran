@@ -158,7 +158,7 @@
   <!-- ساختار جنسهای مقام بیات -->
   <div class="card" id="bayatiJinsCard">
     <h2>ساختار جنسهای مقام بیات</h2>
-    <div class="sub">چهار جنس متداخل، نام اصیل درجات و پردهها</div>
+    <div class="sub">چهار جنس متداخل، نام اصیل درجات و پردهها — با لمس هر درجه، نمونهٔ آوایی آن پخش میشود</div>
 
     <div style="overflow-x:auto;padding:4px 0;box-sizing:border-box;min-width:0;margin-top:12px">
       <svg id="svgBayatiJins" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:hidden;max-width:100%"></svg>
@@ -717,6 +717,18 @@ document.addEventListener('click', function(e){
   }
 
   var X = function(i){ return startX+step*i; };
+  // نمونههای آوایی درجات (بهجای نُت پیانو) — در صورت در دسترس نبودن، به پیانو برمیگردد
+  var VOICE_BASE='https://archive.org/download/naye-quran-audio/demo_voice/bayati/';
+  var voiceAu=null;
+  function playVoiceOrNote(i,freq){
+    try{ if(voiceAu){ voiceAu.pause(); voiceAu.src=''; } }catch(e){}
+    var done=false; function fb(){ if(done) return; done=true; ensureCtx(); playNote(freq,null); }
+    try{
+      voiceAu=new Audio(VOICE_BASE+(i<9?'0':'')+(i+1)+'.mp3');
+      voiceAu.onerror=fb;
+      var p=voiceAu.play(); if(p&&p.catch) p.catch(fb);
+    }catch(e){ fb(); }
+  }
 
   // 4 کروشه در دو ردیف
   bracket(X(0), X(3), 20, 12, c1, '\u062c\u0646\u0633 \u0628\u06cc\u0627\u062a');   // بیات 1-4 ردیف1
@@ -761,7 +773,7 @@ document.addEventListener('click', function(e){
     var freq=NOTE_FREQ_D4*Math.pow(2,(cumOff[i]||0)/12);
     var hit=el('circle',{cx:x,cy:noteY,r:r,fill:'transparent'});
     hit.style.cursor='pointer';
-    hit.addEventListener('click',function(){ ensureCtx(); playNote(freq,null); });
+    hit.addEventListener('click',function(){ playVoiceOrNote(i,freq); });
     svg.appendChild(hit);
   });
 
