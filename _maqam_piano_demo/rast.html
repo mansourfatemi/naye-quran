@@ -624,14 +624,15 @@ window.MAQAM_EXTRAS={
   // حالت نزولی: درجهٔ ۷ = سیبمل (عجم) → جنس فرع = نهاوند روی نوا
   descending:{
     degrees:[
-      {name:'راست',   label:'دو',            semis:0,    p:-2},
-      {name:'دوکاه',  label:'ر',             semis:2,    p:-1},
-      {name:'سیکاه',  label:'می\u200cنیم\u200cبمل', semis:3.5, p:0, acc:'half'},
-      {name:'جهارکاه',label:'فا',            semis:5,    p:1},
-      {name:'نوا',    label:'سل',            semis:7,    p:2},
-      {name:'حسینی',  label:'لا',            semis:9,    p:3},
-      {name:'عجم',    label:'سی\u200cبمل',   semis:10,   p:4, acc:'flat', voice:'d07n.mp3'},
-      {name:'کردان',  label:'دو',            semis:12,   p:5}
+      // نمونههای آوایی نزولی: n01 = اکتاو (کردان) ... n08 = استقرار (راست)
+      {name:'راست',   label:'دو',            semis:0,    p:-2, voice:'n08.mp3'},
+      {name:'دوکاه',  label:'ر',             semis:2,    p:-1, voice:'n07.mp3'},
+      {name:'سیکاه',  label:'می\u200cنیم\u200cبمل', semis:3.5, p:0, acc:'half', voice:'n06.mp3'},
+      {name:'جهارکاه',label:'فا',            semis:5,    p:1, voice:'n05.mp3'},
+      {name:'نوا',    label:'سل',            semis:7,    p:2, voice:'n04.mp3'},
+      {name:'حسینی',  label:'لا',            semis:9,    p:3, voice:'n03.mp3'},
+      {name:'عجم',    label:'سی\u200cبمل',   semis:10,   p:4, acc:'flat', voice:'n02.mp3'},
+      {name:'کردان',  label:'دو',            semis:12,   p:5, voice:'n01.mp3'}
     ],
     intervals:['1','3/4','3/4','1','1','1/2','1'],
     jins:[
