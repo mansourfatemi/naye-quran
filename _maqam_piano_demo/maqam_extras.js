@@ -86,7 +86,7 @@
   function jinsStop(){ try{ if(jinsAu) jinsAu.pause(); }catch(_){} if(jinsTimer) clearTimeout(jinsTimer); jinsTimer=null; if(jinsBtnOn){ jinsBtnOn.classList.remove('on'); jinsBtnOn.innerHTML='\u25B6'; } jinsBtnOn=null; }
   function jinsPlay(degs,btn,file){
     if(jinsBtnOn===btn){ jinsStop(); return; }
-    jinsStop(); try{ if(octAu&&!octAu.paused){ octAu.pause(); } }catch(_){} octReset();
+    jinsStop(); try{ if(octAu&&!octAu.paused){ octAu.pause(); } }catch(_){} octReset(); stopAllPlayers();
     jinsBtnOn=btn; btn.classList.add('on'); btn.innerHTML='\u23F8'; var k=0;
     function next(){ if(k>=degs.length||jinsBtnOn!==btn){ jinsStop(); return; } var d=degs[k++]; jinsAu=new Audio(BASE+'d'+(d<10?'0':'')+d+'.mp3');
       jinsAu.onended=function(){ jinsTimer=setTimeout(next,120); }; jinsAu.onerror=function(){ jinsTimer=setTimeout(next,300); }; var p=jinsAu.play(); if(p&&p.catch) p.catch(function(){ jinsTimer=setTimeout(next,300); }); }
@@ -96,13 +96,26 @@
   var octBtn=null, octMsg=null;
   function octLabel(){ return '\u25B6 '+(C.octaveLabel||'پخش اکتاو\u200cخوانی'); }
   function octReset(){ if(!octBtn) return; octBtn.classList.remove('on'); octBtn.innerHTML=octLabel(); }
+  // دکمهٔ پخش یک فایل (صعودی/نزولی) — با توقف سایر پخشها
+  var players=[];
+  function stopAllPlayers(){ players.forEach(function(p){ p.stop(); }); }
+  function makePlayer(btn,msg,file,label){
+    var a=null, on=false; function reset(){ on=false; btn.classList.remove('on'); btn.innerHTML='\u25B6 '+label; }
+    var P={stop:function(){ try{ if(a) a.pause(); }catch(_){} reset(); }};
+    btn.addEventListener('click',function(e){ e.stopPropagation(); if(on){ P.stop(); return; }
+      jinsStop(); stopAllPlayers(); msg.textContent=''; on=true; btn.classList.add('on'); btn.innerHTML='\u23F8 \u062a\u0648\u0642\u0641';
+      a=new Audio(BASE+file); a.onended=reset; var miss=function(){ reset(); msg.textContent='فایل صوتی هنوز در دسترس نیست'; }; a.onerror=miss; var pr=a.play(); if(pr&&pr.catch) pr.catch(miss); });
+    players.push(P); return P;
+  }
   function buildStaffBlock(){
     var wrap=document.createElement('div'); wrap.className='tz-keep staff-wrap'; wrap.id='mxStaffWrap';
     var first=C.degrees[0], last=C.degrees[C.degrees.length-1];
+    var hasDesc=!!(C.descending&&C.descending.degrees), ASC_L=C.ascLabel||'پخش آواخوانی صعودی', DESC_L=C.descLabel||'پخش آواخوانی نزولی';
     wrap.innerHTML='<div class="staff-title">🎼 '+(C.staffSub||('از '+(first.label||'')+' تا '+(last.label||'')+' — یک اکتاو'))+'</div>'
       +'<svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto"></svg>'
       +(C.octaveHint?'<div class="staff-hint">'+C.octaveHint+'</div>':'')
-      +'<div class="staff-ctrl"><button class="btn btn-octave" id="mxOctaveBtn">'+octLabel()+'</button><span class="staff-note" id="mxOctaveMsg"></span></div>'
+      +(hasDesc?'<div class="staff-ctrl"><button class="btn btn-octave" id="mxAscBtn">▶ '+ASC_L+'</button><span class="staff-note" id="mxAscMsg"></span></div>'
+               :'<div class="staff-ctrl"><button class="btn btn-octave" id="mxOctaveBtn">'+octLabel()+'</button><span class="staff-note" id="mxOctaveMsg"></span></div>')
       +((C.ajnas&&C.ajnas.length)?'<div class="ajnas-title">اجناس مقام '+C.title+'</div><div id="mxAjnas"></div>':'');
     var svg=wrap.querySelector('svg'); var W=380,H=135,top=38,gap=10,x0=58,dx=37;
     svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('preserveAspectRatio','xMidYMid meet');
@@ -114,11 +127,14 @@
       s2.appendChild(el('rect',{x:0,y:0,width:W,height:H,fill:'#fff',rx:8}));
       var dd=C.descending.degrees.map(function(d,i){ return {p:d.p,acc:d.acc,label:d.label,num:i+1}; }).reverse();
       drawStaff(s2,W,top,gap,x0,dx,dd,true,1);
-      var ctrl=wrap.querySelector('.staff-ctrl'); ctrl.insertAdjacentElement('beforebegin',t2); t2.insertAdjacentElement('afterend',s2);
+      var ctrl=wrap.querySelector('.staff-ctrl'); ctrl.insertAdjacentElement('afterend',t2); t2.insertAdjacentElement('afterend',s2);
+      var c2=document.createElement('div'); c2.className='staff-ctrl'; c2.innerHTML='<button class="btn btn-octave" id="mxDescBtn">▶ '+DESC_L+'</button><span class="staff-note" id="mxDescMsg"></span>'; s2.insertAdjacentElement('afterend',c2);
+      makePlayer(c2.querySelector('#mxDescBtn'),c2.querySelector('#mxDescMsg'),C.octaveDesc||'octave_desc.mp3',DESC_L);
     }
     octBtn=wrap.querySelector('#mxOctaveBtn'); octMsg=wrap.querySelector('#mxOctaveMsg');
     var octOn=false;
-    octBtn.addEventListener('click',function(e){ e.stopPropagation();
+    if(hasDesc){ makePlayer(wrap.querySelector('#mxAscBtn'),wrap.querySelector('#mxAscMsg'),C.octaveAsc||'octave_asc.mp3',ASC_L); }
+    if(octBtn) octBtn.addEventListener('click',function(e){ e.stopPropagation();
       if(octOn){ octOn=false; try{ if(octAu) octAu.pause(); }catch(_){} octReset(); return; }
       jinsStop(); octMsg.textContent=''; octOn=true; octBtn.classList.add('on'); octBtn.innerHTML='\u23F8 \u062a\u0648\u0642\u0641';
       var files=(C.octaveFiles||['octave.mp3']).slice(), played=0;
@@ -165,7 +181,7 @@
       pianoCard.id='mxStaffCard'; var h2=pianoCard.querySelector(':scope > h2'); h2.textContent='نمودار موسیقایی مقام '+C.title;
       h2.insertAdjacentElement('afterend',buildStaffBlock());
     }
-    window.addEventListener('pagehide',function(){ try{ if(octAu) octAu.pause(); if(voiceAu) voiceAu.pause(); jinsStop(); }catch(_){} });
+    window.addEventListener('pagehide',function(){ try{ if(octAu) octAu.pause(); if(voiceAu) voiceAu.pause(); jinsStop(); stopAllPlayers(); }catch(_){} });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
 })();
