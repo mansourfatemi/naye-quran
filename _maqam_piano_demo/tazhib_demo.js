@@ -9,10 +9,11 @@ window.addEventListener('load', function(){
       c.classList.add('tz-fold-card','tz-closed');
       var body = document.createElement('div'); body.className = 'tz-fold-body';
       var kids = Array.prototype.slice.call(c.childNodes);
-      for(var k=0;k<kids.length;k++){ if(kids[k]!==h2) body.appendChild(kids[k]); }
+      for(var k=0;k<kids.length;k++){ if(kids[k]===h2) continue; if(kids[k].classList && kids[k].classList.contains('tz-keep')) continue; body.appendChild(kids[k]); }
       c.appendChild(body);
+      var keeps=c.querySelectorAll(':scope > .tz-keep'), after=h2; for(var q=0;q<keeps.length;q++){ after.insertAdjacentElement('afterend', keeps[q]); after=keeps[q]; }
       var hint = document.createElement('div'); hint.className = 'tz-fold-hint'; hint.textContent = 'پیانو — شنیدن درجه\u200cها و سیر مقام (برای باز کردن لمس کنید)';
-      h2.insertAdjacentElement('afterend', hint);
+      after.insertAdjacentElement('afterend', hint);
       h2.addEventListener('click', function(){ c.classList.toggle('tz-closed'); });
       hint.addEventListener('click', function(){ c.classList.toggle('tz-closed'); });
       break;
