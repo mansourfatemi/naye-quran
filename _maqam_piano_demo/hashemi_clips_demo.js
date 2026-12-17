@@ -4,7 +4,8 @@
    ▶ = پیش‌شنود همین‌جا | لمس ردیف = باز شدن همان فراز در پخش‌کنندهٔ اصلی برای تمرین (#hclip=مقام:شماره). */
 (function(){
   var PAGE2MAQAM={ 'bayati':'بیات','rast':'رست','saba':'صبا','nahawand':'نهاوند','segah':'سه گاه','index':'حجاز','ajam':'عجم','kurd':'کرد' };
-  var APP_URL='../index.html';
+  /* برنامهٔ اصلی: ../index.html (PWA و پوشهٔ Android). در پوشهٔ منبع MultiQari فایل index.html وجود ندارد → نسخهٔ Android کنار آن. */
+  var APP_URL=(/\/MadreseTelavat_MultiQari\/_maqam_piano_demo\//i.test(location.pathname)&&!/MadreseTelavat_Android/i.test(location.pathname))?'../MadreseTelavat_Android/index.html':'../index.html';
   function pageKey(){ var p=(location.pathname||'').split('/').pop()||'index.html'; return p.replace(/\.html?$/i,'').toLowerCase(); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function isDark(){ try{ var v=localStorage.getItem('nq_darkMode'); if(v!==null) return v==='1'; }catch(e){} return !!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches); }
