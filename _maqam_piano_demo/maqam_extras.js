@@ -81,7 +81,9 @@
     });
     svg.appendChild(txt(W-20,top+2*gap,'\u2016',gap*1.2,'normal','#333'));
   }
-  function fraction(svg,x,y,iv){ var m=/^(\d+)\/(\d+)$/.exec(iv); if(!m){ svg.appendChild(txt(x,y+6,fa(iv),13)); return; }
+  function fraction(svg,x,y,iv){ var mm=/^(\d+)\s+(\d+)\/(\d+)$/.exec(iv), m=/^(\d+)\/(\d+)$/.exec(iv);
+    if(mm){ svg.appendChild(txt(x-9,y+6,fa(mm[1]),14)); x+=7; m=[null,mm[2],mm[3]]; }   // عدد مخلوط: ۱ + کسر پشتهای
+    if(!m){ svg.appendChild(txt(x,y+6,fa(iv),13)); return; }
     svg.appendChild(txt(x,y-1,fa(m[1]),10)); svg.appendChild(el('line',{x1:x-6,y1:y+5,x2:x+6,y2:y+5,stroke:'#222','stroke-width':1})); svg.appendChild(txt(x,y+12,fa(m[2]),10)); }
   function jinsStop(){ try{ if(jinsAu) jinsAu.pause(); }catch(_){} if(jinsTimer) clearTimeout(jinsTimer); jinsTimer=null; if(jinsBtnOn){ jinsBtnOn.classList.remove('on'); jinsBtnOn.innerHTML='\u25B6'; } jinsBtnOn=null; }
   function jinsPlay(degs,btn,file){
