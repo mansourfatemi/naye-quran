@@ -724,7 +724,7 @@ document.addEventListener('click', function(e){
     try{ if(voiceAu){ voiceAu.pause(); voiceAu.src=''; } }catch(e){}
     var done=false; function fb(){ if(done) return; done=true; ensureCtx(); playNote(freq,null); }
     try{
-      voiceAu=new Audio(VOICE_BASE+(i<9?'0':'')+(i+1)+'.mp3');
+      voiceAu=new Audio(VOICE_BASE+'d'+(i<9?'0':'')+(i+1)+'.mp3');
       voiceAu.onerror=fb;
       var p=voiceAu.play(); if(p&&p.catch) p.catch(fb);
     }catch(e){ fb(); }
