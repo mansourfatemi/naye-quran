@@ -5439,6 +5439,16 @@ const QARIS=[
 
 
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(e=>console.log(e));});}
+// ═══ پیوند عمیق از صفحههای آموزش تعاملی مقامات: #hclip=<مقام>:<شماره> → باز کردن قطعهٔ استاد هاشمی در پخشکنندهٔ اصلی ═══
+window.addEventListener('load',function(){try{
+  var hm=/[#&]hclip=([^&:]+):(\d+)/.exec(decodeURIComponent(location.hash||'')); if(!hm) return;
+  var maqam=hm[1], idx=parseInt(hm[2],10)-1;
+  var clips=((typeof QARI_MAQAM_CLIPS!=='undefined'&&QARI_MAQAM_CLIPS.hashemi)||{})[maqam]||[]; if(!clips[idx]) return;
+  var color=MCOLORS[maqam]||'#00897B';
+  openMaqamPage(); openMaqamDetail(maqam,color); openMaqamQariDetail(maqam,color,'hashemi'); openShahhatMaqamDetail(maqam,color,'hashemi');
+  jumpToFaraz(getShahhatVirtualQari('hashemi'), buildShahhatVirtualTilawat(maqam,'hashemi'), idx, maqam, color);
+  try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){}
+}catch(e){ console.warn('hclip',e); }});
 
 let _dp=null;
 
