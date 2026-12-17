@@ -22,24 +22,21 @@
 
   // ── صدای درجه: نمونهٔ آوایی یا پیانو ──
   var voiceAu=null;
-  function playDegree(i){
-    ctx(); try{ if(voiceAu){ voiceAu.onerror=null; voiceAu.pause(); } }catch(e){}
-    var done=false, f=freqOf(i); function fb(){ if(done) return; done=true; note(f); }
-    try{ voiceAu=new Audio(BASE+'d'+(i<9?'0':'')+(i+1)+'.mp3'); voiceAu.onerror=fb; var p=voiceAu.play(); if(p&&p.catch) p.catch(fb); }catch(e){ fb(); }
+  function playDegree(i, d){
+    d=d||C.degrees[i]; ctx(); try{ if(voiceAu){ voiceAu.onerror=null; voiceAu.pause(); } }catch(e){}
+    var done=false, f=(C.tonicFreq||261.626)*Math.pow(2,(d.semis||0)/12); function fb(){ if(done) return; done=true; note(f); }
+    try{ voiceAu=new Audio(BASE+(d.voice||('d'+(i<9?'0':'')+(i+1)+'.mp3'))); voiceAu.onerror=fb; var p=voiceAu.play(); if(p&&p.catch) p.catch(fb); }catch(e){ fb(); }
   }
 
   // ── (2) کارت ساختار جنسها ──
-  function buildJinsCard(){
-    var N=C.degrees.length, step=52, startX=36, endPad=36, noteY=115, H=198, W=startX+step*(N-1)+endPad;
-    var card=document.createElement('div'); card.className='card'; card.id='mxJinsCard';
-    card.innerHTML='<h2>ساختار جنسهای مقام '+C.title+'</h2><div class="sub">'+(C.jinsSub||'جنسهای سازنده، نام اصیل درجات و پردهها — با لمس هر درجه، نمونهٔ آوایی آن پخش میشود')+'</div><div style="overflow-x:auto;padding:4px 0;box-sizing:border-box;min-width:0;margin-top:12px"><svg xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:hidden;max-width:100%;width:100%;height:auto"></svg></div>';
-    var svg=card.querySelector('svg'); svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+  function drawJinsSvg(svg, DEG, IVS, J, opts){
+    opts=opts||{}; var N=DEG.length, step=52, startX=36, endPad=36, noteY=115, H=198, W=startX+step*(N-1)+endPad;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('preserveAspectRatio','xMidYMid meet');
     var X=function(i){ return startX+step*i; };
-    var J=C.jins||[];
     J.forEach(function(j){ var y=20+(j.row||0)*18, x1=X(j.from-1), x2=X(j.to-1);
       [el('line',{x1:x1+1,y1:y,x2:x1+1,y2:y+12,stroke:j.color,'stroke-width':2.5}),el('line',{x1:x1,y1:y,x2:x2,y2:y,stroke:j.color,'stroke-width':2.5}),el('line',{x1:x2-1,y1:y,x2:x2-1,y2:y+12,stroke:j.color,'stroke-width':2.5}),txt((x1+x2)/2,y-8,j.name,10,'bold',j.color)].forEach(function(e){svg.appendChild(e);}); });
     svg.appendChild(el('line',{x1:X(0),y1:noteY,x2:X(N-1),y2:noteY,stroke:'#555','stroke-width':2}));
-    C.degrees.forEach(function(d,i){
+    DEG.forEach(function(d,i){
       var x=X(i), r=16, cols=J.filter(function(j){ return i+1>=j.from && i+1<=j.to; }).map(function(j){ return j.color; });
       if(!cols.length) cols=['#888'];
       if(cols.length===1){ svg.appendChild(el('circle',{cx:x,cy:noteY,r:r,fill:cols[0],stroke:'#fff','stroke-width':2})); }
@@ -47,12 +44,23 @@
       svg.appendChild(txt(x,noteY,String(i+1),11,'bold','#fff'));
       svg.appendChild(txt(x,noteY+r+40,d.name||'',9.5,'bold','#a35a00'));
       svg.appendChild(txt(x,noteY+r+54,(i===0?'تونیک':faDec((d.semis||0)/2)+' پرده'),8.5,(i===0?'bold':'normal'),(i===0?'#c99b1f':'#777')));
-      var hit=el('circle',{cx:x,cy:noteY,r:r,fill:'transparent'}); hit.style.cursor='pointer'; hit.addEventListener('click',function(){ playDegree(i); }); svg.appendChild(hit);
+      var hit=el('circle',{cx:x,cy:noteY,r:r,fill:'transparent'}); hit.style.cursor='pointer'; hit.addEventListener('click',function(){ playDegree(i, d); }); svg.appendChild(hit);
+      if(opts.arrowTo===i+1){ var ax=x+step-18; svg.appendChild(el('line',{x1:x+step-20,y1:noteY,x2:x+22,y2:noteY,stroke:'#c62828','stroke-width':3})); svg.appendChild(el('path',{d:'M'+(x+22)+' '+noteY+' L'+(x+32)+' '+(noteY-6)+' L'+(x+32)+' '+(noteY+6)+' Z',fill:'#c62828'})); }
     });
-    (C.intervals||[]).forEach(function(iv,i){ var x=X(i)+step/2, j=J.filter(function(jj){ return i+1>=jj.from && i+2<=jj.to; })[0], c=j?j.color:'#888';
+    (IVS||[]).forEach(function(iv,i){ var x=X(i)+step/2, j=J.filter(function(jj){ return i+1>=jj.from && i+2<=jj.to; })[0], c=j?j.color:'#888';
       svg.appendChild(el('line',{x1:x,y1:noteY+18,x2:x,y2:noteY+26,stroke:c,'stroke-width':1.5,'stroke-dasharray':'3,2'}));
       svg.appendChild(el('rect',{x:x-14,y:noteY+27,width:28,height:20,rx:10,fill:c,opacity:0.2})); svg.appendChild(el('rect',{x:x-14,y:noteY+27,width:28,height:20,rx:10,fill:'none',stroke:c,'stroke-width':1.5}));
       svg.appendChild(txt(x,noteY+37,ivLabel(iv),11,'bold',c)); });
+  }
+  function buildJinsCard(){
+    var card=document.createElement('div'); card.className='card'; card.id='mxJinsCard';
+    var hasDesc=!!(C.descending&&C.descending.degrees);
+    card.innerHTML='<h2>ساختار جنسهای مقام '+C.title+'</h2><div class="sub">'+(C.jinsSub||'جنسهای سازنده، نام اصیل درجات و پردهها — با لمس هر درجه، نمونهٔ آوایی آن پخش میشود')+'</div>'
+      +(hasDesc?'<div class="mx-dir">⬆ در حالت صعودی</div>':'')
+      +'<div style="overflow-x:auto;padding:4px 0;box-sizing:border-box;min-width:0;margin-top:8px"><svg xmlns="http://www.w3.org/2000/svg" class="mx-asc" style="display:block;overflow:hidden;max-width:100%;width:100%;height:auto"></svg></div>'
+      +(hasDesc?'<div class="mx-dir">⬇ در حالت نزولی</div><div style="overflow-x:auto;padding:4px 0;box-sizing:border-box;min-width:0;margin-top:4px"><svg xmlns="http://www.w3.org/2000/svg" class="mx-desc" style="display:block;overflow:hidden;max-width:100%;width:100%;height:auto"></svg></div>':'');
+    drawJinsSvg(card.querySelector('svg.mx-asc'), C.degrees, C.intervals, C.jins||[], {});
+    if(hasDesc) drawJinsSvg(card.querySelector('svg.mx-desc'), C.descending.degrees, C.descending.intervals||C.intervals, C.descending.jins||C.jins||[], {arrowTo:C.degrees.length-1});
     return card;
   }
 
@@ -69,7 +77,7 @@
       if(nt.acc){ svg.appendChild(txt(x-rx-7,y-1,'\u266D',gap*1.5,'normal','#222','Segoe UI Symbol,Noto Sans Symbols,Arial,serif')); if(nt.acc==='half') svg.appendChild(el('line',{x1:x-rx-12,y1:y+3,x2:x-rx-2,y2:y-gap*0.9,stroke:'#222','stroke-width':1.3})); }
       svg.appendChild(el('ellipse',{cx:x,cy:y,rx:rx,ry:ry,fill:'#222',transform:'rotate(-20 '+x+' '+y+')'}));
       var up=y>=top+2*gap, sx=up?x+rx-0.4:x-rx+0.4; svg.appendChild(el('line',{x1:sx,y1:y,x2:sx,y2:up?y-gap*2.7:y+gap*2.7,stroke:'#222','stroke-width':1.3}));
-      if(withLabels){ svg.appendChild(txt(x,top+6.2*gap,nt.label||'',8.5,'normal','#8a6a1f')); svg.appendChild(txt(x,top+7.6*gap,String(i+1),9,'normal','#1b5e20')); }
+      if(withLabels){ svg.appendChild(txt(x,top+6.2*gap,nt.label||'',8.5,'normal','#8a6a1f')); svg.appendChild(txt(x,top+7.6*gap,String(nt.num||(i+1)),9,'normal','#1b5e20')); }
     });
     svg.appendChild(txt(W-20,top+2*gap,'\u2016',gap*1.2,'normal','#333'));
   }
@@ -100,6 +108,14 @@
     svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('preserveAspectRatio','xMidYMid meet');
     svg.appendChild(el('rect',{x:0,y:0,width:W,height:H,fill:'#fff',rx:8}));
     drawStaff(svg,W,top,gap,x0,dx,C.degrees.map(function(d){ return {p:d.p,acc:d.acc,label:d.label}; }),true,1);
+    if(C.descending&&C.descending.degrees){
+      var t2=document.createElement('div'); t2.className='staff-title'; t2.style.marginTop='8px'; t2.textContent='🎼 '+(C.descending.staffSub||'در حالت نزولی');
+      var s2=el('svg',{viewBox:'0 0 '+W+' '+H,preserveAspectRatio:'xMidYMid meet'}); s2.style.cssText='display:block;width:100%;height:auto';
+      s2.appendChild(el('rect',{x:0,y:0,width:W,height:H,fill:'#fff',rx:8}));
+      var dd=C.descending.degrees.map(function(d,i){ return {p:d.p,acc:d.acc,label:d.label,num:i+1}; }).reverse();
+      drawStaff(s2,W,top,gap,x0,dx,dd,true,1);
+      var ctrl=wrap.querySelector('.staff-ctrl'); ctrl.insertAdjacentElement('beforebegin',t2); t2.insertAdjacentElement('afterend',s2);
+    }
     octBtn=wrap.querySelector('#mxOctaveBtn'); octMsg=wrap.querySelector('#mxOctaveMsg');
     octBtn.addEventListener('click',function(e){ e.stopPropagation();
       if(octAu&&!octAu.paused){ octAu.pause(); octReset(); return; }
@@ -124,7 +140,7 @@
   function injectCSS(){
     var st=document.createElement('style'); st.id='mxStyle';
     st.textContent='.staff-wrap{margin:8px 0 4px;padding:10px 8px 6px;border:1px solid #e3d5ad;border-radius:12px;background:#fffdf7}.staff-title{font-size:.82em;font-weight:bold;color:#1b5e20;text-align:center;margin-bottom:4px}'
-      +'.staff-hint{font-size:.78em;color:#555;text-align:right;margin:4px 6px 0;line-height:1.7}.staff-ctrl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;flex-wrap:wrap}.btn-octave{background:#1b5e20;color:#fff;height:40px;font-size:.85em}.btn-octave.on{background:#c9962b;color:#1a1a2e}.staff-note{font-size:.72em;color:#8a6a1f}'
+      +'.mx-dir{font-size:.8em;font-weight:bold;color:#8a6a1f;text-align:right;margin:10px 6px 0}.staff-hint{font-size:.78em;color:#555;text-align:right;margin:4px 6px 0;line-height:1.7}.staff-ctrl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;flex-wrap:wrap}.btn-octave{background:#1b5e20;color:#fff;height:40px;font-size:.85em}.btn-octave.on{background:#c9962b;color:#1a1a2e}.staff-note{font-size:.72em;color:#8a6a1f}'
       +'.ajnas-title{font-size:.85em;font-weight:bold;color:#1b5e20;text-align:right;margin:14px 4px 6px;padding-top:10px;border-top:1px dashed #d8c48a}.jins-box{border:1px solid #e3d5ad;border-radius:10px;background:#fff;margin:8px 0;padding:8px}'
       +'.jins-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}.jins-name{font-weight:bold;color:#8a6a1f;font-size:.9em}.jins-play{border:1px solid #c9962b;background:#fdf9ec;color:#1b5e20;border-radius:8px;width:34px;height:30px;cursor:pointer;font-size:.8em}.jins-play.on{background:#1b5e20;color:#fff}'
       +'#mxStaffCard .tz-fold-hint,#mxStaffCard .tz-fold-body{display:none!important}#mxStaffCard .staff-wrap{margin-bottom:0}#mxStaffCard > h2{cursor:default;padding-right:0}#mxStaffCard > h2::before{display:none}';
