@@ -5447,6 +5447,7 @@ window.addEventListener('load',function(){try{
   var color=MCOLORS[maqam]||'#00897B';
   openMaqamPage(); openMaqamDetail(maqam,color); openMaqamQariDetail(maqam,color,'hashemi'); openShahhatMaqamDetail(maqam,color,'hashemi');
   jumpToFaraz(getShahhatVirtualQari('hashemi'), buildShahhatVirtualTilawat(maqam,'hashemi'), idx, maqam, color);
+  if(cameFromMaqamDetail) cameFromMaqamDetail.fromDemo=true; // بازگشت از پخشکننده → همان صفحهٔ آموزش تعاملی
   try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){}
 }catch(e){ console.warn('hclip',e); }});
 
@@ -10259,6 +10260,8 @@ goBack=function(){
     const cfm=cameFromMaqamDetail; cameFromMaqamDetail=null;
 
     au.pause(); pl=false;
+
+    if(cfm.fromDemo && history.length>1){ history.back(); return; } // آمده از صفحهٔ آموزش تعاملی مقام
 
     document.getElementById("playerPage").style.display="none";
 

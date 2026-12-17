@@ -44,6 +44,7 @@
   }
   function openInApp(maqam,i){
     try{ if(window._hcAudio){ window._hcAudio.pause(); } }catch(e){}
+    try{ sessionStorage.setItem('hc_reopen', maqam); }catch(e){}
     window.location.href=APP_URL+'#hclip='+encodeURIComponent(maqam)+':'+(i+1);
   }
   function build(maqam, clips){
@@ -86,6 +87,8 @@
       var card=build(maqam,clips);
       var titles=document.querySelectorAll('.legend-title'), anchor=null;
       for(var i=0;i<titles.length;i++){ if(/ترکیبات آن/.test(titles[i].textContent)){ anchor=titles[i]; break; } }
+      var reopen=false; try{ reopen=sessionStorage.getItem('hc_reopen')===maqam; if(reopen) sessionStorage.removeItem('hc_reopen'); }catch(e){}
+      if(reopen){ card.classList.add('open'); setTimeout(function(){ try{ card.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){} },150); }
       if(anchor){ anchor.parentNode.insertBefore(card,anchor); return; }
       var cards=document.querySelectorAll('.app > .card'), piano=null;
       for(var j=0;j<cards.length;j++){ var h2=cards[j].querySelector(':scope > h2'); if(h2 && /شروع\s*می\u200c?شود|پیانوی تعاملی/.test(h2.textContent)){ piano=cards[j]; break; } }
