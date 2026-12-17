@@ -756,7 +756,8 @@ document.addEventListener('click', function(e){
     {name:'جنس بیات', degs:[1,2,3,4], ivs:['3/4','3/4','1'], audio:'jins_bayati.mp3'},
     {name:'جنس نهاوند', degs:[4,5,6,7], ivs:['1','1/2','1'], audio:'jins_nahawand.mp3'},
     // p = جایگاه دیاتونیک روی حامل (می۴ = خط اول = 0؛ هر پله = نیمفاصلهٔ حامل؛ منفی = زیر حامل)
-    {name:'جنس عجم (عجم عُشیران)', degs:null, pos:[{p:-3,acc:'flat'},{p:-2},{p:-1},{p:0,acc:'flat'}], ivs:['1','1','1/2'], audio:'jins_ajam.mp3'}
+    {name:'جنس عجم (عجم عُشیران)', degs:null, pos:[{p:-3,acc:'flat'},{p:-2},{p:-1},{p:0,acc:'flat'}], ivs:['1','1','1/2'], audio:'jins_ajam.mp3'},
+    {name:'جنس کرد', degs:null, pos:[{p:-1},{p:0,acc:'flat'},{p:1},{p:2}], ivs:['1/2','1','1'], audio:'jins_kurd.mp3'}
   ];
   var FA_D={'0':'۰','1':'۱','2':'۲','3':'۳','4':'۴','5':'۵','6':'۶','7':'۷','8':'۸','9':'۹'};
   function fa(s){ return String(s).replace(/[0-9]/g,function(d){return FA_D[d];}); }
