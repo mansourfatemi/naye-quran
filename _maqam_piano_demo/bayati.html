@@ -113,6 +113,9 @@
   .btn-octave{background:#1b5e20;color:#fff;height:40px;font-size:.85em}
   .btn-octave.on{background:#c9962b;color:#1a1a2e}
   .staff-note{font-size:.72em;color:#8a6a1f}
+  /* پیانوی تاشو در کارت نمودار حذف شد (DOM برای اسکریپتها حفظ میشود) */
+  #bayatiStaffCard .tz-fold-hint,#bayatiStaffCard .tz-fold-body{display:none!important}
+  #bayatiStaffCard .staff-wrap{margin-bottom:0}
 </style>
 <link rel="stylesheet" href="tazhib_demo.css">
 <script src="tazhib_demo.js"></script>
@@ -171,7 +174,7 @@
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" id="bayatiStaffCard">
     <h2>نمودار موسیقایی مقام بیات</h2>
     <div class="tz-keep staff-wrap" id="bayatiStaffWrap">
       <div class="staff-title">🎼 از ر (D) تا ر (D) — یک اکتاو</div>
