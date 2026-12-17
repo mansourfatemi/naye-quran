@@ -74,7 +74,8 @@
       var x=x0+i*dx, y=top+4*gap-nt.p*(gap/2), rx=gap*0.56, ry=gap*0.4;
       for(var L=-2; L>=nt.p; L-=2){ var ly=top+4*gap-L*(gap/2); svg.appendChild(el('line',{x1:x-rx-4,y1:ly,x2:x+rx+4,y2:ly,stroke:'#333','stroke-width':1})); }
       for(var U=10; U<=nt.p; U+=2){ var uy=top+4*gap-U*(gap/2); svg.appendChild(el('line',{x1:x-rx-4,y1:uy,x2:x+rx+4,y2:uy,stroke:'#333','stroke-width':1})); }
-      if(nt.acc){ svg.appendChild(txt(x-rx-7,y-1,'\u266D',gap*1.5,'normal','#222','Segoe UI Symbol,Noto Sans Symbols,Arial,serif')); if(nt.acc==='half') svg.appendChild(el('line',{x1:x-rx-12,y1:y+3,x2:x-rx-2,y2:y-gap*0.9,stroke:'#222','stroke-width':1.3})); }
+      if(nt.acc==='sharp'){ svg.appendChild(txt(x-rx-7,y,'\u266F',gap*1.4,'normal','#222','Segoe UI Symbol,Noto Sans Symbols,Arial,serif')); }
+      else if(nt.acc){ svg.appendChild(txt(x-rx-7,y-1,'\u266D',gap*1.5,'normal','#222','Segoe UI Symbol,Noto Sans Symbols,Arial,serif')); if(nt.acc==='half') svg.appendChild(el('line',{x1:x-rx-12,y1:y+3,x2:x-rx-2,y2:y-gap*0.9,stroke:'#222','stroke-width':1.3})); }
       svg.appendChild(el('ellipse',{cx:x,cy:y,rx:rx,ry:ry,fill:'#222',transform:'rotate(-20 '+x+' '+y+')'}));
       var up=y>=top+2*gap, sx=up?x+rx-0.4:x-rx+0.4; svg.appendChild(el('line',{x1:sx,y1:y,x2:sx,y2:up?y-gap*2.7:y+gap*2.7,stroke:'#222','stroke-width':1.3}));
       if(withLabels){ svg.appendChild(txt(x,top+6.2*gap,nt.label||'',8.5,'normal','#8a6a1f')); svg.appendChild(txt(x,top+7.6*gap,String(nt.num||(i+1)),9,'normal','#1b5e20')); }
