@@ -74,3 +74,31 @@ window.addEventListener('load', function(){
     try{ new MutationObserver(function(){ enhance(); }).observe(document.body, {childList:true, subtree:true}); }catch(e){}
   });
 })();
+
+/* دکمهٔ «← بازگشت» در هدر صفحههای آموزش تعاملی (مثل هدر برنامهٔ اصلی). history.back اگر ممکن بود، وگرنه برگشت به برنامه. */
+(function(){
+  function appUrl(){
+    var p=location.pathname||'';
+    return (/\/MadreseTelavat_MultiQari\/_maqam_piano_demo\//i.test(p)&&!/MadreseTelavat_Android/i.test(p))?'../MadreseTelavat_Android/index.html':'../index.html';
+  }
+  function goBack(){
+    try{ if(window._hcAudio) window._hcAudio.pause(); }catch(e){}
+    if(document.referrer || history.length>1){ history.back(); setTimeout(function(){ location.href=appUrl(); },700); }
+    else { location.href=appUrl(); }
+  }
+  window.addEventListener('load', function(){
+    try{
+      var h=document.querySelector('.header'); if(!h || h.querySelector('.tz-back-btn')) return;
+      var st=document.createElement('style');
+      st.textContent='.header{position:relative}'+
+        '.tz-back-btn{position:absolute;left:12px;top:50%;transform:translateY(-50%);border:1px solid #c9962b;background:#fffdf7;color:#1b5e20;border-radius:20px;padding:6px 14px;font-size:.8em;font-weight:bold;cursor:pointer;font-family:inherit;box-shadow:0 1px 4px rgba(0,0,0,.12);white-space:nowrap}'+
+        '.tz-back-btn:active{background:#1b5e20;color:#fff}'+
+        '@media (max-width:360px){.tz-back-btn{padding:5px 10px;font-size:.74em}}';
+      document.head.appendChild(st);
+      var b=document.createElement('button'); b.className='tz-back-btn'; b.type='button'; b.innerHTML='\u2190 \u0628\u0627\u0632\u06af\u0634\u062a'; b.title='بازگشت';
+      b.addEventListener('click', goBack);
+      h.appendChild(b);
+      var h1=h.querySelector('h1'); if(h1){ h1.style.padding='0 96px'; }
+    }catch(e){ console.warn('tz-back', e); }
+  });
+})();
