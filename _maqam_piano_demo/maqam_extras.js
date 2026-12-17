@@ -33,7 +33,7 @@
     opts=opts||{}; var N=DEG.length, step=52, startX=36, endPad=36, noteY=115, H=198, W=startX+step*(N-1)+endPad;
     svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('preserveAspectRatio','xMidYMid meet');
     var X=function(i){ return startX+step*i; };
-    J.forEach(function(j){ var y=20+(j.row||0)*18, x1=X(j.from-1), x2=X(j.to-1);
+    J.forEach(function(j){ var y=14+(j.row||0)*27, x1=X(j.from-1), x2=X(j.to-1);
       [el('line',{x1:x1+1,y1:y,x2:x1+1,y2:y+12,stroke:j.color,'stroke-width':2.5}),el('line',{x1:x1,y1:y,x2:x2,y2:y,stroke:j.color,'stroke-width':2.5}),el('line',{x1:x2-1,y1:y,x2:x2-1,y2:y+12,stroke:j.color,'stroke-width':2.5}),txt((x1+x2)/2,y-8,j.name,10,'bold',j.color)].forEach(function(e){svg.appendChild(e);}); });
     svg.appendChild(el('line',{x1:X(0),y1:noteY,x2:X(N-1),y2:noteY,stroke:'#555','stroke-width':2}));
     DEG.forEach(function(d,i){
