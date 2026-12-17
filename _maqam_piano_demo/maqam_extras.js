@@ -18,7 +18,7 @@
   function note(freq){ try{ if(typeof playNote==='function') playNote(freq,null); }catch(e){} }
   function freqOf(i){ var d=C.degrees[i]; return (C.tonicFreq||261.626)*Math.pow(2,(d.semis||0)/12); }
   var SEMI={'1':2,'1/2':1,'3/4':1.5,'1 1/2':3,'1\u00BD':3,'\u00BD':1,'\u00BE':1.5};
-  function ivLabel(iv){ return iv==='1/2'?'\u00BD':iv==='3/4'?'\u00BE':iv==='1 1/2'?'1\u00BD':iv; }
+  function ivLabel(iv){ var v=iv==='1/2'?'\u00BD':iv==='3/4'?'\u00BE':iv==='1 1/2'?'1\u00BD':iv; return '\u2066'+v+'\u2069'; } /* LRI...PDI: جلوگیری از وارونگی «11⁄2» در بافت راستبهچپ */
 
   // ── صدای درجه: نمونهٔ آوایی یا پیانو ──
   var voiceAu=null;
@@ -171,12 +171,14 @@
   function run(){
     if(document.getElementById('mxStyle')) return; injectCSS();
     var cards=Array.prototype.slice.call(document.querySelectorAll('.app > .card, #mainView > .card'));
-    var ivCard=null, pianoCard=null;
-    cards.forEach(function(c){ var h2=c.querySelector(':scope > h2'); if(!h2) return; var t=h2.textContent;
-      if(/^فواصل موسیقایی/.test(t.trim())) ivCard=c;
+    var ivCard=null, pianoCard=null, oldJins=null;
+    cards.forEach(function(c){ var h2=c.querySelector(':scope > h2'); if(!h2) return; var t=h2.textContent.trim();
+      if(/^فواصل موسیقایی/.test(t)) ivCard=c;
+      if(/^ساختار جنس/.test(t) && c.id!=='mxJinsCard') oldJins=c;
       if(/شروع\s*می\u200c?شود|پیانوی تعاملی/.test(t) && !pianoCard) pianoCard=c; });
-    if(ivCard){ ivCard.style.display='none'; if(!document.getElementById('mxJinsCard')) ivCard.insertAdjacentElement('afterend',buildJinsCard()); }
-    else if(pianoCard && !document.getElementById('mxJinsCard')) pianoCard.insertAdjacentElement('beforebegin',buildJinsCard());
+    if(ivCard) ivCard.style.display='none';
+    if(oldJins) oldJins.style.display='none'; // کارت SVG قدیمی صفحه — DOM برای اسکریپتها میماند
+    if(!document.getElementById('mxJinsCard')){ var anchor=oldJins||ivCard; if(anchor) anchor.insertAdjacentElement('afterend',buildJinsCard()); else if(pianoCard) pianoCard.insertAdjacentElement('beforebegin',buildJinsCard()); }
     if(pianoCard && !document.getElementById('mxStaffWrap')){
       pianoCard.id='mxStaffCard'; var h2=pianoCard.querySelector(':scope > h2'); h2.textContent='نمودار موسیقایی مقام '+C.title;
       h2.insertAdjacentElement('afterend',buildStaffBlock());

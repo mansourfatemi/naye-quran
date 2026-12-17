@@ -763,5 +763,29 @@ function renderComboJinsDiagram(comboId){
 window.addEventListener('load', renderSabaJinsSVG);
 window.addEventListener('resize', renderSabaJinsSVG);
 </script>
+<script>
+/* پیکربندی افزونهٔ مشترک (maqam_extras.js) — مقام صبا، استقرار ر۴ */
+window.MAQAM_EXTRAS={
+  key:'saba', title:'صبا', tonicFreq:293.665,
+  degrees:[
+    {name:'دوکاه',      label:'ر',             semis:0,   p:-1},
+    {name:'سیکاه',      label:'می‌نیم‌بمل', semis:1.5, p:0, acc:'half'},
+    {name:'جهارکاه',    label:'فا',            semis:3,   p:1},
+    {name:'حجاز / صبا', label:'سل‌بمل',   semis:4,   p:2, acc:'flat'},
+    {name:'حسینی',      label:'لا',            semis:7,   p:3},
+    {name:'عجم',        label:'سی‌بمل',   semis:8,   p:4, acc:'flat'},
+    {name:'کردان',      label:'دو',            semis:10,  p:5},
+    {name:'محیّر',      label:'ر',             semis:12,  p:6}
+  ],
+  intervals:['3/4','3/4','1/2','1 1/2','1/2','1','1'],
+  jins:[
+    {name:'جنس صبا',  from:1, to:4, color:'#2e7d32', row:0},
+    {name:'جنس حجاز', from:3, to:6, color:'#e65100', row:1},
+    {name:'جنس کرد',  from:5, to:8, color:'#6a1b9a', row:0}
+  ],
+  ajnas:[]
+};
+</script>
+<script src="maqam_extras.js"></script>
 </body>
 </html>
