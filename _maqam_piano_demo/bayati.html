@@ -753,7 +753,7 @@ document.addEventListener('click', function(e){
   });
   // ── اجناس مقام بیات (دادهمحور — برای افزودن جنس جدید فقط به آرایه اضافه کنید) ──
   var BAYATI_AJNAS=[
-    {name:'جنس بیات', degs:[1,2,3,4], ivs:['3/4','3/4','1']}
+    {name:'جنس بیات', degs:[1,2,3,4], ivs:['3/4','3/4','1'], audio:'jins_bayati.mp3'}
   ];
   var FA_D={'0':'۰','1':'۱','2':'۲','3':'۳','4':'۴','5':'۵','6':'۶','7':'۷','8':'۸','9':'۹'};
   function fa(s){ return String(s).replace(/[0-9]/g,function(d){return FA_D[d];}); }
@@ -765,11 +765,16 @@ document.addEventListener('click', function(e){
   }
   var jinsAu=null, jinsTimer=null, jinsBtnOn=null;
   function jinsStop(){ try{ if(jinsAu) jinsAu.pause(); }catch(_){} if(jinsTimer) clearTimeout(jinsTimer); jinsTimer=null; if(jinsBtnOn){ jinsBtnOn.classList.remove('on'); jinsBtnOn.innerHTML='\u25B6'; } jinsBtnOn=null; }
-  function jinsPlay(degs,btn){
+  function jinsPlay(degs,btn,file){
     if(jinsBtnOn===btn){ jinsStop(); return; }
     jinsStop(); try{ if(au&&!au.paused){ au.pause(); reset(); } }catch(_){}
     jinsBtnOn=btn; btn.classList.add('on'); btn.innerHTML='\u23F8';
     var k=0;
+    if(file){ // ضبط اختصاصی جنس؛ اگر در دسترس نبود → پخش پیدرپی درجهها
+      jinsAu=new Audio(BASE+file); jinsAu.onended=function(){ jinsStop(); }; jinsAu.onerror=function(){ if(jinsBtnOn===btn) next(); };
+      var pp=jinsAu.play(); if(pp&&pp.catch) pp.catch(function(){ if(jinsBtnOn===btn) next(); });
+      return;
+    }
     function next(){
       if(k>=degs.length||jinsBtnOn!==btn){ jinsStop(); return; }
       var d=degs[k++]; jinsAu=new Audio(BASE+'d'+(d<10?'0':'')+d+'.mp3');
@@ -813,7 +818,7 @@ document.addEventListener('click', function(e){
       });
       s.appendChild(txt(JW-26,stop+2*sgap,'\u2016',10,'#333'));
       box.appendChild(s);
-      box.querySelector('.jins-play').addEventListener('click',function(e){ e.stopPropagation(); jinsPlay(j.degs,this); });
+      box.querySelector('.jins-play').addEventListener('click',function(e){ e.stopPropagation(); jinsPlay(j.degs,this,j.audio); });
       ajWrap.appendChild(box);
     });
   }
