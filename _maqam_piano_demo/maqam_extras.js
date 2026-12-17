@@ -86,7 +86,7 @@
   function jinsStop(){ try{ if(jinsAu) jinsAu.pause(); }catch(_){} if(jinsTimer) clearTimeout(jinsTimer); jinsTimer=null; if(jinsBtnOn){ jinsBtnOn.classList.remove('on'); jinsBtnOn.innerHTML='\u25B6'; } jinsBtnOn=null; }
   function jinsPlay(degs,btn,file){
     if(jinsBtnOn===btn){ jinsStop(); return; }
-    jinsStop(); try{ if(octAu&&!octAu.paused){ octAu.pause(); octReset(); } }catch(_){}
+    jinsStop(); try{ if(octAu&&!octAu.paused){ octAu.pause(); } }catch(_){} octReset();
     jinsBtnOn=btn; btn.classList.add('on'); btn.innerHTML='\u23F8'; var k=0;
     function next(){ if(k>=degs.length||jinsBtnOn!==btn){ jinsStop(); return; } var d=degs[k++]; jinsAu=new Audio(BASE+'d'+(d<10?'0':'')+d+'.mp3');
       jinsAu.onended=function(){ jinsTimer=setTimeout(next,120); }; jinsAu.onerror=function(){ jinsTimer=setTimeout(next,300); }; var p=jinsAu.play(); if(p&&p.catch) p.catch(function(){ jinsTimer=setTimeout(next,300); }); }
@@ -117,11 +117,16 @@
       var ctrl=wrap.querySelector('.staff-ctrl'); ctrl.insertAdjacentElement('beforebegin',t2); t2.insertAdjacentElement('afterend',s2);
     }
     octBtn=wrap.querySelector('#mxOctaveBtn'); octMsg=wrap.querySelector('#mxOctaveMsg');
+    var octOn=false;
     octBtn.addEventListener('click',function(e){ e.stopPropagation();
-      if(octAu&&!octAu.paused){ octAu.pause(); octReset(); return; }
-      jinsStop(); octMsg.textContent=''; octAu=new Audio(BASE+'octave.mp3'); octAu.onended=octReset;
-      var miss=function(){ octReset(); octMsg.textContent='فایل صوتی اکتاو\u200cخوانی هنوز در دسترس نیست'; };
-      octAu.onerror=miss; var p=octAu.play(); if(p&&p.catch) p.catch(miss); octBtn.classList.add('on'); octBtn.innerHTML='\u23F8 \u062a\u0648\u0642\u0641'; });
+      if(octOn){ octOn=false; try{ if(octAu) octAu.pause(); }catch(_){} octReset(); return; }
+      jinsStop(); octMsg.textContent=''; octOn=true; octBtn.classList.add('on'); octBtn.innerHTML='\u23F8 \u062a\u0648\u0642\u0641';
+      var files=(C.octaveFiles||['octave.mp3']).slice(), played=0;
+      function finish(){ octOn=false; octReset(); if(!played) octMsg.textContent='فایل صوتی اکتاو\u200cخوانی هنوز در دسترس نیست'; }
+      function nextFile(){ if(!octOn) return; if(!files.length){ finish(); return; } var f=files.shift(); octAu=new Audio(BASE+f);
+        octAu.onplaying=function(){ played++; }; octAu.onended=function(){ setTimeout(nextFile,250); }; octAu.onerror=function(){ nextFile(); };
+        var p=octAu.play(); if(p&&p.catch) p.catch(function(){ nextFile(); }); }
+      nextFile(); });
     var aj=wrap.querySelector('#mxAjnas');
     if(aj){ C.ajnas.forEach(function(j){
       var box=document.createElement('div'); box.className='jins-box';
