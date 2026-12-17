@@ -116,6 +116,12 @@
   /* پیانوی تاشو در کارت نمودار حذف شد (DOM برای اسکریپتها حفظ میشود) */
   #bayatiStaffCard .tz-fold-hint,#bayatiStaffCard .tz-fold-body{display:none!important}
   #bayatiStaffCard .staff-wrap{margin-bottom:0}
+  .ajnas-title{font-size:.85em;font-weight:bold;color:#1b5e20;text-align:right;margin:14px 4px 6px;padding-top:10px;border-top:1px dashed #d8c48a}
+  .jins-box{border:1px solid #e3d5ad;border-radius:10px;background:#fff;margin:8px 0;padding:8px}
+  .jins-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+  .jins-name{font-weight:bold;color:#8a6a1f;font-size:.9em}
+  .jins-play{border:1px solid #c9962b;background:#fdf9ec;color:#1b5e20;border-radius:8px;width:34px;height:30px;cursor:pointer;font-size:.8em}
+  .jins-play.on{background:#1b5e20;color:#fff}
 </style>
 <link rel="stylesheet" href="tazhib_demo.css">
 <script src="tazhib_demo.js"></script>
@@ -180,6 +186,8 @@
       <div class="staff-title">🎼 از ر (D) تا ر (D) — یک اکتاو</div>
       <svg id="svgBayatiStaff" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto"></svg>
       <div class="staff-ctrl"><button class="btn btn-octave" id="octaveBtn">▶ پخش اکتاو‌خوانی</button><span class="staff-note" id="octaveMsg"></span></div>
+      <div class="ajnas-title">اجناس مقام بیات</div>
+      <div id="bayatiAjnas"></div>
     </div>
     <div class="sub">روی «پخش پی‌در‌پی» بزنید یا خودتان روی هر کلید ضربه بزنید</div>
 
@@ -699,8 +707,10 @@ document.addEventListener('click', function(e){
   for(var i=0;i<5;i++) svg.appendChild(el('line',{x1:14,y1:top+i*gap,x2:W-14,y2:top+i*gap,stroke:'#333','stroke-width':1}));
   svg.appendChild(el('line',{x1:14,y1:top,x2:14,y2:top+4*gap,stroke:'#333','stroke-width':1.5}));
   // کلید سل (شکل سادهشده)
-  var clef=el('path',{d:'M34 '+(top+58)+' C34 '+(top+66)+' 24 '+(top+66)+' 24 '+(top+59)+' C24 '+(top+53)+' 33 '+(top+52)+' 33 '+(top+58)+' L28 '+(top-12)+' C27 '+(top-22)+' 36 '+(top-24)+' 36 '+(top-14)+' C36 '+(top-4)+' 20 '+(top+8)+' 19 '+(top+24)+' C18 '+(top+38)+' 34 '+(top+46)+' 42 '+(top+36)+' C48 '+(top+28)+' 40 '+(top+18)+' 31 '+(top+20)+' C25 '+(top+22)+' 22 '+(top+30)+' 28 '+(top+34),fill:'none',stroke:'#222','stroke-width':2.2,'stroke-linecap':'round'});
-  svg.appendChild(clef);
+  // کلید سل با مسیر (بدون وابستگی به فونت) — x≈19..48 ، y نسبت به خط بالای حامل
+  var CLEF_D='M34 58 C34 66 24 66 24 59 C24 53 33 52 33 58 L28 -12 C27 -22 36 -24 36 -14 C36 -4 20 8 19 24 C18 38 34 46 42 36 C48 28 40 18 31 20 C25 22 22 30 28 34';
+  function clef(svgEl,tx,ty,sc){ var g=el('g',{transform:'translate('+tx+' '+ty+') scale('+sc+')'}); g.appendChild(el('path',{d:CLEF_D,fill:'none',stroke:'#222','stroke-width':(2.2/sc).toFixed(2),'stroke-linecap':'round'})); svgEl.appendChild(g); }
+  clef(svg,0,top,1);
   // درجات: ر4=۸۵, می نیمبمل=۸۰(روی خط اول با نیمبمل), فا=۷۵, سل=۷۰, لا=۶۵, سیبمل=۶۰, دو=۵۵, ر5=۵۰  (y نسبت به top: E4 = top+40)
   var notes=[
     {n:'ر',  y:top+45, acc:null},
@@ -741,6 +751,72 @@ document.addEventListener('click', function(e){
     var p=au.play(); if(p&&p.catch) p.catch(function(){ reset(); msg.textContent='فایل صوتی اکتاو‌خوانی هنوز در دسترس نیست'; });
     btn.classList.add('on'); btn.innerHTML='⏸ توقف';
   });
+  // ── اجناس مقام بیات (دادهمحور — برای افزودن جنس جدید فقط به آرایه اضافه کنید) ──
+  var BAYATI_AJNAS=[
+    {name:'جنس بیات', degs:[1,2,3,4], ivs:['3/4','3/4','1']}
+  ];
+  var FA_D={'0':'۰','1':'۱','2':'۲','3':'۳','4':'۴','5':'۵','6':'۶','7':'۷','8':'۸','9':'۹'};
+  function fa(s){ return String(s).replace(/[0-9]/g,function(d){return FA_D[d];}); }
+  function fraction(svgEl,x,y,iv){
+    var m=/^(\d+)\/(\d+)$/.exec(iv);
+    if(!m){ svgEl.appendChild(txt(x,y+6,fa(iv),13,'#222')); return; }
+    svgEl.appendChild(txt(x,y-1,fa(m[1]),10,'#222')); svgEl.appendChild(el('line',{x1:x-6,y1:y+5,x2:x+6,y2:y+5,stroke:'#222','stroke-width':1}));
+    svgEl.appendChild(txt(x,y+12,fa(m[2]),10,'#222'));
+  }
+  var jinsAu=null, jinsTimer=null, jinsBtnOn=null;
+  function jinsStop(){ try{ if(jinsAu) jinsAu.pause(); }catch(_){} if(jinsTimer) clearTimeout(jinsTimer); jinsTimer=null; if(jinsBtnOn){ jinsBtnOn.classList.remove('on'); jinsBtnOn.innerHTML='\u25B6'; } jinsBtnOn=null; }
+  function jinsPlay(degs,btn){
+    if(jinsBtnOn===btn){ jinsStop(); return; }
+    jinsStop(); try{ if(au&&!au.paused){ au.pause(); reset(); } }catch(_){}
+    jinsBtnOn=btn; btn.classList.add('on'); btn.innerHTML='\u23F8';
+    var k=0;
+    function next(){
+      if(k>=degs.length||jinsBtnOn!==btn){ jinsStop(); return; }
+      var d=degs[k++]; jinsAu=new Audio(BASE+'d'+(d<10?'0':'')+d+'.mp3');
+      jinsAu.onended=function(){ jinsTimer=setTimeout(next,120); };
+      jinsAu.onerror=function(){ jinsTimer=setTimeout(next,300); };
+      var p=jinsAu.play(); if(p&&p.catch) p.catch(function(){ jinsTimer=setTimeout(next,300); });
+    }
+    next();
+  }
+  var ajWrap=document.getElementById('bayatiAjnas');
+  if(ajWrap){
+    BAYATI_AJNAS.forEach(function(j){
+      var box=document.createElement('div'); box.className='jins-box';
+      box.innerHTML='<div class="jins-head"><span class="jins-name">'+j.name+'</span><button class="jins-play" title="پخش درجهها">\u25B6</button></div>';
+      var s=document.createElementNS(ns,'svg'); var n=j.degs.length, JW=380, JH=150, jx0=70, jdx=(JW-140)/(n-1);
+      s.setAttribute('viewBox','0 0 '+JW+' '+JH); s.setAttribute('preserveAspectRatio','xMidYMid meet'); s.style.cssText='display:block;width:100%;height:auto';
+      // نمودار فواصل بین درجات
+      var ly=38;
+      s.appendChild(el('line',{x1:jx0,y1:ly,x2:jx0+jdx*(n-1),y2:ly,stroke:'#222','stroke-width':2.5}));
+      j.degs.forEach(function(d,i){
+        var x=jx0+i*jdx;
+        s.appendChild(el('line',{x1:x,y1:ly-7,x2:x,y2:ly+7,stroke:'#222','stroke-width':2.5}));
+        s.appendChild(txt(x,ly-20,fa(d),13,'#222','Vazirmatn,Tahoma,sans-serif'));
+        if(i<n-1){
+          var ax=x+jdx-4;
+          s.appendChild(el('path',{d:'M'+(ax-9)+' '+(ly-5)+' L'+ax+' '+ly+' L'+(ax-9)+' '+(ly+5)+' Z',fill:'#222'}));
+          fraction(s,x+jdx/2,ly+20,j.ivs[i]);
+        }
+      });
+      // خط حامل کوچک با نُتهای این جنس
+      var stop=92, sgap=8, sx0=jx0, sdx=jdx;
+      for(var i=0;i<5;i++) s.appendChild(el('line',{x1:20,y1:stop+i*sgap,x2:JW-20,y2:stop+i*sgap,stroke:'#333','stroke-width':1}));
+      s.appendChild(el('line',{x1:20,y1:stop,x2:20,y2:stop+4*sgap,stroke:'#333','stroke-width':1.5}));
+      clef(s,8,stop,0.8);
+      j.degs.forEach(function(d,i){
+        var nt=notes[d-1]; if(!nt) return;
+        var x=sx0+i*sdx, y=stop+(nt.y-top)*0.8;
+        if(nt.acc){ s.appendChild(txt(x-11,y-1,'\u266D',12,'#222','Segoe UI Symbol,Noto Sans Symbols,Arial,serif')); if(nt.acc==='half') s.appendChild(el('line',{x1:x-15,y1:y+3,x2:x-7,y2:y-7,stroke:'#222','stroke-width':1.2})); }
+        s.appendChild(el('ellipse',{cx:x,cy:y,rx:4.6,ry:3.3,fill:'#222',transform:'rotate(-20 '+x+' '+y+')'}));
+        var up=y>=stop+2*sgap; s.appendChild(el('line',{x1:up?x+4.3:x-4.3,y1:y,x2:up?x+4.3:x-4.3,y2:up?y-22:y+22,stroke:'#222','stroke-width':1.2}));
+      });
+      s.appendChild(txt(JW-26,stop+2*sgap,'\u2016',10,'#333'));
+      box.appendChild(s);
+      box.querySelector('.jins-play').addEventListener('click',function(e){ e.stopPropagation(); jinsPlay(j.degs,this); });
+      ajWrap.appendChild(box);
+    });
+  }
   window.addEventListener('pagehide',function(){ try{ if(au) au.pause(); }catch(_){} });
 })();
 
