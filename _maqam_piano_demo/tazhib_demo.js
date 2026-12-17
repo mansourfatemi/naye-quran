@@ -2,7 +2,7 @@
 window.addEventListener('load', function(){
   try{
     var cards = document.querySelectorAll('.app > .card, #mainView > .card');
-    var re = /شروع\s*می\u200c?شود|پیانوی تعاملی/;
+    var re = /شروع\s*می\u200c?شود|پیانوی تعاملی|نمودار موسیقایی/;
     for(var i=0;i<cards.length;i++){
       var c = cards[i], h2 = c.querySelector(':scope > h2');
       if(!h2 || !re.test(h2.textContent) || c.classList.contains('tz-fold-card')) continue;
