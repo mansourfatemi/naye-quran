@@ -754,7 +754,9 @@ document.addEventListener('click', function(e){
   // ── اجناس مقام بیات (دادهمحور — برای افزودن جنس جدید فقط به آرایه اضافه کنید) ──
   var BAYATI_AJNAS=[
     {name:'جنس بیات', degs:[1,2,3,4], ivs:['3/4','3/4','1'], audio:'jins_bayati.mp3'},
-    {name:'جنس نهاوند', degs:[4,5,6,7], ivs:['1','1/2','1'], audio:'jins_nahawand.mp3'}
+    {name:'جنس نهاوند', degs:[4,5,6,7], ivs:['1','1/2','1'], audio:'jins_nahawand.mp3'},
+    // p = جایگاه دیاتونیک روی حامل (می۴ = خط اول = 0؛ هر پله = نیمفاصلهٔ حامل؛ منفی = زیر حامل)
+    {name:'جنس عجم (عجم عُشیران)', degs:null, pos:[{p:-3,acc:'flat'},{p:-2},{p:-1},{p:0,acc:'flat'}], ivs:['1','1','1/2'], audio:'jins_ajam.mp3'}
   ];
   var FA_D={'0':'۰','1':'۱','2':'۲','3':'۳','4':'۴','5':'۵','6':'۶','7':'۷','8':'۸','9':'۹'};
   function fa(s){ return String(s).replace(/[0-9]/g,function(d){return FA_D[d];}); }
@@ -790,12 +792,12 @@ document.addEventListener('click', function(e){
     BAYATI_AJNAS.forEach(function(j){
       var box=document.createElement('div'); box.className='jins-box';
       box.innerHTML='<div class="jins-head"><span class="jins-name">'+j.name+'</span><button class="jins-play" title="پخش درجهها">\u25B6</button></div>';
-      var s=document.createElementNS(ns,'svg'); var n=j.degs.length, JW=380, JH=150, jx0=70, jdx=(JW-140)/(n-1);
+      var s=document.createElementNS(ns,'svg'); var n=(j.pos||j.degs).length, JW=380, JH=150, jx0=70, jdx=(JW-140)/(n-1);
       s.setAttribute('viewBox','0 0 '+JW+' '+JH); s.setAttribute('preserveAspectRatio','xMidYMid meet'); s.style.cssText='display:block;width:100%;height:auto';
       // نمودار فواصل بین درجات
       var ly=38;
       s.appendChild(el('line',{x1:jx0,y1:ly,x2:jx0+jdx*(n-1),y2:ly,stroke:'#222','stroke-width':2.5}));
-      j.degs.forEach(function(d,i){
+      (j.pos||j.degs).forEach(function(d,i){
         var x=jx0+i*jdx;
         s.appendChild(el('line',{x1:x,y1:ly-7,x2:x,y2:ly+7,stroke:'#222','stroke-width':2.5}));
         s.appendChild(txt(x,ly-20,fa(i+1),13,'#222','Vazirmatn,Tahoma,sans-serif')); // شمارهٔ نسبی درون جنس (مطابق مرجع)
@@ -810,16 +812,18 @@ document.addEventListener('click', function(e){
       for(var i=0;i<5;i++) s.appendChild(el('line',{x1:20,y1:stop+i*sgap,x2:JW-20,y2:stop+i*sgap,stroke:'#333','stroke-width':1}));
       s.appendChild(el('line',{x1:20,y1:stop,x2:20,y2:stop+4*sgap,stroke:'#333','stroke-width':1.5}));
       clef(s,8,stop,0.8);
-      j.degs.forEach(function(d,i){
-        var nt=notes[d-1]; if(!nt) return;
-        var x=sx0+i*sdx, y=stop+(nt.y-top)*0.8;
+      var P2=function(nt){ return Math.round((top+40-nt.y)/5); }; // y مقام اصلی → جایگاه دیاتونیک
+      var items=j.pos||j.degs.map(function(d){ var nt=notes[d-1]; return nt?{p:P2(nt),acc:nt.acc}:null; }).filter(Boolean);
+      items.forEach(function(nt,i){
+        var x=sx0+i*sdx, y=stop+4*sgap-nt.p*(sgap/2);
+        for(var L=-2; L>=nt.p; L-=2){ s.appendChild(el('line',{x1:x-9,y1:stop+4*sgap-L*(sgap/2),x2:x+9,y2:stop+4*sgap-L*(sgap/2),stroke:'#333','stroke-width':1})); } // خطوط کمکی زیر حامل
         if(nt.acc){ s.appendChild(txt(x-11,y-1,'\u266D',12,'#222','Segoe UI Symbol,Noto Sans Symbols,Arial,serif')); if(nt.acc==='half') s.appendChild(el('line',{x1:x-15,y1:y+3,x2:x-7,y2:y-7,stroke:'#222','stroke-width':1.2})); }
         s.appendChild(el('ellipse',{cx:x,cy:y,rx:4.6,ry:3.3,fill:'#222',transform:'rotate(-20 '+x+' '+y+')'}));
         var up=y>=stop+2*sgap; s.appendChild(el('line',{x1:up?x+4.3:x-4.3,y1:y,x2:up?x+4.3:x-4.3,y2:up?y-22:y+22,stroke:'#222','stroke-width':1.2}));
       });
       s.appendChild(txt(JW-26,stop+2*sgap,'\u2016',10,'#333'));
       box.appendChild(s);
-      box.querySelector('.jins-play').addEventListener('click',function(e){ e.stopPropagation(); jinsPlay(j.degs,this,j.audio); });
+      box.querySelector('.jins-play').addEventListener('click',function(e){ e.stopPropagation(); jinsPlay(j.degs||[],this,j.audio); });
       ajWrap.appendChild(box);
     });
   }
