@@ -754,7 +754,7 @@ document.addEventListener('click', function(e){
 
   var c1='#2e7d32', c2='#e65100', c3='#1565c0', c4='#6a1b9a';
   var ns='http://www.w3.org/2000/svg';
-  var step=52, startX=36, endPad=36, noteY=115, H=205, N=notes.length;
+  var step=52, startX=36, endPad=36, noteY=115, H=198, N=notes.length;
   var W=startX+step*(N-1)+endPad;
 
   svg.innerHTML='';
@@ -836,10 +836,10 @@ document.addEventListener('click', function(e){
     }
     // شماره درجه داخل دایره، نام زیر دایره
     svg.appendChild(txt(x,noteY,String(i+1),'11','bold','#fff'));
-    svg.appendChild(txt(x,noteY+r+13,name,'10','bold','#555'));
+    // نام نُت غربی حذف شد — در کارت «نمودار موسیقایی» نمایش داده میشود
     // نام اصیل درجه + پرده (از کارت «فواصل موسیقایی»)
-    if(typeof BAYATI_NAMES!=='undefined') svg.appendChild(txt(x,noteY+r+45,BAYATI_NAMES[i]||'','9.5','bold','#a35a00'));
-    if(typeof BAYATI_SCALE!=='undefined'&&BAYATI_SCALE[i]) svg.appendChild(txt(x,noteY+r+60,(i===0?'تونیک':faDec(BAYATI_SCALE[i].offset/2)+' پرده'),'8.5',(i===0?'bold':'normal'),(i===0?'#c99b1f':'#777')));
+    if(typeof BAYATI_NAMES!=='undefined') svg.appendChild(txt(x,noteY+r+40,BAYATI_NAMES[i]||'','9.5','bold','#a35a00'));
+    if(typeof BAYATI_SCALE!=='undefined'&&BAYATI_SCALE[i]) svg.appendChild(txt(x,noteY+r+54,(i===0?'تونیک':faDec(BAYATI_SCALE[i].offset/2)+' پرده'),'8.5',(i===0?'bold':'normal'),(i===0?'#c99b1f':'#777')));
 
     // کلیک → صدا
     var freq=NOTE_FREQ_D4*Math.pow(2,(cumOff[i]||0)/12);
