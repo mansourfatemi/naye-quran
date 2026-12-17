@@ -718,7 +718,7 @@ document.addEventListener('click', function(e){
 
   var X = function(i){ return startX+step*i; };
   // نمونههای آوایی درجات (بهجای نُت پیانو) — در صورت در دسترس نبودن، به پیانو برمیگردد
-  var VOICE_BASE='https://archive.org/download/naye-quran-audio/demo_voice/bayati/';
+  var VOICE_BASE=(location.protocol==='file:')?'../demo_voice/bayati/':'https://archive.org/download/naye-quran-audio/demo_voice/bayati/'; // محلی/APK: فایل همراه؛ وب: آرشیو
   var voiceAu=null;
   function playVoiceOrNote(i,freq){
     try{ ensureCtx(); }catch(e){}   // باز کردن AudioContext داخل همان لمس کاربر — تا fallback پیانو (پس از خطای شبکه) صدا داشته باشد
