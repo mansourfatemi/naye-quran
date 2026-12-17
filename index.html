@@ -9317,7 +9317,7 @@ function renderMqdTilawatList(maqam, color){
 
   source.forEach(q=>{
 
-    const cnt=q.tilawat.reduce((s,t)=>s+t.faraz.filter(f=>maqamPrimary(f.m)===maqam).length,0);
+    const cnt=(q.tilawat||[]).reduce((s,t)=>s+t.faraz.filter(f=>maqamPrimary(f.m)===maqam).length,0);
     const qClips=((QARI_MAQAM_CLIPS[q.id]||{})[maqam]||[]).length;
     if(!cnt && !qClips)return;
     grand+=cnt+qClips;
@@ -10277,6 +10277,8 @@ goBack=function(){
       if(_sq && cfm.searchQuery){ _sq.value=cfm.searchQuery; filterMaqamGrid(); }
 
     } else {
+
+      if(curQari && (curQari.id==='shahhat'||/_v$/.test(curQari.id||''))) curQari=null; // قاری مجازی قطعات مقام — tilawat ندارد
 
       openMaqamDetail(cfm.maqam, cfm.color);
 
