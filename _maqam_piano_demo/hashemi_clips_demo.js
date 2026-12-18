@@ -8,7 +8,6 @@
   var PAGE2LESSON={
     'bayati':     {num:6,  title:'مقام بیات',  videoId:'NMicr-x4Tz8', start:810, end:1440},
     'saba':       {num:7,  title:'مقام صبا',   videoId:'prhC2iIYzZs', start:740, end:1350},
-    'saba_zamzam':{num:7,  title:'مقام صبا (شامل صبا زمزم)', videoId:'prhC2iIYzZs', start:740, end:1350},
     'index':      {num:8,  title:'مقام حجاز',  videoId:'kDPaPNJWKVM', start:723, end:1281},
     'rast':       {num:9,  title:'مقام راست',  videoId:'fvjrIHnVZkY', start:643, end:1282},
     'ajam':       {num:10, title:'مقام عجم',   videoId:'yLvkGPIYw1Y', start:758, end:1376},
