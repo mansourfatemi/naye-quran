@@ -4,6 +4,18 @@
    ▶ = پیش‌شنود همین‌جا | لمس ردیف = باز شدن همان فراز در پخش‌کنندهٔ اصلی برای تمرین (#hclip=مقام:شماره). */
 (function(){
   var PAGE2MAQAM={ 'bayati':'بیات','rast':'رست','saba':'صبا','nahawand':'نهاوند','segah':'سه گاه','index':'حجاز','ajam':'عجم','kurd':'کرد' };
+  /* درسهای صوت و لحن استاد هاشمی (همان دادهٔ HASHEMI_LESSONS برنامهٔ اصلی) — هر صفحهٔ مقام → درس مربوط */
+  var PAGE2LESSON={
+    'bayati':     {num:6,  title:'مقام بیات',  videoId:'NMicr-x4Tz8', start:810, end:1440},
+    'saba':       {num:7,  title:'مقام صبا',   videoId:'prhC2iIYzZs', start:740, end:1350},
+    'saba_zamzam':{num:7,  title:'مقام صبا (شامل صبا زمزم)', videoId:'prhC2iIYzZs', start:740, end:1350},
+    'index':      {num:8,  title:'مقام حجاز',  videoId:'kDPaPNJWKVM', start:723, end:1281},
+    'rast':       {num:9,  title:'مقام راست',  videoId:'fvjrIHnVZkY', start:643, end:1282},
+    'ajam':       {num:10, title:'مقام عجم',   videoId:'yLvkGPIYw1Y', start:758, end:1376},
+    'nahawand':   {num:11, title:'مقام نهاوند',videoId:'PFZCcgFye_0', start:824, end:1470},
+    'kurd':       {num:12, title:'مقام کرد',   videoId:'NfLIb1dPTik', start:818, end:1517},
+    'segah':      {num:13, title:'مقام سه‌گاه', videoId:'rbul7FLLFiE', start:825, end:1507}
+  };
   /* برنامهٔ اصلی: ../index.html (PWA و پوشهٔ Android). در پوشهٔ منبع MultiQari فایل index.html وجود ندارد → نسخهٔ Android کنار آن. */
   var APP_URL=(/\/MadreseTelavat_MultiQari\/_maqam_piano_demo\//i.test(location.pathname)&&!/MadreseTelavat_Android/i.test(location.pathname))?'../MadreseTelavat_Android/index.html':'../index.html';
   function pageKey(){ var p=(location.pathname||'').split('/').pop()||'index.html'; return p.replace(/\.html?$/i,'').toLowerCase(); }
@@ -42,7 +54,14 @@
       '.hc-card.hc-dark .hc-fi{background:#1a1a28;border-color:#4a3f1f}.hc-card.hc-dark .hc-fi:active,.hc-card.hc-dark .hc-fi.playing{background:#1f2a24}'+
       '.hc-card.hc-dark .hc-ayah{color:#e8e8e8}.hc-card.hc-dark .hc-meta{color:#c9a84c}'+
       '.hc-card.hc-dark .hc-play{background:#1f2a24;color:#c9a84c;border-color:#5a4a1f}.hc-card.hc-dark .hc-fi.playing .hc-play{background:#c9a84c;color:#151520}.hc-card.hc-dark .hc-hint{color:#c9a84c}'+
-      '.hc-card.hc-dark .hc-tag{background:#1f2a24;color:#c9a84c}.hc-card.hc-dark .hc-tag b{color:#ef9a9a}.hc-card.hc-dark .hc-ayah{color:#f0e6c8}';
+      '.hc-card.hc-dark .hc-tag{background:#1f2a24;color:#c9a84c}.hc-card.hc-dark .hc-tag b{color:#ef9a9a}.hc-card.hc-dark .hc-ayah{color:#f0e6c8}'+
+      /* کارت درس صوت و لحن */
+      '.hl-card{text-align:right}.hl-row{display:flex;align-items:center;gap:12px;background:#fdf9ec;border:1px solid #e3d5ad;border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer}'+
+      '.hl-thumb{flex:none;width:96px;height:64px;border-radius:10px;overflow:hidden;position:relative;background:#222}.hl-thumb img{width:100%;height:100%;object-fit:cover;display:block}'+
+      '.hl-thumb .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6em;text-shadow:0 1px 4px rgba(0,0,0,.7)}'+
+      '.hl-txt{flex:1;min-width:0}.hl-tag{display:inline-block;background:#e8f5e9;color:#1b5e20;border-radius:20px;padding:2px 10px;font-size:.78em;font-weight:bold;margin-bottom:6px}.hl-tag b{color:#c62828}'+
+      '.hl-title{font-weight:bold;color:#1b5e20;font-size:1em}.hl-meta{font-size:.78em;color:#8a6a1f;margin-top:3px}'+
+      '.hl-card.hc-dark{background:#151520!important}.hl-card.hc-dark .hl-row{background:#1a1a28;border-color:#4a3f1f}.hl-card.hc-dark .hl-title{color:#e0b453}.hl-card.hc-dark .hl-meta{color:#c9a84c}.hl-card.hc-dark .hl-tag{background:#1f2a24;color:#c9a84c}.hl-card.hc-dark .hl-tag b{color:#ef9a9a}';
     document.head.appendChild(st);
   }
   function openInApp(maqam,i){
@@ -81,21 +100,39 @@
     window.addEventListener('pagehide',stop);
     return card;
   }
+  function buildLesson(L){
+    injectCSS();
+    var mins=Math.round((L.end-L.start)/60), url='https://www.youtube.com/watch?v='+L.videoId+'&t='+L.start+'s';
+    var card=document.createElement('div'); card.className='card hl-card'+(isDark()?' hc-dark':''); card.id='hashemiLessonCard';
+    card.innerHTML='<h2>🎥 درس صوت و لحن استاد هاشمی</h2>'+
+      '<div class="hl-row"><div class="hl-thumb"><img src="https://img.youtube.com/vi/'+L.videoId+'/mqdefault.jpg" alt="" loading="lazy"><div class="pl">▶</div></div>'+
+      '<div class="hl-txt"><div class="hl-tag">درس '+toFaNum(L.num)+' از ۲۵: <b>استاد سید حمیدالله هاشمی</b></div><div class="hl-title">'+esc(L.title)+'</div><div class="hl-meta">⏱ حدود '+toFaNum(mins)+' دقیقه — پخش در یوتیوب (از دقیقهٔ '+toFaNum(Math.floor(L.start/60))+')</div></div></div>'+
+      '<div class="hc-hint">همین درس در برنامهٔ اصلی: «دروس صوت و لحن» ← درس '+toFaNum(L.num)+'</div>';
+    card.querySelector('.hl-row').addEventListener('click',function(){ window.open(url,'_blank','noopener'); });
+    return card;
+  }
+  function placeLesson(afterEl){
+    var L=PAGE2LESSON[pageKey()]; if(!L || document.getElementById('hashemiLessonCard')) return;
+    var lc=buildLesson(L);
+    if(afterEl){ afterEl.insertAdjacentElement('afterend',lc); return; }
+    var anchor=document.getElementById('comboCard'); if(anchor){ anchor.parentNode.insertBefore(lc,anchor); return; }
+    (document.querySelector('.app')||document.body).appendChild(lc);
+  }
   window.addEventListener('load',function(){
     try{
-      var data=window.HASHEMI_MAQAM_CLIPS||{}; var maqam=PAGE2MAQAM[pageKey()]; if(!maqam) return;
-      var clips=data[maqam]||[]; if(!clips.length) return;
+      var data=window.HASHEMI_MAQAM_CLIPS||{}; var maqam=PAGE2MAQAM[pageKey()];
+      var clips=maqam?(data[maqam]||[]):[]; if(!clips.length){ placeLesson(null); return; }
       if(document.getElementById('hashemiClipsCard')) return;
       var card=build(maqam,clips);
       var anchor=document.getElementById('comboCard')||null;
       if(!anchor){ var titles=document.querySelectorAll('.legend-title'); for(var i=0;i<titles.length;i++){ if(/ترکیبات آن/.test(titles[i].textContent)){ anchor=titles[i]; break; } } }
       var reopen=false; try{ reopen=sessionStorage.getItem('hc_reopen')===maqam; if(reopen) sessionStorage.removeItem('hc_reopen'); }catch(e){}
       if(reopen){ card.classList.add('open'); setTimeout(function(){ try{ card.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){} },150); }
-      if(anchor){ anchor.parentNode.insertBefore(card,anchor); return; }
+      if(anchor){ anchor.parentNode.insertBefore(card,anchor); placeLesson(card); return; }
       var cards=document.querySelectorAll('.app > .card'), piano=null;
       for(var j=0;j<cards.length;j++){ var h2=cards[j].querySelector(':scope > h2'); if(h2 && /شروع\s*می\u200c?شود|پیانوی تعاملی/.test(h2.textContent)){ piano=cards[j]; break; } }
-      if(piano){ piano.insertAdjacentElement('afterend',card); return; }
-      (document.querySelector('.app')||document.body).appendChild(card);
+      if(piano){ piano.insertAdjacentElement('afterend',card); placeLesson(card); return; }
+      (document.querySelector('.app')||document.body).appendChild(card); placeLesson(card);
     }catch(e){ console.warn('hashemi clips', e); }
   });
 })();
