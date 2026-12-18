@@ -103,6 +103,8 @@
   .about-box{font-size:.85em;color:#333;line-height:2;text-align:justify}
   .about-box p{margin:0 0 12px}
   .about-box p:last-child{margin-bottom:0}
+  #comboCard .tz-fold-hint{display:block!important;margin:4px 0 8px}
+  #comboCard.tz-closed{padding-bottom:14px!important}
 </style>
 <link rel="stylesheet" href="tazhib_demo.css">
 <script src="tazhib_demo.js"></script>
@@ -161,18 +163,18 @@
   <div class="legend-title">📋 لیست کامل ۸ نُت مقام راست (از دو)</div>
   <ul class="legend-list" id="legendList"></ul>
 
-  <div class="legend-title">🔗 مقام راست و ترکیبات آن</div>
-  <div class="card">
+  <div class="card tz-fold-card tz-closed" id="comboCard">
+    <h2>🔗 مقام راست و ترکیبات آن</h2>
+    <div class="tz-fold-hint" style="display:block">
+      <button class="btn btn-octave" id="comboFoldBtn" style="margin:4px auto 0">▾ نمایش ترکیبات مقام راست (سوزناک، ماهور، نیروز ...)</button>
+    </div>
+    <div class="tz-fold-body">
     <div class="sub">همه از «جنس راست» روی درجه‌ی ۱ ساخته می‌شوند؛ فقط جنس دوم فرق می‌کند</div>
     <div id="comboList"></div>
     <div class="combo-note">🔈 روی دکمه‌ی ▶ کنار هر مقام بزنید تا صدای آن پخش شود؛ روی خود کارت بزنید تا صفحه‌ی جزئیات (با پیانوی مستقل) باز شود.</div>
+    </div>
   </div>
 
-  <div class="note-box">
-    🎼 <b>نکته:</b> جنس راست خودش دارای دو فاصله‌ی 3⁄4 پرده (ربع‌پرده) در وسط است — به همین دلیل «راست» را اصلیترین و شناخته‌شدهترین مقام دارای ربع‌پرده در موسیقی عربی/شرقی می‌دانند. تقریباً همه‌ی مقام‌های این خانواده با همین طعم مشخص شروع می‌شوند.
-    <br><br>
-    📱 <b>اصلاحیه:</b> طبق maqamworld.com، «یکاه» نسخهی قدیمی/باستانی «نیروز» است (نه راست خالص) — پس در این دمو (که همیشه از یک نُت ثابت شروع می‌شود) با نیروز یکسان شنیده می‌شود و در همان ترکیب نمایش داده شده.
-  </div>
 </div>
 
 <div class="app" id="detailView" style="display:none"></div>
@@ -512,7 +514,7 @@ function openComboDetail(combo){
     '<div class="header">'+
       '<h1>🎹 '+combo.name+'</h1>'+
       '<div class="sub">جنس راست + '+combo.jins2+'</div>'+
-      '<button id="detailBackBtn" style="margin-top:10px;border:none;background:rgba(255,255,255,.15);color:#fff;border-radius:20px;padding:6px 16px;font-size:.78em;cursor:pointer">← بازگشت</button>'+
+      '<button id="detailBackBtn" style="margin-top:10px;border:1px solid #c9962b;background:#fdf9ec;color:#1b5e20;border-radius:20px;padding:8px 18px;font-size:.85em;font-weight:bold;cursor:pointer">← بازگشت به ترکیبات مقام راست</button>'+
     '</div>'+
     '<div class="card">'+
       '<h2>فواصل موسیقایی '+combo.name+'</h2>'+
@@ -554,7 +556,8 @@ function closeComboDetail(){
   stopDetailSequence();
   document.getElementById('detailView').style.display='none';
   document.getElementById('mainView').style.display='block';
-  window.scrollTo(0,0);
+  var cc=document.getElementById('comboCard');
+  if(cc){ cc.classList.remove('tz-closed'); if(typeof updComboFoldBtn==='function') updComboFoldBtn(); cc.scrollIntoView({block:'start'}); } else window.scrollTo(0,0);
 }
 
 // ── دکمه تمام‌صفحه (پیانو) — CSS overlay + محاسبه‌ی زنده‌ی مقیاس برای جا‌شدن کامل در صفحه (portrait/landscape) ──
@@ -605,6 +608,7 @@ document.addEventListener('click', function(e){
 /* پیکربندی افزونهٔ مشترک (maqam_extras.js) — مقام راست، استقرار دو۴ */
 window.MAQAM_EXTRAS={
   key:'rast', title:'راست', tonicFreq:261.626,
+  foldStaff:true, foldLabel:'نمایش نمودار موسیقایی (صعودی، نزولی، اجناس)',
   staffSub:'در حالت صعودی', ascLabel:'پخش آواخوانی صعودی', descLabel:'پخش آواخوانی نزولی',
   degrees:[
     {name:'راست',   label:'دو',            semis:0,    p:-2},
@@ -644,5 +648,14 @@ window.MAQAM_EXTRAS={
 };
 </script>
 <script src="maqam_extras.js"></script>
+<script>
+// ── کارت ترکیبات: تاشو (پیشفرض بسته) ──
+var updComboFoldBtn=function(){};
+(function(){ var c=document.getElementById('comboCard'), b=document.getElementById('comboFoldBtn'), h=c?c.querySelector(':scope > h2'):null; if(!c||!b) return;
+  updComboFoldBtn=function(){ b.innerHTML=c.classList.contains('tz-closed')?'▾ نمایش ترکیبات مقام راست (سوزناک، ماهور، نیروز ...)':'▴ بستن ترکیبات'; };
+  function tg(){ c.classList.toggle('tz-closed'); updComboFoldBtn(); }
+  b.addEventListener('click',function(e){ e.stopPropagation(); tg(); }); if(h) h.addEventListener('click',tg);
+})();
+</script>
 </body>
 </html>

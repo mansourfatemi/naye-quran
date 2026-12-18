@@ -111,7 +111,7 @@
     players.push(P); return P;
   }
   function buildStaffBlock(){
-    var wrap=document.createElement('div'); wrap.className='tz-keep staff-wrap'; wrap.id='mxStaffWrap';
+    var wrap=document.createElement('div'); wrap.className=(C.foldStaff?'':'tz-keep ')+'staff-wrap'; wrap.id='mxStaffWrap'; // foldStaff: داخل بدنهٔ تاشو میرود
     var first=C.degrees[0], last=C.degrees[C.degrees.length-1];
     var hasDesc=!!(C.descending&&C.descending.degrees), ASC_L=C.ascLabel||'پخش آواخوانی صعودی', DESC_L=C.descLabel||'پخش آواخوانی نزولی';
     wrap.innerHTML='<div class="staff-title">🎼 '+(C.staffSub||('از '+(first.label||'')+' تا '+(last.label||'')+' — یک اکتاو'))+'</div>'
@@ -167,7 +167,9 @@
       +'.mx-dir{font-size:.8em;font-weight:bold;color:#8a6a1f;text-align:right;margin:10px 6px 0}.staff-hint{font-size:.78em;color:#555;text-align:right;margin:4px 6px 0;line-height:1.7}.staff-ctrl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;flex-wrap:wrap}.btn-octave{background:#1b5e20;color:#fff;height:40px;font-size:.85em}.btn-octave.on{background:#c9962b;color:#1a1a2e}.staff-note{font-size:.72em;color:#8a6a1f}'
       +'.ajnas-title{font-size:.85em;font-weight:bold;color:#1b5e20;text-align:right;margin:14px 4px 6px;padding-top:10px;border-top:1px dashed #d8c48a}.jins-box{border:1px solid #e3d5ad;border-radius:10px;background:#fff;margin:8px 0;padding:8px}'
       +'.jins-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}.jins-name{font-weight:bold;color:#8a6a1f;font-size:.9em}.jins-play{border:1px solid #c9962b;background:#fdf9ec;color:#1b5e20;border-radius:8px;width:34px;height:30px;cursor:pointer;font-size:.8em}.jins-play.on{background:#1b5e20;color:#fff}'
-      +'#mxStaffCard .tz-fold-hint,#mxStaffCard .tz-fold-body{display:none!important}#mxStaffCard .staff-wrap{margin-bottom:0}#mxStaffCard > h2{cursor:default;padding-right:0}#mxStaffCard > h2::before{display:none}';
+      +(C.foldStaff
+        ? '#mxStaffCard .tz-fold-body > :not(.staff-wrap){display:none!important}#mxStaffCard .tz-fold-hint{display:block!important;margin:4px 0 8px}#mxStaffCard.tz-closed{padding-bottom:14px!important}#mxStaffCard .staff-wrap{margin-bottom:0}'
+        : '#mxStaffCard .tz-fold-hint,#mxStaffCard .tz-fold-body{display:none!important}#mxStaffCard .staff-wrap{margin-bottom:0}#mxStaffCard > h2{cursor:default;padding-right:0}#mxStaffCard > h2::before{display:none}');
     document.head.appendChild(st);
   }
 
@@ -187,6 +189,15 @@
       h2.insertAdjacentElement('afterend',buildStaffBlock());
     }
     window.addEventListener('pagehide',function(){ try{ if(octAu) octAu.pause(); if(voiceAu) voiceAu.pause(); jinsStop(); stopAllPlayers(); }catch(_){} });
+    if(C.foldStaff){ // کارت تاشو (پیشفرض بسته) — tazhib_demo.js آن را تا میکند؛ راهنمای «پیانو» به دکمه تبدیل میشود
+      window.addEventListener('load',function(){ setTimeout(function(){
+        var c=document.getElementById('mxStaffCard'); if(!c) return; var hint=c.querySelector(':scope > .tz-fold-hint'); if(!hint) return;
+        var OPEN='▾ '+(C.foldLabel||('نمایش نمودار موسیقایی مقام '+C.title)), CLOSE='▴ بستن نمودار موسیقایی';
+        hint.innerHTML=''; var b=document.createElement('button'); b.className='btn btn-octave'; b.style.margin='4px auto 0'; hint.appendChild(b);
+        function upd(){ b.textContent=c.classList.contains('tz-closed')?OPEN:CLOSE; } upd();
+        hint.addEventListener('click',upd); var h=c.querySelector(':scope > h2'); if(h) h.addEventListener('click',upd);
+      },0); });
+    }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
 })();

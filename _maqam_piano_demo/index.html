@@ -107,6 +107,8 @@
   .offrow{position:relative;height:16px;margin-top:2px;font-size:.58em;color:#777}
   .offrow span{position:absolute;transform:translateX(-50%)}
   .offrow span.tonic{color:#c99b1f;font-weight:bold}
+  #comboCard .tz-fold-hint{display:block!important;margin:4px 0 8px}
+  #comboCard.tz-closed{padding-bottom:14px!important}
 </style>
 <link rel="stylesheet" href="tazhib_demo.css">
 <script src="tazhib_demo.js"></script>
@@ -147,7 +149,7 @@
 
 
   <!-- صعودی/نزولی -->
-  <div class="card" id="ascDescCard">
+  <div class="card" id="ascDescCard" style="display:none"><!-- جایگزین: کارت جنسهای maqam_extras (صعودی/نزولی مطابق مرجع) -->
     <h2>حرکت صعودی و نزولی مقام حجاز</h2>
     <div class="sub">مقام حجاز در حرکت صعودی و نزولی فواصل متفاوتی دارد</div>
 
@@ -193,18 +195,18 @@
   <ul class="legend-list" id="legendList"></ul>
 
   <!-- ۴) ترکیبات و مشتقات مقام حجاز -->
-  <div class="legend-title">🔗 مقام حجاز و ترکیبات آن</div>
-  <div class="card">
-    <div class="sub">همه از «جنس حجاز» روی درجه‌ی ۱ ساخته میشوند؛ فقط جنس دوم فرق می‌کند</div>
+  <div class="card tz-fold-card tz-closed" id="comboCard">
+    <h2>🔗 مقام حجاز و ترکیبات آن</h2>
+    <div class="tz-fold-hint" style="display:block">
+      <button class="btn btn-octave" id="comboFoldBtn" style="margin:4px auto 0">▾ نمایش ترکیبات مقام حجاز</button>
+    </div>
+    <div class="tz-fold-body">
+    <div class="sub">همه از «جنس حجاز» روی درجه‌ی ۱ ساخته می‌شوند؛ فقط جنس دوم فرق می‌کند</div>
     <div id="comboList"></div>
     <div class="combo-note">🔈 روی دکمه‌ی ▶ کنار هر مقام بزنید تا صدای آن (جنس حجاز + جنس دوم) پخش شود.</div>
+    </div>
   </div>
 
-  <div class="note-box">
-    📱 <b>نکتهی مهم:</b> نُت «سی نیم‌بمل» (نُت ۶) یک <b>ربع‌پرده</b> است — دقیقاً بین دو کلید «لا#/سی♭» و «سی» روی پیانوی معمولی قرار دارد. پیانوهای موبایل معمولی (و پیانوی واقعی هم) این نُت را ندارند؛ روی نشانگر فیروزه‌ای 🔵 در تصویر بزنید تا صدای تقریبی آن را بشنوید — برای نواختن واقعی، باید با گوش کمی پایینتر از «سی» تنظیم کنید.
-    <br><br>
-    🎼 <b>ساختار مقام:</b> حجاز از دو بخش ساخته شده — «جنس حجاز» روی ر (نُت‌های ۱ تا ۴: ر، ر#، فا#، سل) و سپس «جنس راست» روی سل (نُت‌های ۴ تا ۷: سل، لا، سی‌نیم‌بمل، دو) که به اکتاو (نُت ۸: ر) می‌رسد.
-  </div>
 </div>
 
 <div class="app" id="detailView" style="display:none"></div>
@@ -814,7 +816,7 @@ function openComboDetail(combo){
     '<div class="header">'+
       '<h1>🎹 '+combo.name+'</h1>'+
       '<div class="sub">جنس حجاز (۱–۴) + '+combo.jins2+'</div>'+
-      '<button id="detailBackBtn" style="margin-top:10px;border:none;background:rgba(255,255,255,.15);color:#fff;border-radius:20px;padding:6px 16px;font-size:.78em;cursor:pointer">← بازگشت</button>'+
+      '<button id="detailBackBtn" style="margin-top:10px;border:1px solid #c9962b;background:#fdf9ec;color:#1b5e20;border-radius:20px;padding:8px 18px;font-size:.85em;font-weight:bold;cursor:pointer">← بازگشت به ترکیبات مقام حجاز</button>'+
     '</div>'+
     '<div class="card">'+
       '<h2>فواصل موسیقایی '+combo.name+'</h2>'+
@@ -850,7 +852,8 @@ function closeComboDetail(){
   stopDetailSequence();
   document.getElementById('detailView').style.display = 'none';
   document.getElementById('mainView').style.display = 'block';
-  window.scrollTo(0,0);
+  var cc=document.getElementById('comboCard');
+  if(cc){ cc.classList.remove('tz-closed'); if(typeof updComboFoldBtn==='function') updComboFoldBtn(); cc.scrollIntoView({block:'start'}); } else window.scrollTo(0,0);
 }
 
 // ── رسم پیانو ──
@@ -1048,6 +1051,61 @@ function scaleDiagrams(){
 window.addEventListener('load', scaleDiagrams);
 window.addEventListener('resize', scaleDiagrams);
 </script>
+<script>
+// ── کارت ترکیبات: تاشو (پیشفرض بسته) ──
+var updComboFoldBtn=function(){};
+(function(){ var c=document.getElementById('comboCard'), b=document.getElementById('comboFoldBtn'), h=c?c.querySelector(':scope > h2'):null; if(!c||!b) return;
+  updComboFoldBtn=function(){ b.innerHTML=c.classList.contains('tz-closed')?'▾ نمایش ترکیبات مقام حجاز':'▴ بستن ترکیبات'; };
+  function tg(){ c.classList.toggle('tz-closed'); updComboFoldBtn(); }
+  b.addEventListener('click',function(e){ e.stopPropagation(); tg(); }); if(h) h.addEventListener('click',tg);
+})();
+</script>
+<script>
+/* پیکربندی افزونهٔ مشترک (maqam_extras.js) — مقام حجاز، استقرار ر۴ (مرجع: جنس اصل حجاز ۱–۴ + جنس فرع راست/نهاوند ۴–۷) */
+window.MAQAM_EXTRAS={
+  key:'hijaz', title:'حجاز', tonicFreq:293.665,
+  foldStaff:true, foldLabel:'نمایش نمودار موسیقایی (صعودی، نزولی، اجناس)',
+  staffSub:'در حالت صعودی', ascLabel:'پخش آواخوانی صعودی', descLabel:'پخش آواخوانی نزولی',
+  degrees:[
+    {name:'دوکاه',  label:'ر',                  semis:0,   p:-1},
+    {name:'کرد',    label:'می\u200cبمل',        semis:1,   p:0, acc:'flat'},
+    {name:'حجاز',   label:'فا\u200cدیز',        semis:4,   p:1, acc:'sharp'},
+    {name:'نوا',    label:'سل',                 semis:5,   p:2},
+    {name:'حسینی',  label:'لا',                 semis:7,   p:3},
+    {name:'أوج',    label:'سی\u200cنیم\u200cبمل', semis:8.5, p:4, acc:'half'},
+    {name:'کردان',  label:'دو',                 semis:10,  p:5},
+    {name:'محیّر',  label:'ر',                  semis:12,  p:6}
+  ],
+  intervals:['1/2','1 1/2','1/2','1','3/4','3/4','1'],
+  jins:[
+    {name:'جنس اصل = حجاز',          from:1, to:4, color:'#c62828', row:0},
+    {name:'جنس فرع = راست (روی نوا)', from:4, to:7, color:'#b71c1c', row:1}
+  ],
+  descending:{
+    degrees:[
+      {name:'دوکاه',  label:'ر',                  semis:0,   p:-1, voice:'n01.mp3'},
+      {name:'کرد',    label:'می\u200cبمل',        semis:1,   p:0, acc:'flat', voice:'n02.mp3'},
+      {name:'حجاز',   label:'فا\u200cدیز',        semis:4,   p:1, acc:'sharp', voice:'n03.mp3'},
+      {name:'نوا',    label:'سل',                 semis:5,   p:2, voice:'n04.mp3'},
+      {name:'حسینی',  label:'لا',                 semis:7,   p:3, voice:'n05.mp3'},
+      {name:'عجم',    label:'سی\u200cبمل',        semis:8,   p:4, acc:'flat', voice:'n06.mp3'},
+      {name:'کردان',  label:'دو',                 semis:10,  p:5, voice:'n07.mp3'},
+      {name:'محیّر',  label:'ر',                  semis:12,  p:6, voice:'n08.mp3'}
+    ],
+    intervals:['1/2','1 1/2','1/2','1','1/2','1','1'],
+    jins:[
+      {name:'جنس اصل = حجاز',            from:1, to:4, color:'#c62828', row:0},
+      {name:'جنس فرع = نهاوند (روی نوا)', from:4, to:7, color:'#1565c0', row:1}
+    ]
+  },
+  ajnas:[
+    {name:'جنس حجاز',           degs:[1,2,3,4], ivs:['1/2','1 1/2','1/2'], audio:'jins_hijaz.mp3'}, // ر، می\u200cبمل، فا\u200cدیز، سل
+    {name:'جنس راست (روی نوا)', degs:[4,5,6,7], ivs:['1','3/4','3/4'],     audio:'jins_rast.mp3'},  // سل، لا، سی\u200cنیم\u200cبمل، دو
+    {name:'جنس نهاوند (روی نوا) — نزولی', degs:null, pos:[{p:2},{p:3},{p:4,acc:'flat'},{p:5}], ivs:['1','1/2','1'], audio:'jins_nahawand.mp3'} // سل، لا، سی\u200cبمل، دو
+  ]
+};
+</script>
+<script src="maqam_extras.js"></script>
 
 </body>
 </html>

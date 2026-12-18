@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>مقام صبا و صبا زمزم — دمو</title>
+<title>مقام صبا — دمو</title>
 <style>
   @font-face{font-family:'Vazirmatn';src:url('fonts/Vazirmatn-arabic.woff2') format('woff2'),url('fonts/Vazirmatn-latin.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
   @font-face{font-family:'Amiri';src:url('fonts/Amiri-Regular-arabic.woff2') format('woff2'),url('fonts/Amiri-Regular-latin.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
@@ -103,7 +103,7 @@
 <body>
 <div class="app" id="mainView">
   <div class="header">
-    <h1>مقام صبا و صبا زمزم</h1>
+    <h1>مقام صبا</h1>
     <div class="sub">آموزش کامل: فواصل، درجات، و نواختن خانوادهی صبا</div>
   </div>
 
@@ -150,11 +150,6 @@
   <div class="legend-title">📋 لیست کامل ۸ نُت مقام صبا</div>
   <ul class="legend-list" id="legendList-saba"></ul>
 
-  <div class="legend-title">🔗 مقام صبا و ترکیبات آن</div>
-  <div class="card">
-    <div class="sub">فقط نُت دوم تفاوت دارد؛ برای شنیدن و مشاهدهی جزئیات، روی کارت بزنید</div>
-    <div id="comboList"></div>
-  </div>
 
   <div class="note-box">
     🎼 <b>نکته:</b> جنس صبا در جهش بین نُت‌های ۴ و ۵ یک <b>ثانیه‌ی افزوده</b> (۱ پرده و نیم) دارد — این جهش غیرمعمول، رنگ حزن‌انگیز مشخصه‌ی این مقام را می‌سازد.
@@ -460,12 +455,10 @@ const maqamControllers = {};
 maqamControllers.saba = setupMaqamSection('saba', SABA_SCALE);
 
 // ══════════ ترکیبات مقام صبا (فعلاً فقط صبا زمزم) ══════════
-const SABA_COMBOS = [
-  { id:'zamzam', name:'صبا زمزم (Saba Zamzam)', scale:ZAMZAM_SCALE, offsets:ZAMZAM_OFFSETS, hierMain:ZAMZAM_HIER_MAIN, names:ZAMZAM_NAMES, color2:'#6d4c41' },
-];
+const SABA_COMBOS = []; // صبا زمزم → صفحهٔ مستقل saba_zamzam.html
 
 const comboList = document.getElementById('comboList');
-SABA_COMBOS.forEach(c=>{
+if(comboList) SABA_COMBOS.forEach(c=>{
   const item=document.createElement('div'); item.className='combo-item';
   item.innerHTML =
     '<div class="combo-head">'+
@@ -767,6 +760,7 @@ window.addEventListener('resize', renderSabaJinsSVG);
 /* پیکربندی افزونهٔ مشترک (maqam_extras.js) — مقام صبا، استقرار ر۴ */
 window.MAQAM_EXTRAS={
   key:'saba', title:'صبا', tonicFreq:293.665,
+  foldStaff:true, foldLabel:'نمایش نمودار موسیقایی (اکتاوخوانی و اجناس)',
   degrees:[
     {name:'دوکاه',      label:'ر',             semis:0,   p:-1},
     {name:'سیکاه',      label:'می‌نیم‌بمل', semis:1.5, p:0, acc:'half'},

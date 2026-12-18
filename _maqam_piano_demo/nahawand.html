@@ -99,6 +99,25 @@
   .legend-list .deg-chip{margin-left:8px}
 
   .note-box{background:#e3f2fd;color:#01579b;font-size:.78em;padding:12px 14px;border-radius:10px;margin:16px;line-height:1.8}
+  /* ── نمودار موسیقایی (خط حامل) مقام نهاوند ── */
+  .staff-wrap{margin:8px 0 4px;padding:10px 8px 6px;border:1px solid #e3d5ad;border-radius:12px;background:#fffdf7}
+  .staff-title{font-size:.9em;font-weight:bold;color:#e65100;text-align:right;margin:0 4px 6px}
+  .staff-ctrl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;flex-wrap:wrap}
+  .btn-octave{background:#e65100;color:#fff;height:40px;font-size:.85em}
+  .btn-octave.on{background:#c9962b;color:#1a1a2e}
+  .staff-note{font-size:.72em;color:#8a6a1f}
+  .ajnas-title{font-size:.9em;font-weight:bold;color:#e65100;text-align:right;margin:14px 4px 6px;padding-top:10px;border-top:1px dashed #d8c48a}
+  .jins-box{border:1px solid #e3d5ad;border-radius:10px;background:#fff;margin:8px 0;padding:8px}
+  .jins-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+  .jins-name{font-weight:bold;color:#8a6a1f;font-size:.9em}
+  .jins-play{border:1px solid #e65100;background:#fff7f0;color:#e65100;border-radius:8px;width:34px;height:30px;cursor:pointer;font-size:.8em}
+  .jins-play.on{background:#e65100;color:#fff}
+  /* کارت نمودار موسیقایی تاشو نیست (tazhib_demo.js آن را هدف میگیرد) — راهنمای پیانو و بدنهٔ تاشو حذف ظاهری */
+  /* کارت نمودار موسیقایی: تاشو (پیشفرض بسته) */
+  #nahawandStaffCard .tz-fold-hint{display:block!important;margin:4px 0 8px}
+  #nahawandStaffCard.tz-closed{padding-bottom:14px!important}
+  #comboCard .tz-fold-hint{display:block!important;margin:4px 0 8px}
+  #comboCard.tz-closed{padding-bottom:14px!important}
 </style>
 <link rel="stylesheet" href="tazhib_demo.css">
 <script src="tazhib_demo.js"></script>
@@ -122,18 +141,6 @@
     </div>
   </div>
 
-  <div class="card">
-    <h2>فواصل موسیقایی مقام نهاوند</h2>
-    <div class="sub">ساختار سلسله‌مراتبی: ثلاثی ← جنس ← عقد ← مقام کامل</div>
-    <div class="diagwrap-scroll"><div class="diagwrap">
-      <div class="tickline" id="tickline"></div>
-      <div class="fracrow" id="fracrow"></div>
-      <div class="numrow" id="numrow"></div>
-      <div class="namerow" id="namerow"></div>
-      <div class="layers" id="layers"></div>
-    </div></div>
-    <div class="diagwrap-scroll"><div class="diagwrap" style="width:340px;padding:0 20px"><div class="degnames" id="degnames" style="width:308px"></div></div></div>
-  </div>
 
   <div class="card">
     <h2>⇕ مسیر صعودی و نزولی مقام نهاوند</h2>
@@ -145,14 +152,30 @@
     </div>
     </div>
     <div style="margin-top:18px">
-    <div style="margin:18px 0 6px;font-weight:600;color:#43a047;font-size:.95em">⬇️ نزولی — جنس کرد + جنس عجم + جنس نهاوند</div>
+    <div style="margin:18px 0 6px;font-weight:600;color:#43a047;font-size:.95em">⬇️ نزولی — جنس اصل = نهاوند + جنس فرع = کرد</div>
     <div style="overflow-x:auto;padding:4px 0;box-sizing:border-box;min-width:0">
       <svg id="svgDesc" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:hidden;max-width:100%"></svg>
     </div>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" id="nahawandStaffCard">
+    <h2>🎼 نمودار موسیقایی مقام نهاوند</h2>
+    <div class="staff-wrap">
+      <div class="staff-title">در حالت صعودی</div>
+      <svg id="svgNahStaffAsc" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto"></svg>
+      <div class="staff-ctrl"><button class="btn btn-octave" id="octaveAscBtn">▶ پخش اکتاوخوانی صعودی</button><span class="staff-note" id="octaveAscMsg"></span></div>
+    </div>
+    <div class="staff-wrap" style="margin-top:12px">
+      <div class="staff-title">در حالت نزولی</div>
+      <svg id="svgNahStaffDesc" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto"></svg>
+      <div class="staff-ctrl"><button class="btn btn-octave" id="octaveDescBtn">▶ پخش اکتاوخوانی نزولی</button><span class="staff-note" id="octaveDescMsg"></span></div>
+    </div>
+    <div class="ajnas-title">اجناس مقام نهاوند</div>
+    <div id="nahawandAjnas"></div>
+  </div>
+
+  <div class="card" style="display:none">
     <h2>نهاوند — از دو (C) شروع می‌شود</h2>
     <div class="sub">روی «پخش پی‌در‌پی» بزنید یا خودتان روی هر کلید ضربه بزنید</div>
 
@@ -175,18 +198,18 @@
   <div class="legend-title">📋 لیست کامل ۸ نُت مقام نهاوند (از دو)</div>
   <ul class="legend-list" id="legendList"></ul>
 
-  <div class="legend-title">🔗 مقام نهاوند و ترکیبات آن</div>
-  <div class="card">
+  <div class="card tz-fold-card tz-closed" id="comboCard">
+    <h2>🔗 مقام نهاوند و ترکیبات آن</h2>
+    <div class="tz-fold-hint" style="display:block">
+      <button class="btn btn-octave" id="comboFoldBtn" style="margin:4px auto 0">▾ نمایش ترکیبات (فرح‌فزا، عشاق مصری، نهاوند مرصع)</button>
+    </div>
+    <div class="tz-fold-body">
     <div class="sub">همه از «جنس نهاوند» روی درجه‌ی ۱ ساخته می‌شوند؛ فقط جنس دوم فرق می‌کند</div>
     <div id="comboList"></div>
-    <div class="combo-note">🔈 روی دکمه‌ی ▶ کنار هر مقام بزنید تا صدای آن پخش شود؛ روی خود کارت بزنید تا صفحه‌ی جزئیات (با پیانوی مستقل) باز شود.</div>
+    <div class="combo-note">🔈 روی دکمه‌ی ▶ کنار هر مقام بزنید تا صدای آن پخش شود.</div>
+    </div>
   </div>
 
-  <div class="note-box">
-    🎼 <b>ساختار مقام:</b> نهاوند از دو بخش ساخته شده — «جنس نهاوند» روی ر (نُت‌های ۱ تا ۵: ر، می، فا، سل، لا) و سپس «جنس حجاز» روی لا (نُت‌های ۵ تا ۸: لا، سی‌بمل، دو#، ر) که دقیقاً از همان نُت لا (غماز) شروع می‌شود — بدون فاصله‌ی رابط.
-    <br><br>
-    📱 <b>نکته:</b> نهاوند (بر خلاف حجاز و بیات و صبا) هیچ ربع‌پرده‌ای ندارد — تمام نُت‌های آن روی کلید‌های معمولی پیانو قابل نواختن هستند؛ به همین دلیل رنگ آن به گام‌های موسیقی غربی (ماژور/مینور) نزدیکتر است.
-  </div>
 </div>
 
 
@@ -263,36 +286,36 @@ function renderDegNames(containerEl, degNamesArr){
   });
 }
 const tickline = document.getElementById('tickline');
-for(let i=0;i<8;i++){
+if(tickline) for(let i=0;i<8;i++){ // کارت سلسلهمراتبی حذف شده — گارد
   const t=document.createElement('div'); t.className='tick'+(i===0||i===7?' end':'');
   t.style.left=(i*TICK_W)+'px'; tickline.appendChild(t);
 }
 const fracrow=document.getElementById('fracrow');
-NAHAWAND_INTERVALS.forEach((f,i)=>{
+if(fracrow) NAHAWAND_INTERVALS.forEach((f,i)=>{
   const c=document.createElement('div');
   c.className='frac-chip'+(f==='1 1⁄2'?' big':''); c.style.left=((i+0.5)*TICK_W)+'px'; c.textContent=f;
   fracrow.appendChild(c);
 });
 const numrow=document.getElementById('numrow');
-for(let i=0;i<8;i++){
+if(numrow) for(let i=0;i<8;i++){
   const s=document.createElement('span'); s.style.left=(i*TICK_W)+'px'; s.textContent=toFa(i+1);
   numrow.appendChild(s);
 }
 
 NAHAWAND_NAMES=['راست','دوکاه','سه‌گاه','چهارگاه','نوا','حسینی','اوج','کردان']; // نام‌های دیوان موسیقی عربی از نت دو (Do/C)
 const namerow=document.getElementById('namerow');
-NAHAWAND_NAMES.forEach((nm,i)=>{
+if(namerow) NAHAWAND_NAMES.forEach((nm,i)=>{
   const s=document.createElement('span'); s.style.left=(i*TICK_W)+'px'; s.textContent=nm;
   namerow.appendChild(s);
 });
 const layers=document.getElementById('layers');
-HIER_LAYERS.forEach(l=>{
+if(layers) HIER_LAYERS.forEach(l=>{
   const row=document.createElement('div'); row.className='layer-row';
   const bar=document.createElement('div'); bar.className='layer-bar';
   bar.style.width=((l.endDeg-1)*TICK_W)+'px'; bar.style.background=l.color; bar.textContent=l.name;
   row.appendChild(bar); layers.appendChild(row);
 });
-renderDegNames(document.getElementById('degnames'), NAHAWAND_DEGNAMES);
+if(document.getElementById('degnames')) renderDegNames(document.getElementById('degnames'), NAHAWAND_DEGNAMES);
 
 // ── رسم پیانوی اصلی ──
 const piano=document.getElementById('piano');
@@ -463,7 +486,7 @@ NAHAWAND_COMBOS.forEach((c,idx)=>{
   const jins2Label = c.custom ? c.custom.jinsRanges[1].name : c.jins2;
   item.innerHTML =
     '<div class="combo-head">'+
-      '<div class="combo-name">'+c.name+' <span style="color:#aaa;font-weight:normal;font-size:.78em">(برای جزئیات بزنید)</span></div>'+
+      '<div class="combo-name">'+c.name+'</div>'+
       '<button class="combo-playbtn" type="button">▶</button>'+
     '</div>'+
     '<div class="combo-bar">'+
@@ -954,9 +977,13 @@ function drawAscDescSVG3(svgEl, notes, intervals, b1_end, b2_start, b2_end, b3_s
   });
 }
 
-function drawNahawandAscDescSVG(svgEl, notes, intervals, jinsBoundary, color1, color2, label1, label2){
+function drawNahawandAscDescSVG(svgEl, notes, intervals, jinsBoundary, color1, color2, label1, label2, jins2Start, opts){
+  if(jins2Start===undefined) jins2Start=jinsBoundary; // جنس دوم از کجا شروع شود (منفصل: jinsBoundary+1)
+  opts=opts||{}; // {degNames: آرایه|null , voiceMap: [شمارهٔ فایل آواز یا null برای پیانو]}
+  const DEGN=(opts.degNames===undefined)?(typeof NAHAWAND_NAMES!=='undefined'?NAHAWAND_NAMES:null):opts.degNames;
+  const NEUTRAL='#9e9e9e'; // فاصلهٔ رابط بین دو جنس (به هیچ جنسی تعلق ندارد)
   const ns='http://www.w3.org/2000/svg';
-  const step=56, startX=36, noteY=88, W=startX*2+step*(notes.length-1), H=140;
+  const step=56, startX=36, noteY=88, W=startX*2+step*(notes.length-1), H=DEGN?158:142;
   function el(tag,attrs){ const e=document.createElementNS(ns,tag); Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v)); return e; }
   function txt(x,y,str,attrs={}){ const t=el('text',{x,y,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Vazirmatn,Tahoma,sans-serif','font-size':'12',...attrs}); t.textContent=str; return t; }
   svgEl.innerHTML='';
@@ -968,22 +995,22 @@ function drawNahawandAscDescSVG(svgEl, notes, intervals, jinsBoundary, color1, c
   const bY=22,bH=12;
   const bx1=startX,bx2=startX+step*jinsBoundary;
   [el('line',{x1:bx1,y1:bY,x2:bx1,y2:bY+bH,stroke:color1,'stroke-width':'2'}),
-   el('line',{x1:bx1,y1:bY+bH,x2:bx2,y2:bY+bH,stroke:color1,'stroke-width':'2'}),
+   el('line',{x1:bx1,y1:bY,x2:bx2,y2:bY,stroke:color1,'stroke-width':'2'}), // خط افقی بالا؛ دو سر رو به پایین (مطابق مرجع)
    el('line',{x1:bx2,y1:bY,x2:bx2,y2:bY+bH,stroke:color1,'stroke-width':'2'}),
-   txt((bx1+bx2)/2,bY-6,label1,{'font-size':'11','font-weight':'bold',fill:color1})
+   txt((bx1+bx2)/2,bY-8,label1,{'font-size':'11','font-weight':'bold',fill:color1})
   ].forEach(e=>svgEl.appendChild(e));
   // کروشه جنس 2
-  const bx3=startX+step*jinsBoundary,bx4=startX+step*(notes.length-1);
+  const bx3=startX+step*jins2Start,bx4=startX+step*(notes.length-1);
   [el('line',{x1:bx3,y1:bY,x2:bx3,y2:bY+bH,stroke:color2,'stroke-width':'2'}),
-   el('line',{x1:bx3,y1:bY+bH,x2:bx4,y2:bY+bH,stroke:color2,'stroke-width':'2'}),
+   el('line',{x1:bx3,y1:bY,x2:bx4,y2:bY,stroke:color2,'stroke-width':'2'}), // خط افقی بالا؛ دو سر رو به پایین
    el('line',{x1:bx4,y1:bY,x2:bx4,y2:bY+bH,stroke:color2,'stroke-width':'2'}),
-   txt((bx3+bx4)/2,bY-6,label2,{'font-size':'11','font-weight':'bold',fill:color2})
+   txt((bx3+bx4)/2,bY-8,label2,{'font-size':'11','font-weight':'bold',fill:color2})
   ].forEach(e=>svgEl.appendChild(e));
   // فواصل
   const semis={'1':2,'½':1,'1½':3,'¾':1.5,'1⁄2':1,'11⁄2':3,'3⁄4':1.5};
   intervals.forEach((iv,i)=>{
     const x=startX+step*i+step/2;
-    const c=i<jinsBoundary?color1:color2;
+    const c=i<jinsBoundary?color1:(i>=jins2Start?color2:NEUTRAL);
     svgEl.appendChild(el('rect',{x:x-13,y:noteY-30,width:26,height:18,rx:'9',fill:c}));
     svgEl.appendChild(txt(x,noteY-21,iv,{'font-size':'10','font-weight':'bold',fill:'#fff'}));
   });
@@ -993,8 +1020,8 @@ function drawNahawandAscDescSVG(svgEl, notes, intervals, jinsBoundary, color1, c
   // نتها
   notes.forEach((name,i)=>{
     const x=startX+step*i;
-    const isShared=(i===jinsBoundary);
-    const color=i<=jinsBoundary?color1:color2;
+    const isShared=(i===jinsBoundary && jins2Start===jinsBoundary);
+    const color=i<=jinsBoundary?color1:(i>=jins2Start?color2:NEUTRAL);
     const r=16;
     if(isShared){
       svgEl.appendChild(el('circle',{cx:x,cy:noteY,r:r,fill:color1}));
@@ -1003,23 +1030,178 @@ function drawNahawandAscDescSVG(svgEl, notes, intervals, jinsBoundary, color1, c
     } else {
       svgEl.appendChild(el('circle',{cx:x,cy:noteY,r:r,fill:color,stroke:'#fff','stroke-width':'2'}));
     }
-    svgEl.appendChild(txt(x,noteY,name,{'font-size':name.length>4?'8':name.length>3?'9':'11','font-weight':'bold',fill:'#fff'}));
-    svgEl.appendChild(txt(x,noteY+26,String(i+1),{'font-size':'11',fill:'#555'}));
+    svgEl.appendChild(txt(x,noteY,String(i+1),{'font-size':'12','font-weight':'bold',fill:'#fff'})); // شمارهٔ درجه داخل دایره
+    svgEl.appendChild(txt(x,noteY+r+13,name,{'font-size':name.length>4?'9':'12','font-weight':'bold',fill:'#ddd'})); // نام نُت زیر دایره (همسبک نمودار نزولی)
+    if(DEGN&&DEGN[i]) svgEl.appendChild(txt(x,noteY+r+29,DEGN[i],{'font-size':'9','font-weight':'bold',fill:'#b26a00'})); // نام درجه در دیوان عربی (راست، دوکاه، ...)
     // کلیک برای صدا
     const freq=NOTE_FREQ_C4*Math.pow(2,(cumOff[i]||0)/12);
     const hitEl=el('circle',{cx:x,cy:noteY,r:r,fill:'transparent',style:'cursor:pointer'});
-    hitEl.addEventListener('click',()=>{ ensureCtx(); playNote(freq,null); });
+    const voiceDeg=opts.voiceMap?opts.voiceMap[i]:(i+1), voicePrefix=opts.voicePrefix||'d';
+    hitEl.addEventListener('click',()=>{ if(voiceDeg) playVoiceNote(voiceDeg,freq,voicePrefix); else { ensureCtx(); playNote(freq,null); } }); // آوازخوانی نُت (با پشتیبان پیانو)
     svgEl.appendChild(hitEl);
   });
+}
+// ── آوازخوانی نُتهای ۱–۸ برای نمودار صعودی (ضبط خواننده؛ اگر فایل در دسترس نبود → صدای پیانو) ──
+const VOICE_BASE=(location.protocol==='file:')?'../demo_voice/nahawand/':'https://archive.org/download/naye-quran-audio/demo_voice/nahawand/';
+let _voiceAu=null;
+function playVoiceNote(deg,freq,prefix){
+  prefix=prefix||'d'; // d01–d08 = صعودی ، n01–n08 = نزولی
+  try{ if(_voiceAu){ _voiceAu.pause(); _voiceAu=null; } }catch(_){}
+  const a=new Audio(VOICE_BASE+prefix+(deg<10?'0':'')+deg+'.mp3'); _voiceAu=a;
+  a.onerror=function(){ if(_voiceAu===a){ ensureCtx(); playNote(freq,null); } };
+  const pr=a.play(); if(pr&&pr.catch) pr.catch(function(){ if(_voiceAu===a){ ensureCtx(); playNote(freq,null); } });
 }
 function renderSVGs(){
   var _sa=document.getElementById('svgAsc');
   var _sd=document.getElementById('svgDesc');
-  if(_sa) drawNahawandAscDescSVG(_sa,['دو','ر','می‌بمل','فا','سل','لابمل','سی','دو'],['1','½','1','1','½','1½','½'],4,'#e65100','#c62828','جنس نهاوند','جنس حجاز');
-  if(_sd) drawAscDescSVG3(_sd,['دو','ر','می‌بمل','فا','سل','لا‌بمل','سی‌بمل','دو'],['1','1','½','1','1','½','1'],3,2,5,4,'#2e7d32','#7b1fa2','#e65100','جنس کرد','جنس عجم','جنس نهاوند');
+  if(_sa) drawNahawandAscDescSVG(_sa,['دو','ر','می‌بمل','فا','سل','لا‌بمل','سی','دو'],['1','½','1','1','½','1½','½'],3,'#e65100','#c62828','جنس اصل = نهاوند','جنس فرع = حجاز',4);
+  if(_sd) drawNahawandAscDescSVG(_sd,['دو','ر','می‌بمل','فا','سل','لا‌بمل','سی‌بمل','دو'],['1','½','1','1','½','1','1'],3,'#e65100','#2e7d32','جنس اصل = نهاوند','جنس فرع = کرد',4,{degNames:null, voicePrefix:'n'}); // آوازخوانی نزولی n01–n08 (شامل سیبمل)
 }
 window.addEventListener('load', renderSVGs);
+// ── کارت ترکیبات: تاشو (پیشفرض بسته) ──
+(function(){ var c=document.getElementById('comboCard'), b=document.getElementById('comboFoldBtn'), h=c?c.querySelector(':scope > h2'):null; if(!c||!b) return;
+  function tg(){ c.classList.toggle('tz-closed'); var closed=c.classList.contains('tz-closed'); b.innerHTML=closed?'▾ نمایش ترکیبات (فرح\u200cفزا، عشاق مصری، نهاوند مرصع)':'▴ بستن ترکیبات'; b.parentElement.style.display='block'; }
+  b.addEventListener('click',function(e){ e.stopPropagation(); tg(); }); if(h) h.addEventListener('click',tg);
+})();
 window.addEventListener('resize', renderSVGs);
+
+// ── نمودار موسیقایی (خط حامل) مقام نهاوند — صعودی و نزولی + دکمهٔ اکتاوخوانی ──
+(function(){
+  var ns='http://www.w3.org/2000/svg';
+  var BASE=(location.protocol==='file:')?'../demo_voice/nahawand/':'https://archive.org/download/naye-quran-audio/demo_voice/nahawand/';
+  var CLEF_D='M34 58 C34 66 24 66 24 59 C24 53 33 52 33 58 L28 -12 C27 -22 36 -24 36 -14 C36 -4 20 8 19 24 C18 38 34 46 42 36 C48 28 40 18 31 20 C25 22 22 30 28 34';
+  var players=[]; // برای توقف متقابل دکمهها
+  function el(tag,a){ var e=document.createElementNS(ns,tag); for(var k in a) e.setAttribute(k,a[k]); return e; }
+  function txt(x,y,s,fs,fill,fam){ var t=el('text',{x:x,y:y,'font-size':fs||12,fill:fill||'#222','text-anchor':'middle','dominant-baseline':'middle','font-family':fam||'Vazirmatn,Tahoma,sans-serif'}); t.textContent=s; return t; }
+  // جایگاهها: می۴ = خط اول = top+40 ؛ هر پلهٔ دیاتونیک = 5px
+  function buildStaff(svgId, notes, btnId, msgId, file, label){
+    var svg=document.getElementById(svgId); if(!svg) return;
+    var W=380,H=135, top=38, gap=10, x0=58, dx=37;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+    svg.appendChild(el('rect',{x:0,y:0,width:W,height:H,fill:'#fff',rx:8}));
+    for(var i=0;i<5;i++) svg.appendChild(el('line',{x1:14,y1:top+i*gap,x2:W-14,y2:top+i*gap,stroke:'#333','stroke-width':1}));
+    svg.appendChild(el('line',{x1:14,y1:top,x2:14,y2:top+4*gap,stroke:'#333','stroke-width':1.5}));
+    var g=el('g',{transform:'translate(0 '+top+') scale(1)'}); g.appendChild(el('path',{d:CLEF_D,fill:'none',stroke:'#222','stroke-width':'2.2','stroke-linecap':'round'})); svg.appendChild(g);
+    notes.forEach(function(nt,i){
+      var x=x0+i*dx, y=top+nt.y;
+      if(nt.ledger) svg.appendChild(el('line',{x1:x-10,y1:y,x2:x+10,y2:y,stroke:'#333','stroke-width':1}));
+      if(nt.acc==='flat') svg.appendChild(txt(x-13,y-1,'\u266D',15,'#222','Segoe UI Symbol,Noto Sans Symbols,Arial,serif'));
+      if(nt.acc==='natural') svg.appendChild(txt(x-13,y-1,'\u266E',14,'#222','Segoe UI Symbol,Noto Sans Symbols,Arial,serif'));
+      svg.appendChild(el('ellipse',{cx:x,cy:y,rx:5.6,ry:4,fill:'#222',transform:'rotate(-20 '+x+' '+y+')'}));
+      var up = y>=top+25;
+      svg.appendChild(el('line',{x1:up?x+5.2:x-5.2,y1:y,x2:up?x+5.2:x-5.2,y2:up?y-27:y+27,stroke:'#222','stroke-width':1.4}));
+      svg.appendChild(txt(x,top+62,nt.n,8.5,'#8a6a1f'));
+      svg.appendChild(txt(x,top+76,String(i+1),9,'#e65100'));
+    });
+    svg.appendChild(txt(W-20,top+22,'\u2016',12,'#333'));
+    // ── دکمهٔ پخش ──
+    var btn=document.getElementById(btnId), msg=document.getElementById(msgId); if(!btn) return;
+    var P={au:null, btn:btn, reset:function(){ btn.classList.remove('on'); btn.innerHTML=label; }};
+    players.push(P);
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(P.au && !P.au.paused){ P.au.pause(); P.reset(); return; }
+      players.forEach(function(o){ if(o!==P && o.au){ try{ o.au.pause(); }catch(_){} o.reset(); } });
+      try{ if(typeof stopSequence==='function') stopSequence(); }catch(_){}
+      try{ if(typeof _voiceAu!=='undefined' && _voiceAu){ _voiceAu.pause(); } }catch(_){}
+      msg.textContent='';
+      P.au=new Audio(BASE+file);
+      P.au.onended=P.reset;
+      P.au.onerror=function(){ P.reset(); msg.textContent='فایل صوتی اکتاوخوانی هنوز در دسترس نیست'; };
+      var pr=P.au.play(); if(pr&&pr.catch) pr.catch(function(){ P.reset(); msg.textContent='فایل صوتی اکتاوخوانی هنوز در دسترس نیست'; });
+      btn.classList.add('on'); btn.innerHTML='⏸ توقف';
+    });
+  }
+  // صعودی: دو ر میبمل فا سل لابمل سی دو
+  buildStaff('svgNahStaffAsc',[
+    {n:'دو',y:50,ledger:true},{n:'ر',y:45},{n:'می\u200cبمل',y:40,acc:'flat'},{n:'فا',y:35},
+    {n:'سل',y:30},{n:'لابمل',y:25,acc:'flat'},{n:'سی',y:20,acc:'natural'},{n:'دو',y:15}
+  ],'octaveAscBtn','octaveAscMsg','octave_asc.mp3','▶ پخش اکتاوخوانی صعودی');
+  // نزولی: دو ر میبمل فا سل لابمل سیبمل دو (مطابق مرجع — روی حامل از بم به زیر نوشته میشود)
+  buildStaff('svgNahStaffDesc',[
+    {n:'دو',y:50,ledger:true},{n:'ر',y:45},{n:'می\u200cبمل',y:40,acc:'flat'},{n:'فا',y:35},
+    {n:'سل',y:30},{n:'لابمل',y:25,acc:'flat'},{n:'سی\u200cبمل',y:20,acc:'flat'},{n:'دو',y:15}
+  ],'octaveDescBtn','octaveDescMsg','octave_desc.mp3','▶ پخش اکتاوخوانی نزولی');
+  // ── اجناس مقام نهاوند (دادهمحور — برای افزودن جنس جدید فقط به آرایه اضافه کنید) ──
+  // p = جایگاه دیاتونیک روی حامل (می۴ = خط اول = 0 ؛ هر پله = نیمفاصلهٔ حامل ؛ منفی = زیر حامل)
+  var NAH_AJNAS=[
+    {name:'جنس نهاوند', pos:[{p:-2,n:'دو'},{p:-1,n:'ر'},{p:0,acc:'flat',n:'می\u200cبمل'},{p:1,n:'فا'}], ivs:['1','1/2','1'], audio:'jins_nahawand.mp3'},
+    {name:'جنس کرد', pos:[{p:-1,n:'ر'},{p:0,acc:'flat',n:'می\u200cبمل'},{p:1,n:'فا'},{p:2,n:'سل'}], ivs:['1/2','1','1'], audio:'jins_kurd_d.mp3'}, // مطابق مرجع: روی ر (ضبط کاربر)
+    {name:'جنس حجاز', pos:[{p:-1,n:'ر'},{p:0,acc:'flat',n:'می\u200cبمل'},{p:1,acc:'sharp',n:'فا\u200cدیز'},{p:2,n:'سل'}], ivs:['1/2','1 1/2','1/2'], audio:'jins_hijaz_d.mp3'} // مطابق مرجع: روی ر (ضبط کاربر)
+  ];
+  var FA_D={'0':'۰','1':'۱','2':'۲','3':'۳','4':'۴','5':'۵','6':'۶','7':'۷','8':'۸','9':'۹'};
+  function fa(v){ return String(v).replace(/[0-9]/g,function(d){return FA_D[d];}); }
+  function fraction(svgEl,x,y,iv){
+    var m=/^(\d+)\/(\d+)$/.exec(iv), mm=/^(\d+) (\d+)\/(\d+)$/.exec(iv);
+    if(mm){ svgEl.appendChild(txt(x-7,y+6,fa(mm[1]),13,'#222')); svgEl.appendChild(txt(x+4,y-1,fa(mm[2]),9,'#222')); svgEl.appendChild(el('line',{x1:x-1,y1:y+5,x2:x+9,y2:y+5,stroke:'#222','stroke-width':1})); svgEl.appendChild(txt(x+4,y+12,fa(mm[3]),9,'#222')); return; } // کسر مرکب مثل ۱1⁄2
+    if(!m){ svgEl.appendChild(txt(x,y+6,fa(iv),13,'#222')); return; }
+    svgEl.appendChild(txt(x,y-1,fa(m[1]),10,'#222')); svgEl.appendChild(el('line',{x1:x-6,y1:y+5,x2:x+6,y2:y+5,stroke:'#222','stroke-width':1}));
+    svgEl.appendChild(txt(x,y+12,fa(m[2]),10,'#222'));
+  }
+  var jinsAu=null, jinsBtnOn=null;
+  function jinsStop(){ try{ if(jinsAu) jinsAu.pause(); }catch(_){} if(jinsBtnOn){ jinsBtnOn.classList.remove('on'); jinsBtnOn.innerHTML='\u25B6'; } jinsBtnOn=null; }
+  function jinsPlay(btn,file){
+    if(jinsBtnOn===btn){ jinsStop(); return; }
+    jinsStop();
+    players.forEach(function(o){ if(o.au){ try{ o.au.pause(); }catch(_){} o.reset(); } });
+    try{ if(typeof stopSequence==='function') stopSequence(); }catch(_){}
+    try{ if(typeof _voiceAu!=='undefined' && _voiceAu){ _voiceAu.pause(); } }catch(_){}
+    jinsBtnOn=btn; btn.classList.add('on'); btn.innerHTML='\u23F8';
+    jinsAu=new Audio(BASE+file); jinsAu.onended=jinsStop; jinsAu.onerror=jinsStop;
+    var pp=jinsAu.play(); if(pp&&pp.catch) pp.catch(jinsStop);
+  }
+  var ajWrap=document.getElementById('nahawandAjnas');
+  if(ajWrap){
+    NAH_AJNAS.forEach(function(j){
+      var box=document.createElement('div'); box.className='jins-box';
+      box.innerHTML='<div class="jins-head"><span class="jins-name">'+j.name+'</span><button class="jins-play" title="پخش جنس">\u25B6</button></div>';
+      var sv=document.createElementNS(ns,'svg'); var n=j.pos.length, JW=380, JH=172, jx0=70, jdx=(JW-140)/(n-1);
+      sv.setAttribute('viewBox','0 0 '+JW+' '+JH); sv.setAttribute('preserveAspectRatio','xMidYMid meet'); sv.style.cssText='display:block;width:100%;height:auto';
+      // نمودار فواصل بین درجات
+      var ly=38;
+      sv.appendChild(el('line',{x1:jx0,y1:ly,x2:jx0+jdx*(n-1),y2:ly,stroke:'#222','stroke-width':2.5}));
+      j.pos.forEach(function(d,i){
+        var x=jx0+i*jdx;
+        sv.appendChild(el('line',{x1:x,y1:ly-7,x2:x,y2:ly+7,stroke:'#222','stroke-width':2.5}));
+        sv.appendChild(txt(x,ly-20,fa(i+1),13,'#222'));
+        if(i<n-1){
+          var ax=x+jdx-4;
+          sv.appendChild(el('path',{d:'M'+(ax-9)+' '+(ly-5)+' L'+ax+' '+ly+' L'+(ax-9)+' '+(ly+5)+' Z',fill:'#222'}));
+          fraction(sv,x+jdx/2,ly+20,j.ivs[i]);
+        }
+      });
+      // خط حامل کوچک با نُتهای این جنس
+      var stop=92, sgap=8;
+      for(var i=0;i<5;i++) sv.appendChild(el('line',{x1:20,y1:stop+i*sgap,x2:JW-20,y2:stop+i*sgap,stroke:'#333','stroke-width':1}));
+      sv.appendChild(el('line',{x1:20,y1:stop,x2:20,y2:stop+4*sgap,stroke:'#333','stroke-width':1.5}));
+      var g2=el('g',{transform:'translate(8 '+stop+') scale(0.8)'}); g2.appendChild(el('path',{d:CLEF_D,fill:'none',stroke:'#222','stroke-width':'2.75','stroke-linecap':'round'})); sv.appendChild(g2);
+      j.pos.forEach(function(nt,i){
+        var x=jx0+i*jdx, y=stop+4*sgap-nt.p*(sgap/2);
+        for(var L=-2; L>=nt.p; L-=2){ sv.appendChild(el('line',{x1:x-9,y1:stop+4*sgap-L*(sgap/2),x2:x+9,y2:stop+4*sgap-L*(sgap/2),stroke:'#333','stroke-width':1})); }
+        if(nt.acc==='flat') sv.appendChild(txt(x-11,y-1,'\u266D',12,'#222','Segoe UI Symbol,Noto Sans Symbols,Arial,serif'));
+        if(nt.acc==='natural') sv.appendChild(txt(x-11,y-1,'\u266E',11,'#222','Segoe UI Symbol,Noto Sans Symbols,Arial,serif'));
+        if(nt.acc==='sharp') sv.appendChild(txt(x-11,y-1,'\u266F',11,'#222','Segoe UI Symbol,Noto Sans Symbols,Arial,serif'));
+        sv.appendChild(el('ellipse',{cx:x,cy:y,rx:4.6,ry:3.3,fill:'#222',transform:'rotate(-20 '+x+' '+y+')'}));
+        var up=y>=stop+2*sgap; sv.appendChild(el('line',{x1:up?x+4.3:x-4.3,y1:y,x2:up?x+4.3:x-4.3,y2:up?y-22:y+22,stroke:'#222','stroke-width':1.2}));
+        sv.appendChild(txt(x,stop+4*sgap+34,nt.n,9,'#8a6a1f'));
+      });
+      sv.appendChild(txt(JW-26,stop+2*sgap,'\u2016',10,'#333'));
+      box.appendChild(sv);
+      box.querySelector('.jins-play').addEventListener('click',function(e){ e.stopPropagation(); jinsPlay(this,j.audio); });
+      ajWrap.appendChild(box);
+    });
+  }
+  window.addEventListener('pagehide',function(){ players.forEach(function(o){ try{ if(o.au) o.au.pause(); }catch(_){} }); jinsStop(); });
+})();
+
+// ── کارت نمودار موسیقایی: تاشو (پیشفرض بسته) — tazhib_demo.js آن را تا میکند؛ اینجا فقط راهنمای «پیانو» را به دکمه تبدیل میکنیم ──
+window.addEventListener('load', function(){
+  var c=document.getElementById('nahawandStaffCard'); if(!c) return; var hint=c.querySelector(':scope > .tz-fold-hint'); if(!hint) return;
+  var OPEN='▾ نمایش نمودار موسیقایی (صعودی، نزولی، اجناس)', CLOSE='▴ بستن نمودار موسیقایی';
+  hint.innerHTML=''; var b=document.createElement('button'); b.className='btn btn-octave'; b.style.margin='4px auto 0'; b.textContent=c.classList.contains('tz-closed')?OPEN:CLOSE; hint.appendChild(b);
+  function upd(){ b.textContent=c.classList.contains('tz-closed')?OPEN:CLOSE; }
+  hint.addEventListener('click', upd); var h=c.querySelector(':scope > h2'); if(h) h.addEventListener('click', upd);
+});
 </script>
 </body>
 </html>

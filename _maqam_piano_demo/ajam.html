@@ -97,6 +97,8 @@
   .offrow{position:relative;height:16px;margin-top:2px;font-size:.58em;color:#777}
   .offrow span{position:absolute;transform:translateX(-50%)}
   .offrow span.tonic{color:#c99b1f;font-weight:bold}
+  #comboCard .tz-fold-hint{display:block!important;margin:4px 0 8px}
+  #comboCard.tz-closed{padding-bottom:14px!important}
 </style>
 <link rel="stylesheet" href="tazhib_demo.css">
 <script src="tazhib_demo.js"></script>
@@ -156,16 +158,18 @@
   <div class="legend-title">📋 لیست کامل ۸ نُت مقام عجم (از سی‌بمل)</div>
   <ul class="legend-list" id="legendList"></ul>
 
-  <div class="legend-title">🔗 مقام عجم و ترکیبات آن</div>
-  <div class="card">
-    <div class="sub">همه از «جنس عجم» روی درجه‌ی ۱ ساخته میشوند؛ فقط جنس دوم فرق می‌کند</div>
+  <div class="card tz-fold-card tz-closed" id="comboCard">
+    <h2>🔗 مقام عجم و ترکیبات آن</h2>
+    <div class="tz-fold-hint" style="display:block">
+      <button class="btn btn-octave" id="comboFoldBtn" style="margin:4px auto 0">▾ نمایش ترکیبات مقام عجم</button>
+    </div>
+    <div class="tz-fold-body">
+    <div class="sub">همه از «جنس عجم» روی درجه‌ی ۱ ساخته می‌شوند؛ فقط جنس دوم فرق می‌کند</div>
     <div id="comboList"></div>
     <div class="combo-note">🔈 روی دکمه‌ی ▶ کنار هر مقام بزنید تا صدای آن پخش شود؛ روی خود کارت بزنید تا صفحه‌ی جزئیات (با پیانوی مستقل) باز شود.</div>
+    </div>
   </div>
 
-  <div class="note-box">
-    🎼 <b>نکتهی جالب:</b> مقام عجم دقیقاً معادل گام ماژور (Major Scale) موسیقی غربی است! فاصله‌هایش (۱،۱،1⁄2،۱،۱،۱،1⁄2) همان الگوی آشنای دو-ر-می-فا-سل-لا-سی-دو است — به همین دلیل، عجم (بر خلاف حجاز، بیات و صبا) هیچ ربع‌پردهای ندارد و رنگ آن برای گوش غربی هم بسیار آشنا و «شاد» به نظر می‌رسد.
-  </div>
 </div>
 
 <div class="app" id="detailView" style="display:none"></div>
@@ -494,7 +498,7 @@ function openComboDetail(combo){
     '<div class="header">'+
       '<h1>🎺 '+combo.name+'</h1>'+
       '<div class="sub">جنس عجم + '+combo.jins2+'</div>'+
-      '<button id="detailBackBtn" style="margin-top:10px;border:none;background:rgba(255,255,255,.15);color:#fff;border-radius:20px;padding:6px 16px;font-size:.78em;cursor:pointer">← بازگشت</button>'+
+      '<button id="detailBackBtn" style="margin-top:10px;border:1px solid #c9962b;background:#fdf9ec;color:#1b5e20;border-radius:20px;padding:8px 18px;font-size:.85em;font-weight:bold;cursor:pointer">← بازگشت به ترکیبات مقام عجم</button>'+
     '</div>'+
     '<div class="card">'+
       '<h2>فواصل موسیقایی '+combo.name+'</h2>'+
@@ -536,7 +540,8 @@ function closeComboDetail(){
   stopDetailSequence();
   document.getElementById('detailView').style.display='none';
   document.getElementById('mainView').style.display='block';
-  window.scrollTo(0,0);
+  var cc=document.getElementById('comboCard');
+  if(cc){ cc.classList.remove('tz-closed'); if(typeof updComboFoldBtn==='function') updComboFoldBtn(); cc.scrollIntoView({block:'start'}); } else window.scrollTo(0,0);
 }
 
 // ── دکمه تمام‌صفحه (پیانو) — CSS overlay + محاسبه‌ی زنده‌ی مقیاس برای جا‌شدن کامل در صفحه (portrait/landscape) ──
@@ -583,5 +588,41 @@ document.addEventListener('click', function(e){
   }
 });
 </script>
+<script>
+// ── کارت ترکیبات: تاشو (پیشفرض بسته) ──
+var updComboFoldBtn=function(){};
+(function(){ var c=document.getElementById('comboCard'), b=document.getElementById('comboFoldBtn'), h=c?c.querySelector(':scope > h2'):null; if(!c||!b) return;
+  updComboFoldBtn=function(){ b.innerHTML=c.classList.contains('tz-closed')?'▾ نمایش ترکیبات مقام عجم':'▴ بستن ترکیبات'; };
+  function tg(){ c.classList.toggle('tz-closed'); updComboFoldBtn(); }
+  b.addEventListener('click',function(e){ e.stopPropagation(); tg(); }); if(h) h.addEventListener('click',tg);
+})();
+</script>
+<script>
+/* پیکربندی افزونهٔ مشترک (maqam_extras.js) — مقام عجم (عجم عشیران)، استقرار سیبمل۳ ؛ مرجع: جنس اصل عجم ۱–۴ + جنس فرع عجم ۵–۸ (منفصل) */
+window.MAQAM_EXTRAS={
+  key:'ajam', title:'عجم', tonicFreq:233.082,
+  foldStaff:true, foldLabel:'نمایش نمودار موسیقایی (اکتاوخوانی و اجناس)',
+  degrees:[
+    {name:'عجم عشیران', label:'سی\u200cبمل', semis:0,  p:-3, acc:'flat'},
+    {name:'راست',       label:'دو',          semis:2,  p:-2},
+    {name:'دوکاه',      label:'ر',           semis:4,  p:-1},
+    {name:'کردی',       label:'می\u200cبمل', semis:5,  p:0,  acc:'flat'},
+    {name:'چهارگاه',    label:'فا',          semis:7,  p:1},
+    {name:'نوا',        label:'سل',          semis:9,  p:2},
+    {name:'حسینی',      label:'لا',          semis:11, p:3},
+    {name:'عجم',        label:'سی\u200cبمل', semis:12, p:4,  acc:'flat'}
+  ],
+  intervals:['1','1','1/2','1','1','1','1/2'],
+  jins:[
+    {name:'جنس اصل = عجم', from:1, to:4, color:'#00695c', row:0},
+    {name:'جنس فرع = عجم (روی چهارگاه)', from:5, to:8, color:'#2e7d32', row:0}
+  ],
+  ajnas:[
+    {name:'جنس عجم (اصل)', degs:[1,2,3,4], ivs:['1','1','1/2'], audio:'jins_ajam.mp3'},   // سیبمل، دو، ر، میبمل
+    {name:'جنس عجم (فرع، روی چهارگاه)', degs:[5,6,7,8], ivs:['1','1','1/2'], audio:'jins_ajam2.mp3'} // فا، سل، لا، سیبمل
+  ]
+};
+</script>
+<script src="maqam_extras.js"></script>
 </body>
 </html>

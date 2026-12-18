@@ -81,6 +81,8 @@
   .offrow{position:relative;height:16px;margin-top:2px;font-size:.58em;color:#777}
   .offrow span{position:absolute;transform:translateX(-50%)}
   .offrow span.tonic{color:#c99b1f;font-weight:bold}
+  #comboCard .tz-fold-hint{display:block!important;margin:4px 0 8px}
+  #comboCard.tz-closed{padding-bottom:14px!important}
 </style>
 <link rel="stylesheet" href="tazhib_demo.css">
 <script src="tazhib_demo.js"></script>
@@ -141,24 +143,20 @@
   <div class="legend-title">📋 لیست کامل ۸ نُت مقام کرد (از ر)</div>
   <ul class="legend-list" id="legendList"></ul>
 
-  <div class="card">
-    <h2>طرز نوین / شهناز کردی</h2>
+  <div class="card tz-fold-card tz-closed" id="comboCard">
+    <h2>🔗 ترکیب مقام کرد: طرز نوین / شهناز کردی</h2>
+    <div class="tz-fold-hint" style="display:block">
+      <button class="btn btn-octave" id="comboFoldBtn" style="margin:4px auto 0">▾ نمایش ترکیب (طرز نوین / شهناز کردی)</button>
+    </div>
+    <div class="tz-fold-body">
     <div class="sub">جنس کرد (۱–۴) + فاصله‌ی رابط (۱ پرده) + جنس حجاز (۵–۸)</div>
     <div class="diagwrap-scroll"><div class="diagwrap" id="diag2"></div></div>
     <div class="controls" style="margin-top:14px">
       <button class="btn btn-play" id="playBtn2">▶ پخش این ترکیب</button>
     </div>
+    </div>
   </div>
 
-  <div class="note-box">
-    🎼 <b>ساختار مقام کرد (اصلی):</b> کرد از دو بخش ساخته شده — «جنس کرد» روی ر (نُت‌های ۱ تا ۴: ر، می‌بمل، فا، سل) و سپس «جنس نهاوند» روی سل (نُت‌های ۴ تا ۸: سل، لا، سی‌بمل، دو، ر) که دقیقاً از همان نُت سل (غماز) شروع می‌شود.
-    <br><br>
-    📱 <b>نکته:</b> کرد (مانند نهاوند و عجم) هیچ ربع‌پردهای ندارد — تمام نُت‌های آن روی کلید‌های معمولی پیانو قابل نواختن هستند.
-    <br><br>
-    🔗 <b>حجازکار کرد چیست؟</b> طبق maqamworld.com، «حجازکار کرد» نسخهی باستانیِ همین مقام کرد است؛ ساختار پایه‌اش دقیقاً یکسان است و تنها تفاوتش رنگ «جنس حجازکار» است که <b>بالاتر از اکتاو</b> ظاهر می‌شود. به همین دلیل هر دو نام روی همین یک مقام نمایش داده شده‌اند.
-    <br><br>
-    🔗 <b>طرز نوین / شهناز کردی:</b> بر اساس نمودار اپ «مدرسه تلاوت»، این دو نام یک ساختار مشترک دارند: «جنس کرد» + «جنس حجاز» (با یک فاصله‌ی رابط یک‌پردهای بین آنها — طبق همان الگویی که در خانواده‌ی حجاز دیدیم). چون در فهرست اپ عدد متمایزی برای این دو نشان داده نشده، به‌عنوان یک ترکیب مشترک نمایش داده شده‌اند.
-  </div>
 </div>
 
 <script>
@@ -408,5 +406,40 @@ document.addEventListener('click', function(e){
   }
 });
 </script>
+<script>
+// ── کارت ترکیب: تاشو (پیشفرض بسته) ──
+(function(){ var c=document.getElementById('comboCard'), b=document.getElementById('comboFoldBtn'), h=c?c.querySelector(':scope > h2'):null; if(!c||!b) return;
+  function upd(){ b.innerHTML=c.classList.contains('tz-closed')?'▾ نمایش ترکیب (طرز نوین / شهناز کردی)':'▴ بستن ترکیب'; }
+  function tg(){ c.classList.toggle('tz-closed'); upd(); }
+  b.addEventListener('click',function(e){ e.stopPropagation(); tg(); }); if(h) h.addEventListener('click',tg);
+})();
+</script>
+<script>
+/* پیکربندی افزونهٔ مشترک (maqam_extras.js) — مقام کرد، استقرار ر۴ ؛ مرجع: جنس اصل کرد ۱–۴ + جنس فرع نهاوند ۴–۷ (همپوشان در درجهٔ ۴) */
+window.MAQAM_EXTRAS={
+  key:'kurd', title:'کرد', tonicFreq:293.665,
+  foldStaff:true, foldLabel:'نمایش نمودار موسیقایی (اکتاوخوانی و اجناس)',
+  degrees:[
+    {name:'دوکاه',   label:'ر',           semis:0,  p:-1},
+    {name:'کردی',    label:'می\u200cبمل', semis:1,  p:0, acc:'flat'},
+    {name:'چهارگاه', label:'فا',          semis:3,  p:1},
+    {name:'نوا',     label:'سل',          semis:5,  p:2},
+    {name:'حسینی',   label:'لا',          semis:7,  p:3},
+    {name:'عجم',     label:'سی\u200cبمل', semis:8,  p:4, acc:'flat'},
+    {name:'کردان',   label:'دو',          semis:10, p:5},
+    {name:'محیّر',   label:'ر',           semis:12, p:6}
+  ],
+  intervals:['1/2','1','1','1','1/2','1','1'],
+  jins:[
+    {name:'جنس اصل = کرد',             from:1, to:4, color:'#37474f', row:0},
+    {name:'جنس فرع = نهاوند (روی نوا)', from:4, to:7, color:'#1565c0', row:1}
+  ],
+  ajnas:[
+    {name:'جنس کرد',             degs:[1,2,3,4], ivs:['1/2','1','1'], audio:'jins_kurd.mp3'},     // ر، میبمل، فا، سل
+    {name:'جنس نهاوند (روی نوا)', degs:[4,5,6,7], ivs:['1','1/2','1'], audio:'jins_nahawand.mp3'}  // سل، لا، سیبمل، دو
+  ]
+};
+</script>
+<script src="maqam_extras.js"></script>
 </body>
 </html>
