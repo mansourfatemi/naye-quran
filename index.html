@@ -290,6 +290,7 @@
 .rec-lib-btn{flex:1;padding:7px 4px;border:none;border-radius:8px;background:#1565C0;color:#fff;font-size:.82em;cursor:pointer;font-family:inherit}
 .rec-analyze-btn{flex:1;padding:7px 4px;border:none;border-radius:8px;background:#6a1b9a;color:#fff;font-size:.82em;cursor:pointer;font-family:inherit}
 .rec-analyze-btn:disabled{opacity:.45;cursor:default}
+.rec-analyze-qari{background:#8d6e63}
 .rec-maqam-card{margin-top:10px;background:#fffdf6;border:1px solid #e8d9a8;border-radius:12px;padding:10px 12px;font-size:.84em;line-height:1.9;text-align:right}
 .rec-maqam-card .rmc-head{font-weight:700;color:#6a1b9a;margin-bottom:4px}
 .rec-maqam-card .rmc-ok{color:#2e7d32;font-weight:700}.rec-maqam-card .rmc-diff{color:#b26a00;font-weight:700}
@@ -1886,7 +1887,10 @@ body:not(.dark-mode) .dm-toggle{color:#555}
       <div class="rec-action-row">
         <button class="rec-save-btn" id="recSaveBtn" onclick="saveRecording()" disabled>💾 ذخیرهٔ این ضبط</button>
         <button class="rec-lib-btn" onclick="openRecLib()">📂 ضبط‌هایم</button>
-        <button class="rec-analyze-btn" id="recAnalyzeBtn" onclick="analyzeRecMaqam()" disabled title="تحلیل مقام از روی صدای شما">🎼 تحلیل مقام</button>
+      </div>
+      <div class="rec-action-row">
+        <button class="rec-analyze-btn" id="recAnalyzeBtn" onclick="analyzeRecMaqam()" disabled title="تحلیل مقام از روی صدای شما">🎼 تحلیل مقام صدای من</button>
+        <button class="rec-analyze-btn rec-analyze-qari" id="recAnalyzeQariBtn" onclick="analyzeQariMaqam()" title="تحلیل مقام از روی تلاوت قاری در همین فراز">🎼 تحلیل فراز قاری</button>
       </div>
 
       <div class="rec-status" id="recStatus">دکمه 🎤 را بزنید تا صدای خود را ضبط کنید</div>
@@ -8270,7 +8274,7 @@ async function toggleRecording(){
     // غیرفعال کردن دکمه ذخیره هنگام شروع ضبط جدید
     const _sb=document.getElementById('recSaveBtn');
     if(_sb){_sb.disabled=true;_sb.textContent='💾 ذخیرهٔ این ضبط';}
-    const _ab=document.getElementById('recAnalyzeBtn'); if(_ab){_ab.disabled=true;_ab.textContent='🎼 تحلیل مقام';}
+    const _ab=document.getElementById('recAnalyzeBtn'); if(_ab){_ab.disabled=true;_ab.textContent='🎼 تحلیل مقام صدای من';}
     const _mc=document.getElementById('recMaqamCard'); if(_mc){_mc.style.display='none';_mc.innerHTML='';}
 
     recMediaRec=new MediaRecorder(recStream,{mimeType:'audio/webm;codecs=opus'});
@@ -8989,6 +8993,24 @@ const MD_KEY={'بیات':'bayati','راست':'rast','رست':'rast','صبا':'sa
 function mdKeyOf(m){ m=(m||'').trim(); if(MD_KEY[m]) return MD_KEY[m]; const pm=maqamPrimary(m); if(MD_KEY[pm]) return MD_KEY[pm]; for(const k in MD_KEY){ if(m.indexOf(k)===0) return MD_KEY[k]; } return null; }
 function mdFa(s){ return String(s).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]); }
 async function mdBlobToPCM(blob){ const ab=await blob.arrayBuffer(); const ctx=new (window.AudioContext||window.webkitAudioContext)(); const buf=await ctx.decodeAudioData(ab); const n=buf.length,ch=buf.numberOfChannels,pcm=new Float32Array(n); for(let c=0;c<ch;c++){const d=buf.getChannelData(c);for(let i=0;i<n;i++)pcm[i]+=d[i]/ch;} try{ctx.close();}catch(e){} return {pcm,sr:buf.sampleRate}; }
+let _mdLastUser=null,_mdLastQari=null;
+function mdRenderCard(r,fm,title,detailsOnclick){
+  const top=r.ranking[0], tk=mdKeyOf(fm), tgt=tk?r.ranking.find(x=>x.key===tk):null, same=tk&&top.key===tk;
+  const famOf=k=>k==='saba_zamzam'?'saba':k; const near=tk&&!same&&famOf(top.key)===famOf(tk);
+  let h='<div class="rmc-head">'+title+'</div>';
+  if(fm) h+='<div>مقام ثبت‌شده برای این فراز: <b>'+fm+'</b></div>';
+  h+='<div>تشخیص از صدا: <b>'+top.name+'</b>'+(top.form&&top.form!==top.name?' <span class="rmc-note">('+top.form+')</span>':'')+' — قرار روی <b>'+r.tonicName+'</b></div>';
+  if(tk){ if(same||near) h+='<div class="rmc-ok">✅ با مقام ثبت‌شده هماهنگ است'+(near?' (فرم نزدیک)':'')+'</div>';
+    else if(tgt) h+='<div class="rmc-diff">↔ به «'+top.name+'» نزدیک‌تر است؛ شباهت به '+fm+': '+mdFa(Math.round(100*Math.max(0,Math.min(1,tgt.score))))+'٪</div>'; }
+  h+='<div>جنس اصل: <b>'+(r.lowerJins[0]?r.lowerJins[0].name.replace(/^جنس /,''):'—')+'</b>'+(r.upperJins[0]?' · جنس فرع: <b>'+r.upperJins[0].name.replace(/^جنس /,'')+'</b> از درجهٔ '+r.upperJins[0].rootDeg:'')+' · اطمینان: '+(r.confidence>=0.6?'بالا':(r.confidence>=0.3?'متوسط':'کم'))+'</div>';
+  const ref=tgt||top, M=window.MaqamDetect.MAQAMS.find(x=>x.key===ref.key), degs=M.scales[ref.variant].map(x=>x*100), ton=ref.tonic, hst=r.hist, NB=hst.length, BIN=r.bin;
+  let tr1='<tr><th>درجه</th>', tr2='<tr><th>کوک</th>';
+  degs.forEach((d,i)=>{ let m=0,sum=0; for(let b=0;b<NB;b++){ let rel=((b*BIN-ton)%1200+1200)%1200, dd=rel-d; if(dd>600)dd-=1200; if(dd<-600)dd+=1200; if(Math.abs(dd)<=60){m+=hst[b];sum+=hst[b]*dd;} }
+    const sung=m>=0.03, dev=sung?Math.round(sum/m):null; tr1+='<th>'+mdFa(i+1)+'</th>'; tr2+='<td>'+(sung?(Math.abs(dev)<=15?'✓':((dev>0?'+':'−')+mdFa(Math.abs(dev))+(Math.abs(dev)>35?'⚠':''))):'—')+'</td>'; });
+  h+='<table>'+tr1+'</tr>'+tr2+'</tr></table><div class="rmc-note">اعداد = انحراف به سِنت نسبت به درجات '+ref.name+'؛ «—» = خوانده نشده.</div>';
+  h+='<button class="rmc-link" onclick="'+detailsOnclick+'">📊 جزئیات و نمودار ↗</button>';
+  return h;
+}
 async function analyzeRecMaqam(){
   const card=document.getElementById('recMaqamCard'), btn=document.getElementById('recAnalyzeBtn');
   if(!recBlob||!card) return;
@@ -8997,27 +9019,28 @@ async function analyzeRecMaqam(){
   try{
     const {pcm,sr}=await mdBlobToPCM(recBlob);
     const r=window.MaqamDetect.analyze(pcm,sr);
-    const f=cT&&cT.faraz[cI]?cT.faraz[cI]:null, fm=f?(f.m||''):'', tk=mdKeyOf(fm);
+    const f=cT&&cT.faraz[cI]?cT.faraz[cI]:null, fm=f?(f.m||''):'';
     if(!r.ok){ card.innerHTML='<div class="rmc-note">'+r.reason+' — بلندتر و نزدیک‌تر به میکروفون بخوانید.</div>'; return; }
-    const top=r.ranking[0], tgt=tk?r.ranking.find(x=>x.key===tk):null, same=tk&&top.key===tk;
-    const famOf=k=>k==='saba_zamzam'?'saba':k; const near=tk&&!same&&famOf(top.key)===famOf(tk);
-    let h='<div class="rmc-head">🎼 تحلیل مقام صدای شما</div>';
-    if(fm) h+='<div>مقام این فراز: <b>'+fm+'</b></div>';
-    h+='<div>تشخیص از صدای شما: <b>'+top.name+'</b>'+(top.form&&top.form!==top.name?' <span class="rmc-note">('+top.form+')</span>':'')+' — قرار روی <b>'+r.tonicName+'</b></div>';
-    if(tk){ if(same||near) h+='<div class="rmc-ok">✅ با مقام فراز هماهنگ است'+(near?' (فرم نزدیک)':'')+'</div>';
-      else if(tgt) h+='<div class="rmc-diff">↔ شما به «'+top.name+'» نزدیک‌تر خواندید؛ شباهت به '+fm+': '+mdFa(Math.round(100*Math.max(0,Math.min(1,tgt.score))))+'٪</div>';
-    }
-    h+='<div>جنس اصل: <b>'+(r.lowerJins[0]?r.lowerJins[0].name.replace(/^جنس /,''):'—')+'</b>'+(r.upperJins[0]?' · جنس فرع: <b>'+r.upperJins[0].name.replace(/^جنس /,'')+'</b> از درجهٔ '+r.upperJins[0].rootDeg:'')+' · اطمینان: '+(r.confidence>=0.6?'بالا':(r.confidence>=0.3?'متوسط':'کم'))+'</div>';
-    // ردیف کوک درجات نسبت به الگوی مقام هدف (یا مقام تشخیص‌داده‌شده)
-    const ref=tgt||top, M=window.MaqamDetect.MAQAMS.find(x=>x.key===ref.key), degs=M.scales[ref.variant].map(x=>x*100), ton=ref.tonic, hst=r.hist, NB=hst.length, BIN=r.bin;
-    let tr1='<tr><th>درجه</th>', tr2='<tr><th>کوک</th>';
-    degs.forEach((d,i)=>{ let m=0,sum=0; for(let b=0;b<NB;b++){ let rel=((b*BIN-ton)%1200+1200)%1200, dd=rel-d; if(dd>600)dd-=1200; if(dd<-600)dd+=1200; if(Math.abs(dd)<=60){m+=hst[b];sum+=hst[b]*dd;} }
-      const sung=m>=0.03, dev=sung?Math.round(sum/m):null; tr1+='<th>'+mdFa(i+1)+'</th>'; tr2+='<td>'+(sung?(Math.abs(dev)<=15?'✓':((dev>0?'+':'−')+mdFa(Math.abs(dev))+(Math.abs(dev)>35?'⚠':''))):'—')+'</td>'; });
-    h+='<table>'+tr1+'</tr>'+tr2+'</tr></table><div class="rmc-note">اعداد = انحراف به سِنت نسبت به درجات '+ref.name+'؛ «—» = خوانده نشده.</div>';
-    h+='<button class="rmc-link" onclick="openMaqamDetectPage()">📊 جزئیات و نمودار ↗</button>';
-    card.innerHTML=h;
+    _mdLastUser=r; card.innerHTML=mdRenderCard(r,fm,'🎼 تحلیل مقام صدای شما','openMaqamDetectPage()');
   }catch(e){ card.innerHTML='<div class="rmc-note">خطا در تحلیل: '+e.message+'</div>'; }
-  finally{ btn.disabled=false; btn.textContent='🎼 تحلیل مقام'; }
+  finally{ btn.disabled=false; btn.textContent='🎼 تحلیل مقام صدای من'; }
+}
+// تحلیل مقام از روی خودِ تلاوت قاری در فراز جاری (فایل از آرشیو دریافت و روی دستگاه تحلیل می‌شود)
+async function analyzeQariMaqam(){
+  const card=document.getElementById('recMaqamCard'), btn=document.getElementById('recAnalyzeQariBtn');
+  const f=cT&&cT.faraz[cI]?cT.faraz[cI]:null; if(!f||!card) return;
+  if(!window.MaqamDetect){ card.style.display='block'; card.innerHTML='<div class="rmc-note">موتور تحلیل بارگذاری نشده است (اتصال اینترنت لازم است).</div>'; return; }
+  const url=getAudioUrl(curQari,f); if(!url){ card.style.display='block'; card.innerHTML='<div class="rmc-note">صوتی برای این فراز موجود نیست.</div>'; return; }
+  btn.disabled=true; btn.textContent='⏳ در حال تحلیل...'; card.style.display='block'; card.innerHTML='<div class="rmc-note">در حال دریافت و تحلیل تلاوت قاری...</div>';
+  try{
+    const resp=await fetch(url); if(!resp.ok) throw new Error('HTTP '+resp.status);
+    const blob=await resp.blob(); const {pcm,sr}=await mdBlobToPCM(blob);
+    const r=window.MaqamDetect.analyze(pcm,sr);
+    if(!r.ok){ card.innerHTML='<div class="rmc-note">'+r.reason+'</div>'; return; }
+    _mdLastQari=r; const qn=curQari?curQari.name:'قاری';
+    card.innerHTML=mdRenderCard(r,f.m||'','🎼 تحلیل مقام تلاوت '+qn+' — فراز '+mdFa(f.n||''),"navToMaqamDetect('?url='+encodeURIComponent('"+url.replace(/'/g,'')+"')+'&m='+encodeURIComponent('"+String(f.m||'').replace(/'/g,'')+"')+'&q='+encodeURIComponent('"+qn.replace(/'/g,'')+"')+'&t='+encodeURIComponent('"+String(cT.name||'').replace(/'/g,'')+"')+'&f='+encodeURIComponent('"+String(f.n||'')+"'))");
+  }catch(e){ card.innerHTML='<div class="rmc-note">خطا در تحلیل: '+e.message+'</div>'; }
+  finally{ btn.disabled=false; btn.textContent='🎼 تحلیل فراز قاری'; }
 }
 // انتقال همان ضبط به صفحهٔ مستقل: Blob در IndexedDB موقت → maqam_detect.html?rec=ID&m=مقام
 function openMaqamDetectPage(){

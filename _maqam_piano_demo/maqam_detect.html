@@ -100,6 +100,7 @@ select,input[type=file]{font-family:inherit;padding:6px;border-radius:8px;border
           var fr=new FileReader(); fr.onload=function(){ analyzeArrayBuffer(fr.result,'ضبط حالت تمرین'); }; fr.readAsArrayBuffer(rec.blob); }; g.onerror=function(){ status('خواندن ضبط ممکن نشد.','warn'); }; }catch(err){ status('خواندن ضبط ممکن نشد: '+err.message,'warn'); } };
       req.onerror=function(){ status('دسترسی به حافظهٔ ضبط ممکن نشد.','warn'); }; }catch(e){ status('دسترسی به حافظهٔ ضبط ممکن نشد: '+e.message,'warn'); } }
   if(QS.rec){ status('در حال بارگذاری ضبط شما از حالت تمرین...'); window.addEventListener('load',function(){ setTimeout(function(){ loadTmpRec(QS.rec); },150); }); }
+  if(QS.url&&/^https:\/\/(archive\.org|[a-z0-9\-]+\.(us\.)?archive\.org)\//.test(QS.url)){ status('در حال دریافت تلاوت قاری از آرشیو...'); window.addEventListener('load',function(){ setTimeout(function(){ fetch(QS.url).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.arrayBuffer(); }).then(function(ab){ analyzeArrayBuffer(ab,'تلاوت قاری'); }).catch(function(e){ status('دریافت فایل ممکن نشد: '+e.message,'warn'); }); },150); }); }
   var AC=null; function ac(){ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); return AC; }
 
   // ── ضبط ──
@@ -137,7 +138,7 @@ select,input[type=file]{font-family:inherit;padding:6px;border-radius:8px;border
     var confTxt=r.confidence>=0.6?'بالا':(r.confidence>=0.3?'متوسط':'کم — چند مقام نزدیک‌اند');
     var tg=$('target'); r._refDegs=null; if(TARGET){ var tgt=TARGET.key?r.ranking.filter(function(x){return x.key===TARGET.key;})[0]:null, famOf=function(k){return k==='saba_zamzam'?'saba':k;};
       var same=TARGET.key&&(top.key===TARGET.key||famOf(top.key)===famOf(TARGET.key));
-      tg.innerHTML='<div><b>مقام هدف (فراز '+(TARGET.faraz?FA(TARGET.faraz):'')+(TARGET.tilawat?' — '+TARGET.tilawat:'')+(TARGET.qari?'، '+TARGET.qari:'')+'):</b> '+TARGET.name+'</div>'+
+      tg.innerHTML='<div class="note">'+(QS.url?'منبع صدا: تلاوت قاری':(QS.rec?'منبع صدا: ضبط شما در حالت تمرین':''))+'</div><div><b>مقام ثبت‌شده (فراز '+(TARGET.faraz?FA(TARGET.faraz):'')+(TARGET.tilawat?' — '+TARGET.tilawat:'')+(TARGET.qari?'، '+TARGET.qari:'')+'):</b> '+TARGET.name+'</div>'+
         (TARGET.key?(same?'<div style="color:var(--ok);font-weight:700">✅ صدای شما با مقام فراز هماهنگ است'+(top.key!==TARGET.key?' (فرم نزدیک: '+top.name+')':'')+'</div>':'<div class="warn" style="font-weight:700">↔ شما به «'+top.name+'» نزدیک‌تر خواندید'+(tgt?'؛ شباهت به '+TARGET.name+': '+FA(Math.round(100*Math.max(0,Math.min(1,tgt.score))))+'٪':'')+'</div>'):'<div class="note">این مقام در جدول الگوها نیست؛ مقایسهٔ هدفمند ممکن نیست.</div>');
       tg.classList.remove('hidden'); if(tgt&&!same){ var Mt=MD.MAQAMS.filter(function(m){return m.key===tgt.key;})[0]; r._refDegs=Mt.scales[tgt.variant].map(function(x){return x*100;}); r._refTonic=tgt.tonic; r._refName=tgt.name; } } else tg.classList.add('hidden');
     $('summary').innerHTML='<div style="font-size:1.15em">نزدیک‌ترین گام: <b style="color:var(--gold2)">'+top.name+'</b>'+(top.form&&top.form!==top.name?' <span class="note">('+top.form+')</span>':'')+' — قرار روی <b>'+r.tonicName+'</b></div>'+(r.confidence<0.3?'<div class="note warn">تفاوت با گزینهٔ بعدی کم است؛ احتمالاً فراز کوتاه بوده یا درجات کمی خوانده شده. جنس تشخیص‌داده‌شده را ملاک بگیرید.</div>':'');
