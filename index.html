@@ -9030,11 +9030,15 @@ async function analyzeQariMaqam(){
   const card=document.getElementById('recMaqamCard'), btn=document.getElementById('recAnalyzeQariBtn');
   const f=cT&&cT.faraz[cI]?cT.faraz[cI]:null; if(!f||!card) return;
   if(!window.MaqamDetect){ card.style.display='block'; card.innerHTML='<div class="rmc-note">موتور تحلیل بارگذاری نشده است (اتصال اینترنت لازم است).</div>'; return; }
-  const url=getAudioUrl(curQari,f); if(!url){ card.style.display='block'; card.innerHTML='<div class="rmc-note">صوتی برای این فراز موجود نیست.</div>'; return; }
+  // همیشه آدرس آنلاین (آرشیو) — fetch روی file:// مجاز نیست؛ آدرس محلی فقط بهعنوان پشتیبان (XHR)
+  const localUrl=getAudioUrl(curQari,f), url=(f.auFull&&f.au!=='x')?f.auFull:(f.au==='x'?localUrl:(auBase(curQari.id+"/"+f.au)+curQari.id+"/"+f.au));
+  if(!url){ card.style.display='block'; card.innerHTML='<div class="rmc-note">صوتی برای این فراز موجود نیست.</div>'; return; }
   btn.disabled=true; btn.textContent='⏳ در حال تحلیل...'; card.style.display='block'; card.innerHTML='<div class="rmc-note">در حال دریافت و تحلیل تلاوت قاری...</div>';
   try{
-    const resp=await fetch(url); if(!resp.ok) throw new Error('HTTP '+resp.status);
-    const blob=await resp.blob(); const {pcm,sr}=await mdBlobToPCM(blob);
+    let blob=null;
+    try{ const resp=await fetch(url); if(!resp.ok) throw new Error('HTTP '+resp.status); blob=await resp.blob(); }
+    catch(e1){ if(location.protocol==='file:'&&localUrl){ blob=await new Promise((res,rej)=>{ const x=new XMLHttpRequest(); x.open('GET',localUrl); x.responseType='blob'; x.onload=()=>res(x.response); x.onerror=()=>rej(new Error('فایل محلی خوانده نشد')); x.send(); }); } else throw e1; }
+    const {pcm,sr}=await mdBlobToPCM(blob);
     const r=window.MaqamDetect.analyze(pcm,sr);
     if(!r.ok){ card.innerHTML='<div class="rmc-note">'+r.reason+'</div>'; return; }
     _mdLastQari=r; const qn=curQari?curQari.name:'قاری';
