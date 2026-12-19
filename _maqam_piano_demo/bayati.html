@@ -889,14 +889,18 @@ document.addEventListener('click', function(e){
   var voiceAu=null;
   function playVoiceOrNote(i,freq){
     try{ ensureCtx(); }catch(e){}   // باز کردن AudioContext داخل همان لمس کاربر — تا fallback پیانو (پس از خطای شبکه) صدا داشته باشد
-    try{ if(voiceAu){ voiceAu.onerror=null; voiceAu.pause(); } }catch(e){}   // src='' نکن — رویداد error قبلی را فعال میکرد و پیانو همزمان پخش میشد
-    var done=false; function fb(){ if(done) return; done=true; ensureCtx(); playNote(freq,null); }
-    try{
-      voiceAu=new Audio(VOICE_BASE+'d'+(i<9?'0':'')+(i+1)+'.mp3');
-      voiceAu.onerror=fb;
-      var p=voiceAu.play(); if(p&&p.catch) p.catch(fb);
-    }catch(e){ fb(); }
+    try{ if(voiceAu){ voiceAu._sup=true; voiceAu.onerror=null; voiceAu.pause(); } }catch(e){}   // src='' نکن — رویداد error قبلی را فعال میکرد و پیانو همزمان پخش میشد
+    var done=false, tries=0, src=VOICE_BASE+'d'+(i<9?'0':'')+(i+1)+'.mp3'; function fb(){ if(done) return; done=true; ensureCtx(); playNote(freq,null); }
+    function start(){ var a=new Audio(src); voiceAu=a;
+      var fail=function(err){ if(a._sup||done) return; if(err&&err.name==='AbortError') return; /* قطع توسط کلیک بعدی — پیانو نزن */
+        if(tries<1){ tries++; setTimeout(function(){ if(!a._sup&&!done) start(); },900); } else fb(); };
+      a.onerror=function(){ fail(null); };
+      try{ var p=a.play(); if(p&&p.catch) p.catch(fail); }catch(e){ fail(e); } }
+    start();
   }
+  (function prefetchVoice(){ if(location.protocol==='file:') return; var L=['d01','d02','d03','d04','d05','d06','d07','d08'].map(function(x){return x+'.mp3';}).concat(['octave.mp3','jins_bayati.mp3','jins_nahawand.mp3','jins_ajam.mp3','jins_kurd.mp3']);
+    var k=0; function nx(){ if(k>=L.length) return; var f=L[k++]; try{ fetch(VOICE_BASE+f,{mode:'no-cors'}).catch(function(){}).then(function(){ setTimeout(nx,120); }); }catch(e){ setTimeout(nx,120); } }
+    window.addEventListener('load',function(){ setTimeout(nx,800); }); })();
 
   // 4 کروشه در دو ردیف
   bracket(X(0), X(3), 20, 12, c1, '\u062c\u0646\u0633 \u0628\u06cc\u0627\u062a');   // بیات 1-4 ردیف1

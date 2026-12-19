@@ -23,10 +23,24 @@
   // ── صدای درجه: نمونهٔ آوایی یا پیانو ──
   var voiceAu=null;
   function playDegree(i, d){
-    d=d||C.degrees[i]; ctx(); try{ if(voiceAu){ voiceAu.onerror=null; voiceAu.pause(); } }catch(e){}
-    var done=false, f=(C.tonicFreq||261.626)*Math.pow(2,(d.semis||0)/12); function fb(){ if(done) return; done=true; note(f); }
-    try{ voiceAu=new Audio(BASE+(d.voice||('d'+(i<9?'0':'')+(i+1)+'.mp3'))); voiceAu.onerror=fb; var p=voiceAu.play(); if(p&&p.catch) p.catch(fb); }catch(e){ fb(); }
+    d=d||C.degrees[i]; ctx(); try{ if(voiceAu){ voiceAu._sup=true; voiceAu.onerror=null; voiceAu.pause(); } }catch(e){}
+    var done=false, tries=0, f=(C.tonicFreq||261.626)*Math.pow(2,(d.semis||0)/12), src=BASE+(d.voice||('d'+(i<9?'0':'')+(i+1)+'.mp3'));
+    function fb(){ if(done) return; done=true; note(f); }
+    function start(){ var a=new Audio(src); voiceAu=a;
+      var fail=function(err){ if(a._sup||done) return; if(err&&err.name==='AbortError') return; /* قطع توسط کلیک بعدی — پیانو نزن */
+        if(tries<1){ tries++; setTimeout(function(){ if(!a._sup&&!done) start(); },900); } else fb(); };
+      a.onerror=function(){ fail(null); };
+      try{ var p=a.play(); if(p&&p.catch) p.catch(fail); }catch(e){ fail(e); } }
+    start();
   }
+  // پیشبارگذاری فایلهای آوایی این صفحه (در کش مرورگر/Service Worker) تا کلیک اول بیدرنگ و بدون افت به پیانو باشد
+  (function prefetch(){ if(location.protocol==='file:') return; var L=[]; for(var i=0;i<C.degrees.length;i++) L.push(C.degrees[i].voice||('d'+(i<9?'0':'')+(i+1)+'.mp3'));
+    if(C.descending&&C.descending.degrees) C.descending.degrees.forEach(function(d,i){ if(d.voice) L.push(d.voice); });
+    (C.ajnas||[]).forEach(function(j){ if(j.audio) L.push(j.audio); }); (C.octaveFiles||[]).forEach(function(f){ L.push(f); });
+    if(C.descending&&C.descending.degrees){ L.push(C.octaveAsc||'octave_asc.mp3'); L.push(C.octaveDesc||'octave_desc.mp3'); } else if(!C.octaveFiles) L.push('octave.mp3');
+    var seen={}; L=L.filter(function(f){ if(seen[f]) return false; seen[f]=true; return true; });
+    var k=0; function nx(){ if(k>=L.length) return; var f=L[k++]; try{ fetch(BASE+f,{mode:'no-cors'}).catch(function(){}).then(function(){ setTimeout(nx,120); }); }catch(e){ setTimeout(nx,120); } }
+    window.addEventListener('load',function(){ setTimeout(nx,800); }); })();
 
   // ── (2) کارت ساختار جنسها ──
   function drawJinsSvg(svg, DEG, IVS, J, opts){

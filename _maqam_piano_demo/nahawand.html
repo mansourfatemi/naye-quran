@@ -1046,11 +1046,18 @@ const VOICE_BASE=(location.protocol==='file:')?'../demo_voice/nahawand/':'https:
 let _voiceAu=null;
 function playVoiceNote(deg,freq,prefix){
   prefix=prefix||'d'; // d01–d08 = صعودی ، n01–n08 = نزولی
-  try{ if(_voiceAu){ _voiceAu.pause(); _voiceAu=null; } }catch(_){}
-  const a=new Audio(VOICE_BASE+prefix+(deg<10?'0':'')+deg+'.mp3'); _voiceAu=a;
-  a.onerror=function(){ if(_voiceAu===a){ ensureCtx(); playNote(freq,null); } };
-  const pr=a.play(); if(pr&&pr.catch) pr.catch(function(){ if(_voiceAu===a){ ensureCtx(); playNote(freq,null); } });
+  try{ if(_voiceAu){ _voiceAu.onerror=null; _voiceAu.pause(); _voiceAu=null; } }catch(_){}
+  const src=VOICE_BASE+prefix+(deg<10?'0':'')+deg+'.mp3'; let tries=0;
+  function start(){ const a=new Audio(src); _voiceAu=a;
+    const fail=function(err){ if(_voiceAu!==a) return; if(err&&err.name==='AbortError') return; /* قطع توسط کلیک بعدی — پیانو نزن */
+      if(tries<1){ tries++; setTimeout(function(){ if(_voiceAu===a) start(); },900); } else { ensureCtx(); playNote(freq,null); } };
+    a.onerror=function(){ fail(null); };
+    try{ const pr=a.play(); if(pr&&pr.catch) pr.catch(fail); }catch(e){ fail(e); } }
+  start();
 }
+(function prefetchVoice(){ if(location.protocol==='file:') return; const L=[]; for(let i=1;i<=8;i++){ L.push('d0'+i+'.mp3'); L.push('n0'+i+'.mp3'); } L.push('octave_asc.mp3','octave_desc.mp3','jins_nahawand.mp3','jins_kurd_d.mp3','jins_hijaz_d.mp3','jins_kurd.mp3','jins_hijaz.mp3');
+  let k=0; function nx(){ if(k>=L.length) return; const f=L[k++]; try{ fetch(VOICE_BASE+f,{mode:'no-cors'}).catch(function(){}).then(function(){ setTimeout(nx,120); }); }catch(e){ setTimeout(nx,120); } }
+  window.addEventListener('load',function(){ setTimeout(nx,800); }); })();
 function renderSVGs(){
   var _sa=document.getElementById('svgAsc');
   var _sd=document.getElementById('svgDesc');
