@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تشخیص گام و جنس از روی صدا — آزمایشی</title>
+<style>
+:root{--cream:#fdf8ec;--card:#fffdf6;--gold:#c9a84c;--gold2:#a8862e;--ink:#3a2e12;--muted:#7a6a45;--ok:#2e7d32;--warn:#b26a00}
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:var(--cream);color:var(--ink);line-height:1.9}
+header{background:linear-gradient(135deg,#8c6d1f,#c9a84c);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+header h1{font-size:1.1em;margin:0;flex:1}
+header a{color:#fff;text-decoration:none;font-size:1.3em}
+.wrap{max-width:720px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid #e8d9a8;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.card h2{font-size:1em;margin:0 0 8px;color:var(--gold2)}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-family:inherit;font-size:1em;cursor:pointer;background:var(--gold);color:#fff;margin:3px}
+.btn.rec{background:#c62828}.btn.stop{background:#555}.btn.sec{background:#fff;color:var(--gold2);border:1px solid var(--gold)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.meter{height:8px;background:#eee;border-radius:4px;overflow:hidden;flex:1;min-width:120px}.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .1s}
+.badge{display:inline-block;background:#f3e9c9;border:1px solid var(--gold);border-radius:8px;padding:2px 10px;margin:2px;font-size:.95em}
+.rank{display:flex;align-items:center;gap:8px;margin:6px 0}.rank .nm{width:110px;font-weight:700}.rank .bar{flex:1;height:14px;background:#eee;border-radius:7px;overflow:hidden}.rank .bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a84c,#e3c76f)}.rank .sc{width:48px;text-align:left;font-variant-numeric:tabular-nums;color:var(--muted)}
+.rank.top .nm{color:var(--gold2)}.rank.top .bar i{background:linear-gradient(90deg,#2e7d32,#66bb6a)}
+canvas{width:100%;height:auto;display:block;background:#fff;border-radius:10px;border:1px solid #eee}
+table{width:100%;border-collapse:collapse;font-size:.95em}td,th{padding:4px 6px;border-bottom:1px solid #f0e6c8;text-align:center}th{color:var(--gold2)}
+.note{font-size:.9em;color:var(--muted)}.warn{color:var(--warn)}.status{min-height:1.6em;color:var(--muted)}
+select,input[type=file]{font-family:inherit;padding:6px;border-radius:8px;border:1px solid #ddd;max-width:100%}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><a href="../index.html" title="بازگشت">➜</a><h1>🎙️ تشخیص گام و جنس از روی صدا <span class="badge" style="font-size:.7em">نسخهٔ آزمایشی</span></h1></header>
+<div class="wrap">
+
+<div class="card">
+  <h2>۱) ضبط یا انتخاب صدا</h2>
+  <div class="row">
+    <button class="btn rec" id="recBtn">⏺ شروع ضبط</button>
+    <button class="btn stop" id="stopBtn" disabled>⏹ پایان و تحلیل</button>
+    <span id="timer" class="badge">۰:۰۰</span>
+    <div class="meter"><i id="lvl"></i></div>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <label class="note">یا فایل صوتی: <input type="file" id="fileIn" accept="audio/*"></label>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <label class="note">یا نمونهٔ آزمایشی (آواخوانی‌های خودتان): </label>
+    <select id="sampleSel"><option value="">— انتخاب —</option></select>
+    <button class="btn sec" id="sampleBtn">تحلیل نمونه</button>
+  </div>
+  <div class="row" style="margin-top:8px"><audio id="player" controls class="hidden" style="width:100%"></audio></div>
+  <div class="status" id="status"></div>
+  <p class="note">راهنما: یک فراز یا یک گام را با صدای واضح بخوانید (۵ تا ۳۰ ثانیه)؛ در پایان روی نُت قرار (استقرار) بایستید تا تشخیص دقیق‌تر شود. هرچه درجات بیشتری خوانده شود، تشخیص مقام مطمئن‌تر است؛ با ۳–۴ نُت فقط «جنس» قابل تشخیص است.</p>
+</div>
+
+<div class="card hidden" id="resCard">
+  <h2>۲) نتیجهٔ تحلیل</h2>
+  <div id="summary"></div>
+  <div id="ranking" style="margin-top:8px"></div>
+  <div class="row" style="margin-top:8px"><span class="badge">جنس اصل: <b id="lowerJ">—</b></span><span class="badge">جنس فرع: <b id="upperJ">—</b></span><span class="badge">اطمینان: <b id="confB">—</b></span></div>
+  <div id="links" style="margin-top:8px"></div>
+</div>
+
+<div class="card hidden" id="histCard">
+  <h2>۳) نمودار نُت‌های خوانده‌شده (یک اکتاو، نسبت به قرار)</h2>
+  <canvas id="hist" width="720" height="240"></canvas>
+  <p class="note">ستون‌ها = مدتزمانی که روی هر زیروبمی مانده‌اید؛ خط‌های طلایی = درجات مقام تشخیص‌داده‌شده. فاصلهٔ ستون از خط = انحراف کوک شما.</p>
+  <table id="degTbl"></table>
+</div>
+
+<div class="card hidden" id="pitchCard">
+  <h2>۴) مسیر زیروبمی در زمان</h2>
+  <canvas id="pitch" width="720" height="200"></canvas>
+</div>
+
+<div class="card">
+  <h2>دربارهٔ این ابزار</h2>
+  <p class="note">این ابزار زیروبمی صدای شما را لحظه‌به‌لحظه می‌سنجد (همان الگوریتم تیونر)، نُت‌های پایدار را در یک اکتاو جمع می‌کند و با جدول فواصل مقام‌های همین اپ مقایسه می‌کند. فقط <b>مجموعهٔ نُت‌ها</b> دیده می‌شود، نه سِیر ملودی؛ بنابراین نتیجه «گام/جنس نزدیک» است، نه حکم قطعی مقام. مقام‌های هم‌گام (مثل صبا/بیات در سه نُت اول، یا رست/نهاوند) در فرازهای کوتاه ممکن است با هم اشتباه شوند. همهٔ پردازش روی دستگاه خودتان انجام می‌شود و صدایی جایی ارسال نمی‌شود.</p>
+</div>
+</div>
+
+<script src="maqam_detect_core.js"></script>
+<script>
+(function(){
+  var MD=window.MaqamDetect, FA=function(s){return String(s).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d];});};
+  var PAGE={hijaz:'index.html',bayati:'bayati.html',saba:'saba.html',saba_zamzam:'saba_zamzam.html',nahawand:'nahawand.html',ajam:'ajam.html',segah:'segah.html',rast:'rast.html',kurd:'kurd.html'};
+  var $=function(id){return document.getElementById(id);};
+  var status=function(t,cls){ $('status').textContent=t; $('status').className='status'+(cls?' '+cls:''); };
+  // ── نمونه‌های آزمایشی از آرشیو ──
+  var SAMPLES=[['bayati','octave.mp3','بیات — اکتاو'],['rast','octave_asc.mp3','رست — صعودی'],['rast','octave_desc.mp3','رست — نزولی'],['hijaz','octave_asc.mp3','حجاز — صعودی'],['nahawand','octave.mp3','نهاوند — اکتاو'],['ajam','octave.mp3','عجم — اکتاو'],['segah','octave_asc.mp3','سه‌گاه — صعودی'],['kurd','octave.mp3','کرد — اکتاو'],['saba','octave.mp3','صبا — اکتاو'],['saba_zamzam','octave_voice.mp3','صبا زمزم — اکتاو'],['saba_zamzam','sample_01.mp3','صبا زمزم — نمونهٔ تلاوت ۱'],['bayati','jins_bayati.mp3','جنس بیات'],['hijaz','jins_hijaz.mp3','جنس حجاز'],['segah','jins_segah.mp3','ثلاثی سه‌گاه'],['saba','jins_saba.mp3','جنس صبا']];
+  SAMPLES.forEach(function(s,i){ var o=document.createElement('option'); o.value=i; o.textContent=s[2]; $('sampleSel').appendChild(o); });
+  var AC=null; function ac(){ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); return AC; }
+
+  // ── ضبط ──
+  var stream=null, src=null, proc=null, chunks=[], recSR=48000, t0=0, timerId=null, mediaRec=null, blobParts=[];
+  $('recBtn').onclick=function(){
+    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(st){
+      stream=st; var ctx=ac(); if(ctx.state==='suspended') ctx.resume(); recSR=ctx.sampleRate; chunks=[]; blobParts=[];
+      src=ctx.createMediaStreamSource(st); proc=ctx.createScriptProcessor(4096,1,1);
+      proc.onaudioprocess=function(e){ var d=e.inputBuffer.getChannelData(0); chunks.push(new Float32Array(d)); var s=0; for(var i=0;i<d.length;i+=8) s+=d[i]*d[i]; var rms=Math.sqrt(s/(d.length/8)); $('lvl').style.width=Math.min(100,rms*400)+'%'; };
+      src.connect(proc); proc.connect(ctx.destination);
+      try{ mediaRec=new MediaRecorder(st); mediaRec.ondataavailable=function(e){ if(e.data.size) blobParts.push(e.data); }; mediaRec.start(); }catch(e){ mediaRec=null; }
+      t0=Date.now(); timerId=setInterval(function(){ var s=Math.round((Date.now()-t0)/1000); $('timer').textContent=FA(Math.floor(s/60)+':'+('0'+s%60).slice(-2)); },500);
+      $('recBtn').disabled=true; $('stopBtn').disabled=false; status('در حال ضبط... یک فراز یا گام بخوانید و در پایان روی نُت قرار بایستید.');
+    }).catch(function(e){ status('دسترسی به میکروفون ممکن نشد: '+e.message,'warn'); });
+  };
+  $('stopBtn').onclick=function(){
+    clearInterval(timerId); try{ proc.disconnect(); src.disconnect(); }catch(e){} stream.getTracks().forEach(function(t){t.stop();}); $('lvl').style.width='0';
+    $('recBtn').disabled=false; $('stopBtn').disabled=true;
+    var n=0; chunks.forEach(function(c){n+=c.length;}); var pcm=new Float32Array(n), o=0; chunks.forEach(function(c){ pcm.set(c,o); o+=c.length; });
+    if(mediaRec){ mediaRec.onstop=function(){ var b=new Blob(blobParts,{type:mediaRec.mimeType||'audio/webm'}); $('player').src=URL.createObjectURL(b); $('player').classList.remove('hidden'); }; try{ mediaRec.stop(); }catch(e){} }
+    runAnalysis(pcm,recSR);
+  };
+  // ── فایل / نمونه ──
+  function analyzeArrayBuffer(ab,label){ status('در حال رمزگشایی '+(label||'')+'...'); ac().decodeAudioData(ab.slice(0)).then(function(buf){ var ch=buf.numberOfChannels, n=buf.length, pcm=new Float32Array(n); for(var c=0;c<ch;c++){ var d=buf.getChannelData(c); for(var i=0;i<n;i++) pcm[i]+=d[i]/ch; } $('player').src=URL.createObjectURL(new Blob([ab])); $('player').classList.remove('hidden'); runAnalysis(pcm,buf.sampleRate); }).catch(function(e){ status('رمزگشایی فایل ممکن نشد: '+e.message,'warn'); }); }
+  $('fileIn').onchange=function(){ var f=this.files[0]; if(!f) return; var fr=new FileReader(); fr.onload=function(){ analyzeArrayBuffer(fr.result,f.name); }; fr.readAsArrayBuffer(f); };
+  $('sampleBtn').onclick=function(){ var i=$('sampleSel').value; if(i==='') return; var s=SAMPLES[i], base=(location.protocol==='file:')?('../demo_voice/'+s[0]+'/'):('https://archive.org/download/naye-quran-audio/demo_voice/'+s[0]+'/');
+    status('در حال دریافت نمونه...'); fetch(base+s[1]).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.arrayBuffer(); }).then(function(ab){ analyzeArrayBuffer(ab,s[2]); }).catch(function(e){ status('دریافت نمونه ممکن نشد: '+e.message,'warn'); }); };
+
+  // ── تحلیل و نمایش ──
+  function runAnalysis(pcm,sr){ status('در حال تحلیل ('+FA((pcm.length/sr).toFixed(0))+' ثانیه صدا)...'); setTimeout(function(){ var r; try{ r=MD.analyze(pcm,sr); }catch(e){ status('خطا در تحلیل: '+e.message,'warn'); return; } show(r); },30); }
+  function show(r){
+    if(!r.ok){ status(r.reason+' — لطفاً بلندتر/نزدیک‌تر به میکروفون بخوانید.','warn'); ['resCard','histCard','pitchCard'].forEach(function(id){$(id).classList.add('hidden');}); return; }
+    status('تحلیل انجام شد — '+FA(r.voicedSec)+' ثانیه صدای مفید.');
+    var top=r.ranking[0], M=MD.MAQAMS.filter(function(m){return m.key===top.key;})[0], degs=M.scales[top.variant].map(function(x){return x*100;});
+    var confTxt=r.confidence>=0.6?'بالا':(r.confidence>=0.3?'متوسط':'کم — چند مقام نزدیک‌اند');
+    $('summary').innerHTML='<div style="font-size:1.15em">نزدیک‌ترین گام: <b style="color:var(--gold2)">'+top.name+'</b> — قرار روی <b>'+r.tonicName+'</b></div>'+(r.confidence<0.3?'<div class="note warn">تفاوت با گزینهٔ بعدی کم است؛ احتمالاً فراز کوتاه بوده یا درجات کمی خوانده شده. جنس تشخیص‌داده‌شده را ملاک بگیرید.</div>':'');
+    $('ranking').innerHTML=r.ranking.slice(0,4).map(function(x,i){ var pct=Math.round(100*Math.max(0,Math.min(1,x.score))); return '<div class="rank'+(i===0?' top':'')+'"><span class="nm">'+x.name+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><span class="sc">'+FA(pct)+'٪</span></div>'; }).join('');
+    $('lowerJ').textContent=r.lowerJins.length?r.lowerJins[0].name.replace(/^جنس /,'')+(r.lowerJins[1]?' (یا '+r.lowerJins[1].name.replace(/^جنس /,'')+')':''):'—';
+    $('upperJ').textContent=r.upperJins.length?r.upperJins[0].name.replace(/^جنس /,'')+' از درجهٔ '+r.upperJins[0].rootDeg:'—';
+    $('confB').textContent=confTxt;
+    $('links').innerHTML=r.ranking.slice(0,2).map(function(x){ return PAGE[x.key]?'<a class="btn sec" href="'+PAGE[x.key]+'">صفحهٔ مقام '+x.name+' ↗</a>':''; }).join('');
+    $('resCard').classList.remove('hidden'); $('histCard').classList.remove('hidden'); $('pitchCard').classList.remove('hidden');
+    drawHist(r,degs); drawPitch(r); degTable(r,degs);
+    $('resCard').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function drawHist(r,degs){ var cv=$('hist'), g=cv.getContext('2d'), W=cv.width, H=cv.height, pad=28, h=r.hist, NB=h.length, mx=Math.max.apply(null,h)||1, ton=r.tonicCents;
+    g.clearRect(0,0,W,H); g.fillStyle='#fff'; g.fillRect(0,0,W,H);
+    // محور: ۰ تا ۱۲۰۰ سِنت نسبت به قرار (از راست به چپ برای RTL نه — نمودار موسیقایی از چپ=بم به راست=زیر)
+    var X=function(c){ return pad+(c/1200)*(W-2*pad); };
+    g.strokeStyle='#eee'; for(var k=0;k<=12;k++){ g.beginPath(); g.moveTo(X(k*100),10); g.lineTo(X(k*100),H-pad); g.stroke(); }
+    g.fillStyle='rgba(60,120,200,.65)'; for(var i=0;i<NB;i++){ var rel=((i*r.bin-ton)%1200+1200)%1200, x=X(rel), bh=(h[i]/mx)*(H-pad-14); g.fillRect(x-1.2,H-pad-bh,2.4,bh); }
+    g.strokeStyle='#c9a84c'; g.lineWidth=2; g.font='13px Vazirmatn,Tahoma'; g.fillStyle='#a8862e'; g.textAlign='center';
+    degs.forEach(function(d,i){ var x=X(d%1200); g.beginPath(); g.moveTo(x,10); g.lineTo(x,H-pad); g.stroke(); g.fillText(FA(i+1),x,H-pad+16); }); var x8=X(1200); g.beginPath(); g.moveTo(x8,10); g.lineTo(x8,H-pad); g.stroke(); g.fillText(FA(8),x8,H-pad+16);
+    g.lineWidth=1; g.fillStyle='#7a6a45'; g.fillText('درجات مقام '+r.ranking[0].name+' (قرار = درجهٔ ۱)',W/2,H-4); }
+  function drawPitch(r){ var cv=$('pitch'), g=cv.getContext('2d'), W=cv.width, H=cv.height, c=r.cents, n=c.length; g.clearRect(0,0,W,H); g.fillStyle='#fff'; g.fillRect(0,0,W,H);
+    var v=c.filter(function(x){return typeof x==='number'&&isFinite(x);}); if(!v.length) return; var lo=Math.min.apply(null,v)-100, hi=Math.max.apply(null,v)+100; var Y=function(x){ return H-8-((x-lo)/(hi-lo))*(H-16); };
+    var ton=r.tonicCents; g.strokeStyle='#e8d9a8'; for(var t=Math.ceil((lo-ton)/1200)*1200+ton; t<hi; t+=100){ var isDeg=false; g.beginPath(); g.moveTo(0,Y(t)); g.lineTo(W,Y(t)); g.stroke(); }
+    g.strokeStyle='#c9a84c'; g.lineWidth=1.5; for(var t2=Math.ceil((lo-ton)/1200)*1200+ton; t2<hi; t2+=1200){ g.beginPath(); g.moveTo(0,Y(t2)); g.lineTo(W,Y(t2)); g.stroke(); }
+    g.fillStyle='#1565c0'; for(var i=0;i<n;i++){ var x=c[i]; if(typeof x==='number'&&isFinite(x)) g.fillRect((i/n)*W,Y(x)-1.5,Math.max(1.5,W/n),3); }
+    g.fillStyle='#7a6a45'; g.font='12px Vazirmatn,Tahoma'; g.textAlign='right'; g.fillText('خط طلایی = قرار ('+r.tonicName+')',W-6,14); }
+  function degTable(r,degs){ var top=r.ranking[0], h=r.hist, NB=h.length, ton=r.tonicCents, rows=['<tr><th>درجه</th><th>فاصله از قرار (الگو)</th><th>خوانده‌شده</th><th>انحراف کوک</th></tr>'];
+    degs.concat([1200]).forEach(function(d,i){ var m=0,s=0; for(var b=0;b<NB;b++){ var rel=((b*r.bin-ton)%1200+1200)%1200, dd=Math.abs(rel-(d%1200)); dd=Math.min(dd,1200-dd); if(dd<=60){ m+=h[b]; s+=h[b]*(rel-(d%1200)>600?rel-1200:(rel-(d%1200)<-600?rel+1200:rel)); } }
+      var sung=m>=0.03, dev=sung?Math.round(s/m-(d%1200)):null; rows.push('<tr><td>'+FA(i+1)+'</td><td>'+FA(d)+' سِنت</td><td>'+(sung?'✅ '+FA(Math.round(m*100))+'٪':'—')+'</td><td>'+(sung?((dev>0?'+':'')+FA(dev)+' سِنت'+(Math.abs(dev)>35?' ⚠️':'')):'')+'</td></tr>'); });
+    $('degTbl').innerHTML=rows.join(''); }
+})();
+</script>
+</body>
+</html>
