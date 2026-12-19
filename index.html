@@ -297,6 +297,9 @@
 .rec-maqam-card table{width:100%;border-collapse:collapse;margin-top:6px;font-size:.95em}.rec-maqam-card td,.rec-maqam-card th{padding:2px 4px;text-align:center;border-bottom:1px solid #f0e6c8}.rec-maqam-card th{color:#a8862e;font-weight:600}
 .rec-maqam-card .rmc-link{display:inline-block;margin-top:8px;background:#6a1b9a;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-family:inherit;font-size:.95em;cursor:pointer}
 .rec-maqam-card .rmc-note{color:#7a6a45;font-size:.9em}
+.rec-maqam-box{background:#fffdf6;color:#3a2e12}.rec-maqam-mhead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #e8d9a8;font-weight:700;color:#6a1b9a}.rec-maqam-mhead .rec-lib-close{color:#6a1b9a}
+.rec-maqam-body{margin:0;border:none;border-radius:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 14px 16px;font-size:.92em}
+.dark-mode .rec-maqam-box{background:#1a1a28;color:#ddd}.dark-mode .rec-maqam-mhead{border-color:#333}
 .dark-mode .rec-maqam-card{background:#1a1a28!important;border-color:#333!important}.dark-mode .rec-maqam-card td,.dark-mode .rec-maqam-card th{border-color:#333!important}
 .rec-lib-modal{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9000;display:flex;align-items:flex-end;justify-content:center}
 .rec-lib-box{background:#1a1a2e;border-radius:16px 16px 0 0;width:100%;max-width:520px;max-height:80vh;display:flex;flex-direction:column;padding:0 0 env(safe-area-inset-bottom,16px) 0}
@@ -1899,6 +1902,7 @@ body:not(.dark-mode) .dm-toggle{color:#555}
     </div>
 
     <!-- modal کتابخانه ضبطها -->
+    <div class="rec-lib-modal rec-maqam-modal" id="recMaqamModal" style="display:none" onclick="if(event.target===this)closeRecMaqam()"><div class="rec-lib-box rec-maqam-box"><div class="rec-maqam-mhead"><span>🎼 تحلیل مقام</span><button class="rec-lib-close" onclick="closeRecMaqam()">✕</button></div><div class="rec-maqam-card rec-maqam-body" id="recMaqamBody"></div></div></div>
     <div class="rec-lib-modal" id="recLibModal" style="display:none" onclick="if(event.target===this)closeRecLib()">
       <div class="rec-lib-box">
         <div class="rec-lib-hdr">
@@ -8994,6 +8998,8 @@ function mdKeyOf(m){ m=(m||'').trim(); if(MD_KEY[m]) return MD_KEY[m]; const pm=
 function mdFa(s){ return String(s).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]); }
 async function mdBlobToPCM(blob){ const ab=await blob.arrayBuffer(); const ctx=new (window.AudioContext||window.webkitAudioContext)(); const buf=await ctx.decodeAudioData(ab); const n=buf.length,ch=buf.numberOfChannels,pcm=new Float32Array(n); for(let c=0;c<ch;c++){const d=buf.getChannelData(c);for(let i=0;i<n;i++)pcm[i]+=d[i]/ch;} try{ctx.close();}catch(e){} return {pcm,sr:buf.sampleRate}; }
 let _mdLastUser=null,_mdLastQari=null;
+function showRecMaqam(html){ const m=document.getElementById('recMaqamModal'), b=document.getElementById('recMaqamBody'); if(!m||!b) return; b.innerHTML=html; m.style.display='flex'; const c=document.getElementById('recMaqamCard'); if(c){ c.style.display='none'; c.innerHTML=''; } }
+function closeRecMaqam(){ const m=document.getElementById('recMaqamModal'); if(m) m.style.display='none'; }
 function mdRenderCard(r,fm,title,detailsOnclick){
   const top=r.ranking[0], tk=mdKeyOf(fm), tgt=tk?r.ranking.find(x=>x.key===tk):null, same=tk&&top.key===tk;
   const famOf=k=>k==='saba_zamzam'?'saba':k; const near=tk&&!same&&famOf(top.key)===famOf(tk);
@@ -9021,7 +9027,7 @@ async function analyzeRecMaqam(){
     const r=window.MaqamDetect.analyze(pcm,sr);
     const f=cT&&cT.faraz[cI]?cT.faraz[cI]:null, fm=f?(f.m||''):'';
     if(!r.ok){ card.innerHTML='<div class="rmc-note">'+r.reason+' — بلندتر و نزدیک‌تر به میکروفون بخوانید.</div>'; return; }
-    _mdLastUser=r; card.innerHTML=mdRenderCard(r,fm,'🎼 تحلیل مقام صدای شما','openMaqamDetectPage()');
+    _mdLastUser=r; showRecMaqam(mdRenderCard(r,fm,'🎼 تحلیل مقام صدای شما','openMaqamDetectPage()'));
   }catch(e){ card.innerHTML='<div class="rmc-note">خطا در تحلیل: '+e.message+'</div>'; }
   finally{ btn.disabled=false; btn.textContent='🎼 تحلیل مقام صدای من'; }
 }
@@ -9042,7 +9048,7 @@ async function analyzeQariMaqam(){
     const r=window.MaqamDetect.analyze(pcm,sr);
     if(!r.ok){ card.innerHTML='<div class="rmc-note">'+r.reason+'</div>'; return; }
     _mdLastQari=r; const qn=curQari?curQari.name:'قاری';
-    card.innerHTML=mdRenderCard(r,f.m||'','🎼 تحلیل مقام تلاوت '+qn+' — فراز '+mdFa(f.n||''),"navToMaqamDetect('?url='+encodeURIComponent('"+url.replace(/'/g,'')+"')+'&m='+encodeURIComponent('"+String(f.m||'').replace(/'/g,'')+"')+'&q='+encodeURIComponent('"+qn.replace(/'/g,'')+"')+'&t='+encodeURIComponent('"+String(cT.name||'').replace(/'/g,'')+"')+'&f='+encodeURIComponent('"+String(f.n||'')+"'))");
+    showRecMaqam(mdRenderCard(r,f.m||'','🎼 تحلیل مقام تلاوت '+qn+' — فراز '+mdFa(f.n||''),"navToMaqamDetect('?url='+encodeURIComponent('"+url.replace(/'/g,'')+"')+'&m='+encodeURIComponent('"+String(f.m||'').replace(/'/g,'')+"')+'&q='+encodeURIComponent('"+qn.replace(/'/g,'')+"')+'&t='+encodeURIComponent('"+String(cT.name||'').replace(/'/g,'')+"')+'&f='+encodeURIComponent('"+String(f.n||'')+"'))"));
   }catch(e){ card.innerHTML='<div class="rmc-note">خطا در تحلیل: '+e.message+'</div>'; }
   finally{ btn.disabled=false; btn.textContent='🎼 تحلیل فراز قاری'; }
 }
