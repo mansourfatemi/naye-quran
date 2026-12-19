@@ -30,7 +30,7 @@ select,input[type=file]{font-family:inherit;padding:6px;border-radius:8px;border
 </style>
 </head>
 <body>
-<header><a href="../index.html" title="بازگشت">➜</a><h1>🎙️ تشخیص گام و جنس از روی صدا <span class="badge" style="font-size:.7em">نسخهٔ آزمایشی</span></h1></header>
+<header><a href="../index.html" title="بازگشت" onclick="if(document.referrer&&history.length>1){history.back();return false;}">➜</a><h1>🎙️ تشخیص گام و جنس از روی صدا <span class="badge" style="font-size:.7em">نسخهٔ آزمایشی</span></h1></header>
 <div class="wrap">
 
 <div class="card">
@@ -56,6 +56,7 @@ select,input[type=file]{font-family:inherit;padding:6px;border-radius:8px;border
 
 <div class="card hidden" id="resCard">
   <h2>۲) نتیجهٔ تحلیل</h2>
+  <div id="target" class="hidden" style="background:#f3e9c9;border:1px solid var(--gold);border-radius:10px;padding:8px 10px;margin-bottom:8px"></div>
   <div id="summary"></div>
   <div id="ranking" style="margin-top:8px"></div>
   <div class="row" style="margin-top:8px"><span class="badge">جنس اصل: <b id="lowerJ">—</b></span><span class="badge">جنس فرع: <b id="upperJ">—</b></span><span class="badge">اطمینان: <b id="confB">—</b></span></div>
@@ -90,6 +91,15 @@ select,input[type=file]{font-family:inherit;padding:6px;border-radius:8px;border
   // ── نمونه‌های آزمایشی از آرشیو ──
   var SAMPLES=[['bayati','octave.mp3','بیات — اکتاو'],['rast','octave_asc.mp3','رست — صعودی'],['rast','octave_desc.mp3','رست — نزولی'],['hijaz','octave_asc.mp3','حجاز — صعودی'],['nahawand','octave.mp3','نهاوند — اکتاو'],['ajam','octave.mp3','عجم — اکتاو'],['segah','octave_asc.mp3','سه‌گاه — صعودی'],['kurd','octave.mp3','کرد — اکتاو'],['saba','octave.mp3','صبا — اکتاو'],['saba_zamzam','octave_voice.mp3','صبا زمزم — اکتاو'],['saba_zamzam','sample_01.mp3','صبا زمزم — نمونهٔ تلاوت ۱'],['bayati','jins_bayati.mp3','جنس بیات'],['hijaz','jins_hijaz.mp3','جنس حجاز'],['segah','jins_segah.mp3','ثلاثی سه‌گاه'],['saba','jins_saba.mp3','جنس صبا']];
   SAMPLES.forEach(function(s,i){ var o=document.createElement('option'); o.value=i; o.textContent=s[2]; $('sampleSel').appendChild(o); });
+  // ── ورودی از حالت تمرین: ?rec=ID (Blob در IndexedDB nq_maqam_tmp) &m=مقام هدف &q=قاری &t=تلاوت &f=فراز ──
+  var QS={}; location.search.replace(/^\?/,'').split('&').forEach(function(kv){ if(!kv) return; var i=kv.indexOf('='); QS[decodeURIComponent(kv.slice(0,i<0?kv.length:i))]=decodeURIComponent((i<0?'':kv.slice(i+1)).replace(/\+/g,' ')); });
+  var MD_KEY={'بیات':'bayati','راست':'rast','رست':'rast','صبا':'saba','صبا زمزم':'saba_zamzam','نهاوند':'nahawand','سه گاه':'segah','سه‌گاه':'segah','حجاز':'hijaz','عجم':'ajam','کرد':'kurd','نکریز':'nikriz'};
+  var TARGET=null; (function(){ var m=(QS.m||'').trim(); if(!m) return; var k=MD_KEY[m]; if(!k){ for(var kk in MD_KEY){ if(m.indexOf(kk)===0){ k=MD_KEY[kk]; break; } } } TARGET={name:m,key:k||null,qari:QS.q||'',tilawat:QS.t||'',faraz:QS.f||''}; })();
+  function loadTmpRec(id){ try{ var req=indexedDB.open('nq_maqam_tmp',1); req.onupgradeneeded=function(e){ var db=e.target.result; if(!db.objectStoreNames.contains('tmp')) db.createObjectStore('tmp',{keyPath:'id',autoIncrement:true}); };
+      req.onsuccess=function(e){ var db=e.target.result; try{ var g=db.transaction('tmp','readonly').objectStore('tmp').get(Number(id)); g.onsuccess=function(){ var rec=g.result; if(!rec||!rec.blob){ status('ضبط منتقل‌شده پیدا نشد — دوباره از حالت تمرین باز کنید یا همین‌جا ضبط کنید.','warn'); return; }
+          var fr=new FileReader(); fr.onload=function(){ analyzeArrayBuffer(fr.result,'ضبط حالت تمرین'); }; fr.readAsArrayBuffer(rec.blob); }; g.onerror=function(){ status('خواندن ضبط ممکن نشد.','warn'); }; }catch(err){ status('خواندن ضبط ممکن نشد: '+err.message,'warn'); } };
+      req.onerror=function(){ status('دسترسی به حافظهٔ ضبط ممکن نشد.','warn'); }; }catch(e){ status('دسترسی به حافظهٔ ضبط ممکن نشد: '+e.message,'warn'); } }
+  if(QS.rec){ status('در حال بارگذاری ضبط شما از حالت تمرین...'); window.addEventListener('load',function(){ setTimeout(function(){ loadTmpRec(QS.rec); },150); }); }
   var AC=null; function ac(){ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); return AC; }
 
   // ── ضبط ──
@@ -125,6 +135,11 @@ select,input[type=file]{font-family:inherit;padding:6px;border-radius:8px;border
     status('تحلیل انجام شد — '+FA(r.voicedSec)+' ثانیه صدای مفید.');
     var top=r.ranking[0], M=MD.MAQAMS.filter(function(m){return m.key===top.key;})[0], degs=M.scales[top.variant].map(function(x){return x*100;});
     var confTxt=r.confidence>=0.6?'بالا':(r.confidence>=0.3?'متوسط':'کم — چند مقام نزدیک‌اند');
+    var tg=$('target'); r._refDegs=null; if(TARGET){ var tgt=TARGET.key?r.ranking.filter(function(x){return x.key===TARGET.key;})[0]:null, famOf=function(k){return k==='saba_zamzam'?'saba':k;};
+      var same=TARGET.key&&(top.key===TARGET.key||famOf(top.key)===famOf(TARGET.key));
+      tg.innerHTML='<div><b>مقام هدف (فراز '+(TARGET.faraz?FA(TARGET.faraz):'')+(TARGET.tilawat?' — '+TARGET.tilawat:'')+(TARGET.qari?'، '+TARGET.qari:'')+'):</b> '+TARGET.name+'</div>'+
+        (TARGET.key?(same?'<div style="color:var(--ok);font-weight:700">✅ صدای شما با مقام فراز هماهنگ است'+(top.key!==TARGET.key?' (فرم نزدیک: '+top.name+')':'')+'</div>':'<div class="warn" style="font-weight:700">↔ شما به «'+top.name+'» نزدیک‌تر خواندید'+(tgt?'؛ شباهت به '+TARGET.name+': '+FA(Math.round(100*Math.max(0,Math.min(1,tgt.score))))+'٪':'')+'</div>'):'<div class="note">این مقام در جدول الگوها نیست؛ مقایسهٔ هدفمند ممکن نیست.</div>');
+      tg.classList.remove('hidden'); if(tgt&&!same){ var Mt=MD.MAQAMS.filter(function(m){return m.key===tgt.key;})[0]; r._refDegs=Mt.scales[tgt.variant].map(function(x){return x*100;}); r._refTonic=tgt.tonic; r._refName=tgt.name; } } else tg.classList.add('hidden');
     $('summary').innerHTML='<div style="font-size:1.15em">نزدیک‌ترین گام: <b style="color:var(--gold2)">'+top.name+'</b>'+(top.form&&top.form!==top.name?' <span class="note">('+top.form+')</span>':'')+' — قرار روی <b>'+r.tonicName+'</b></div>'+(r.confidence<0.3?'<div class="note warn">تفاوت با گزینهٔ بعدی کم است؛ احتمالاً فراز کوتاه بوده یا درجات کمی خوانده شده. جنس تشخیص‌داده‌شده را ملاک بگیرید.</div>':'');
     $('ranking').innerHTML=r.ranking.slice(0,4).map(function(x,i){ var pct=Math.round(100*Math.max(0,Math.min(1,x.score))); return '<div class="rank'+(i===0?' top':'')+'"><span class="nm" title="'+(x.form||'')+'">'+x.name+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><span class="sc">'+FA(pct)+'٪</span></div>'; }).join('');
     $('lowerJ').textContent=r.lowerJins.length?r.lowerJins[0].name.replace(/^جنس /,'')+(r.lowerJins[1]?' (یا '+r.lowerJins[1].name.replace(/^جنس /,'')+')':''):'—';
@@ -132,7 +147,7 @@ select,input[type=file]{font-family:inherit;padding:6px;border-radius:8px;border
     $('confB').textContent=confTxt;
     $('links').innerHTML=r.ranking.slice(0,2).map(function(x){ return PAGE[x.key]?'<a class="btn sec" href="'+PAGE[x.key]+'">صفحهٔ مقام '+x.name+' ↗</a>':''; }).join('');
     $('resCard').classList.remove('hidden'); $('histCard').classList.remove('hidden'); $('pitchCard').classList.remove('hidden');
-    drawHist(r,degs); drawPitch(r); degTable(r,degs);
+    if(r._refDegs){ var sv=r.tonicCents; r.tonicCents=r._refTonic; drawHist(r,r._refDegs); degTable(r,r._refDegs); r.tonicCents=sv; } else { drawHist(r,degs); degTable(r,degs); } drawPitch(r);
     $('resCard').scrollIntoView({behavior:'smooth',block:'start'});
   }
   function drawHist(r,degs){ var cv=$('hist'), g=cv.getContext('2d'), W=cv.width, H=cv.height, pad=28, h=r.hist, NB=h.length, mx=Math.max.apply(null,h)||1, ton=r.tonicCents;
@@ -143,7 +158,7 @@ select,input[type=file]{font-family:inherit;padding:6px;border-radius:8px;border
     g.fillStyle='rgba(60,120,200,.65)'; for(var i=0;i<NB;i++){ var rel=((i*r.bin-ton)%1200+1200)%1200, x=X(rel), bh=(h[i]/mx)*(H-pad-14); g.fillRect(x-1.2,H-pad-bh,2.4,bh); }
     g.strokeStyle='#c9a84c'; g.lineWidth=2; g.font='13px Vazirmatn,Tahoma'; g.fillStyle='#a8862e'; g.textAlign='center';
     degs.forEach(function(d,i){ var x=X(d%1200); g.beginPath(); g.moveTo(x,10); g.lineTo(x,H-pad); g.stroke(); g.fillText(FA(i+1),x,H-pad+16); }); var x8=X(1200); g.beginPath(); g.moveTo(x8,10); g.lineTo(x8,H-pad); g.stroke(); g.fillText(FA(8),x8,H-pad+16);
-    g.lineWidth=1; g.fillStyle='#7a6a45'; g.fillText('درجات مقام '+r.ranking[0].name+' (قرار = درجهٔ ۱)',W/2,H-4); }
+    g.lineWidth=1; g.fillStyle='#7a6a45'; g.fillText('درجات مقام '+(r._refName||r.ranking[0].name)+' (قرار = درجهٔ ۱)',W/2,H-4); }
   function drawPitch(r){ var cv=$('pitch'), g=cv.getContext('2d'), W=cv.width, H=cv.height, c=r.cents, n=c.length; g.clearRect(0,0,W,H); g.fillStyle='#fff'; g.fillRect(0,0,W,H);
     var v=c.filter(function(x){return typeof x==='number'&&isFinite(x);}); if(!v.length) return; var lo=Math.min.apply(null,v)-100, hi=Math.max.apply(null,v)+100; var Y=function(x){ return H-8-((x-lo)/(hi-lo))*(H-16); };
     var ton=r.tonicCents; g.strokeStyle='#e8d9a8'; for(var t=Math.ceil((lo-ton)/1200)*1200+ton; t<hi; t+=100){ var isDeg=false; g.beginPath(); g.moveTo(0,Y(t)); g.lineTo(W,Y(t)); g.stroke(); }
