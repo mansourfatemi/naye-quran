@@ -125,8 +125,8 @@ select,input[type=file]{font-family:inherit;padding:6px;border-radius:8px;border
     status('تحلیل انجام شد — '+FA(r.voicedSec)+' ثانیه صدای مفید.');
     var top=r.ranking[0], M=MD.MAQAMS.filter(function(m){return m.key===top.key;})[0], degs=M.scales[top.variant].map(function(x){return x*100;});
     var confTxt=r.confidence>=0.6?'بالا':(r.confidence>=0.3?'متوسط':'کم — چند مقام نزدیک‌اند');
-    $('summary').innerHTML='<div style="font-size:1.15em">نزدیک‌ترین گام: <b style="color:var(--gold2)">'+top.name+'</b> — قرار روی <b>'+r.tonicName+'</b></div>'+(r.confidence<0.3?'<div class="note warn">تفاوت با گزینهٔ بعدی کم است؛ احتمالاً فراز کوتاه بوده یا درجات کمی خوانده شده. جنس تشخیص‌داده‌شده را ملاک بگیرید.</div>':'');
-    $('ranking').innerHTML=r.ranking.slice(0,4).map(function(x,i){ var pct=Math.round(100*Math.max(0,Math.min(1,x.score))); return '<div class="rank'+(i===0?' top':'')+'"><span class="nm">'+x.name+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><span class="sc">'+FA(pct)+'٪</span></div>'; }).join('');
+    $('summary').innerHTML='<div style="font-size:1.15em">نزدیک‌ترین گام: <b style="color:var(--gold2)">'+top.name+'</b>'+(top.form&&top.form!==top.name?' <span class="note">('+top.form+')</span>':'')+' — قرار روی <b>'+r.tonicName+'</b></div>'+(r.confidence<0.3?'<div class="note warn">تفاوت با گزینهٔ بعدی کم است؛ احتمالاً فراز کوتاه بوده یا درجات کمی خوانده شده. جنس تشخیص‌داده‌شده را ملاک بگیرید.</div>':'');
+    $('ranking').innerHTML=r.ranking.slice(0,4).map(function(x,i){ var pct=Math.round(100*Math.max(0,Math.min(1,x.score))); return '<div class="rank'+(i===0?' top':'')+'"><span class="nm" title="'+(x.form||'')+'">'+x.name+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><span class="sc">'+FA(pct)+'٪</span></div>'; }).join('');
     $('lowerJ').textContent=r.lowerJins.length?r.lowerJins[0].name.replace(/^جنس /,'')+(r.lowerJins[1]?' (یا '+r.lowerJins[1].name.replace(/^جنس /,'')+')':''):'—';
     $('upperJ').textContent=r.upperJins.length?r.upperJins[0].name.replace(/^جنس /,'')+' از درجهٔ '+r.upperJins[0].rootDeg:'—';
     $('confB').textContent=confTxt;
