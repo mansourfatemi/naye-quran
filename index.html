@@ -9064,7 +9064,20 @@ function openMaqamDetectPage(){
     add.onsuccess=()=>{ navToMaqamDetect('?rec='+add.result+'&m='+encodeURIComponent(fm)+'&q='+encodeURIComponent(q)+'&t='+encodeURIComponent(t)+'&f='+encodeURIComponent(n)); };
     add.onerror=()=>navToMaqamDetect('?m='+encodeURIComponent(fm)); };
 }
-function navToMaqamDetect(qs){ var url="_maqam_piano_demo/maqam_detect.html"+(qs||""); if(typeof Android!=="undefined"&&Android.openAsset){ Android.openAsset(url); } else { window.location.href=url; } }
+function navToMaqamDetect(qs){
+  // ذخیرهٔ وضعیت برای بازگشت دقیق به همین فراز (اگر صفحه از bfcache برنگردد و دوباره بارگذاری شود)
+  try{ const qi=QARIS.indexOf(curQari), ti=(curQari&&cT)?curQari.tilawat.indexOf(cT):-1;
+    if(qi>=0&&ti>=0&&document.getElementById('playerPage').style.display==='block'){ const sec=document.getElementById('recSection'); sessionStorage.setItem('nq_md_return',JSON.stringify({qi:qi,ti:ti,ci:cI,rec:!!(sec&&sec.classList.contains('show')),ts:Date.now()})); }
+    else sessionStorage.removeItem('nq_md_return'); }catch(_){}
+  var url="_maqam_piano_demo/maqam_detect.html"+(qs||""); if(typeof Android!=="undefined"&&Android.openAsset){ Android.openAsset(url); } else { window.location.href=url; } }
+// بازگشت از صفحهٔ تحلیل: اگر صفحه دوباره بارگذاری شد، همان قاری/تلاوت/فراز و پنل تمرین را باز کن
+window.addEventListener('load',function(){ try{ const raw=sessionStorage.getItem('nq_md_return'); if(!raw) return; sessionStorage.removeItem('nq_md_return'); const st=JSON.parse(raw);
+  if(!st||Date.now()-st.ts>6*3600*1000) return; if(!QARIS[st.qi]||!QARIS[st.qi].tilawat[st.ti]) return;
+  openQari(st.qi); openTilawat(st.ti); if(st.ci>0&&st.ci<cT.faraz.length){ cI=st.ci; upd(false); }
+  if(st.rec){ const sec=document.getElementById('recSection'); if(sec&&!sec.classList.contains('show')) toggleRecSection(); }
+  window.scrollTo(0,0); }catch(e){ console.warn('md_return',e); } });
+// اگر صفحه از bfcache برگشت (وضعیت دست‌نخورده است)، کلید بازگشت را پاک کن تا در بارگذاری بعدی اشتباهاً اجرا نشود
+window.addEventListener('pageshow',function(e){ if(e.persisted){ try{ sessionStorage.removeItem('nq_md_return'); }catch(_){} } });
 
 let shahhatAudio = new Audio();
 
