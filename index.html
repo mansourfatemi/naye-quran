@@ -5481,7 +5481,7 @@ window.addEventListener('appinstalled',()=>{document.getElementById('ib').style.
 
 
 let curQari=null, cT=null, cI=0, pl=false, rp=false, curSpeed=1;
-let taqlidMode=false, taqlidTimer=null, taqlidResumeEndSec=undefined, taqlidResumeNext=null;
+let taqlidMode=false, taqlidTimer=null, taqlidResumeEndSec=undefined, taqlidResumeNext=null, taqlidResumePause=500;
 
 let favs={};
 
@@ -7518,7 +7518,7 @@ function tPlay(){
             if(au.currentTime>=taqlidResumeEndSec){
               au.pause();pl=false;
               document.getElementById('pBtn').innerHTML='<span>&#9654;</span>';
-              taqlidTimer=setTimeout(taqlidResumeNext,500);
+              taqlidTimer=setTimeout(taqlidResumeNext,taqlidResumePause);
             } else {
               taqlidTimer=setTimeout(checkMidR,80);
             }
@@ -7529,7 +7529,7 @@ function tPlay(){
             if(!taqlidMode){return;}
             au.onended=null;pl=false;
             document.getElementById('pBtn').innerHTML='<span>&#9654;</span>';
-            taqlidTimer=setTimeout(taqlidResumeNext,500);
+            taqlidTimer=setTimeout(taqlidResumeNext,taqlidResumePause);
           };
         }
       }).catch(()=>{pl=false;});
@@ -7690,34 +7690,40 @@ function tTaqlid(){
   const b=document.getElementById('tqlBtn');
   if(b){b.textContent='⏹وقف';b.classList.add('on');}
   const savedI=cI,savedT=cT;
-  const PAUSE=500;
-  const steps=[
-    {speed:0.75,start:0,end:null},
-    {speed:1,start:0,end:null},
-    {speed:1,start:0,end:null},
-    {speed:1,start:0,end:'t1'},
-    {speed:1,start:0,end:'t1'},
-    {speed:1,start:0,end:'t1'},
-    {speed:1,start:'t1',end:'t2'},
-    {speed:1,start:'t1',end:'t2'},
-    {speed:1,start:'t1',end:'t2'},
-    {speed:1,start:'t2',end:null},
-    {speed:1,start:'t2',end:null},
-    {speed:1,start:'t2',end:null},
-    {speed:1,start:0,end:null},
-    {speed:1,start:0,end:null},
-    {speed:1,start:0,end:null},
-    {speed:1,start:0,end:null}
-  ];
-  let stepIdx=0;
+  const PAUSE_SHORT=500, PAUSE_MARGIN=300;
+  let PAUSE=PAUSE_SHORT, steps=null, stepIdx=0;
+  // v2 (2026-12-21): مراحل پویا — زیر ۱۵ ثانیه ۲ بخش، وگرنه ۳ بخش
+  // ۱) کل فراز آهسته ×۱  ۲) کل فراز عادی ×۲  ۳) هر بخش ×۳ (شنیدن)
+  // ۴) هر بخش ×۶ با مکث = طول بخش  ۵) کل فراز ×۳ با مکث = طول فراز
+  function buildSteps(dur){
+    const N=(dur>0&&dur<15)?2:3;
+    const st=[];
+    st.push({speed:0.75,start:0,end:null,pause:PAUSE_SHORT});
+    st.push({speed:1,start:0,end:null,pause:PAUSE_SHORT});
+    st.push({speed:1,start:0,end:null,pause:PAUSE_SHORT});
+    for(let i=0;i<N;i++){
+      const e=(i===N-1)?null:(i+1)/N;
+      for(let k=0;k<3;k++)st.push({speed:1,start:i/N,end:e,pause:PAUSE_SHORT});
+    }
+    for(let i=0;i<N;i++){
+      const e=(i===N-1)?null:(i+1)/N;
+      const segPause=Math.round((dur/N)*1000)+PAUSE_MARGIN;
+      for(let k=0;k<6;k++)st.push({speed:1,start:i/N,end:e,pause:segPause});
+    }
+    const fullPause=Math.round(dur*1000)+PAUSE_MARGIN;
+    for(let k=0;k<3;k++)st.push({speed:1,start:0,end:null,pause:fullPause});
+    return st;
+  }
   function runStep(){
     if(!taqlidMode||cT!==savedT||cI!==savedI){stopTaqlid();return;}
+    const dur=au.duration||0;
+    if(!steps){steps=buildSteps(dur);}
     if(stepIdx>=steps.length){stopTaqlid();return;}
     const step=steps[stepIdx++];
-    const dur=au.duration||0;
-    const t1=dur/3,t2=(dur/3)*2;
-    const startSec=step.start==='t1'?t1:(step.start==='t2'?t2:(step.start||0));
-    const endSec=step.end==='t1'?t1:(step.end==='t2'?t2:step.end);
+    const startSec=(step.start||0)*dur;
+    const endSec=(step.end===null||step.end===undefined)?null:step.end*dur;
+    PAUSE=step.pause;
+    taqlidResumePause=PAUSE;
     au.onended=null;
     au.playbackRate=step.speed;
     au.currentTime=startSec;
