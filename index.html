@@ -7691,7 +7691,7 @@ function tqRender(){
   tqRenderOpts();
   const d=au.duration||0,stored=tqStored();
   if(btn){btn.classList.toggle("has",!!stored);btn.classList.toggle("on",tqEdit);}
-  const show=tqEdit||taqlidMode||!!stored;
+  const show=tqEdit||(taqlidMode&&tqLean)||!!stored;
   if(!d||!show){L.innerHTML="";L.style.display="none";return;}
   L.style.display="block";L.innerHTML="";
   const marks=tqEdit?tqWork:tqGetMarks(d);
@@ -7769,7 +7769,18 @@ function tTaqlid(){
   // ۱) کل فراز آهسته ×۱  ۲) کل فراز عادی ×۲  ۳) هر بخش ×۳ (شنیدن)
   // ۴) هر بخش ×۶ با مکث = طول بخش  ۵) کل فراز ×۳ با مکث = طول فراز
   function buildSteps(dur){
-    // v3: مرزها از نشانگرهای دستی (✂) یا تقسیم خودکار
+    if(!tqLean){
+      // 🎯 حالت تقلید اصلی (۱۶ مرحله): آهسته ×۱، عادی ×۲، هر ثلث ×۳، کل فراز ×۴ — مکث ۰٫۵ ث
+      const o=[{speed:0.75,start:0,end:null}];
+      for(let k=0;k<2;k++)o.push({speed:1,start:0,end:null});
+      for(let k=0;k<3;k++)o.push({speed:1,start:0,end:1/3});
+      for(let k=0;k<3;k++)o.push({speed:1,start:1/3,end:2/3});
+      for(let k=0;k<3;k++)o.push({speed:1,start:2/3,end:null});
+      for(let k=0;k<4;k++)o.push({speed:1,start:0,end:null});
+      o.forEach(x=>x.pause=PAUSE_SHORT);
+      return o;
+    }
+    // ▶ اجرا (از پنل ✂): مرزها از نشانگرهای دستی یا تقسیم خودکار
     const marks=tqGetMarks(dur);
     const bounds=[0].concat(marks).concat([dur]);
     const N=bounds.length-1;
