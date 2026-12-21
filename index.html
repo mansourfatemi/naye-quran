@@ -7701,14 +7701,21 @@ function tTaqlid(){
     st.push({speed:0.75,start:0,end:null,pause:PAUSE_SHORT});
     st.push({speed:1,start:0,end:null,pause:PAUSE_SHORT});
     st.push({speed:1,start:0,end:null,pause:PAUSE_SHORT});
+    // همپوشانی: هر بخش (جز اول) ۲ ثانیه قبل از مرز قبلی شروع میشود
+    const OVERLAP=2;
+    const segs=[];
     for(let i=0;i<N;i++){
-      const e=(i===N-1)?null:(i+1)/N;
-      for(let k=0;k<3;k++)st.push({speed:1,start:i/N,end:e,pause:PAUSE_SHORT});
+      const bStart=(i/N)*dur, bEnd=((i+1)/N)*dur;
+      const sSec=i===0?0:Math.max(0,bStart-OVERLAP);
+      const eSec=(i===N-1)?null:bEnd;
+      segs.push({s:sSec/(dur||1),e:eSec===null?null:eSec/(dur||1),len:(eSec===null?dur:eSec)-sSec});
     }
     for(let i=0;i<N;i++){
-      const e=(i===N-1)?null:(i+1)/N;
-      const segPause=Math.round((dur/N)*1000)+PAUSE_MARGIN;
-      for(let k=0;k<6;k++)st.push({speed:1,start:i/N,end:e,pause:segPause});
+      for(let k=0;k<3;k++)st.push({speed:1,start:segs[i].s,end:segs[i].e,pause:PAUSE_SHORT});
+    }
+    for(let i=0;i<N;i++){
+      const segPause=Math.round(segs[i].len*1000)+PAUSE_MARGIN;
+      for(let k=0;k<6;k++)st.push({speed:1,start:segs[i].s,end:segs[i].e,pause:segPause});
     }
     const fullPause=Math.round(dur*1000)+PAUSE_MARGIN;
     for(let k=0;k<3;k++)st.push({speed:1,start:0,end:null,pause:fullPause});
