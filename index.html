@@ -1818,7 +1818,7 @@ body:not(.dark-mode) .dm-toggle{color:#555}
 
 
 
-      <div class="tr"><span id="tTo">0:00</span><span id="tC">0:00</span></div><div class="abp" id="abPanel" style="display:none" dir="rtl"><span class="abk aba"><button onclick="abNudge('a',-0.5)" title="A نیم ثانیه عقب">&minus;</button><b id="abTa">0:00.0</b><button onclick="abNudge('a',0.5)" title="A نیم ثانیه جلو">+</button><i>A</i></span><span class="abk abb"><button class="abnb" onclick="abNudge('b',-0.5)" title="B نیم ثانیه عقب">&minus;</button><b id="abTb">—</b><button class="abnb" onclick="abNudge('b',0.5)" title="B نیم ثانیه جلو">+</button><i>B</i></span><span class="ablen" id="abLen"></span><i class="abbr"></i><span class="abk abw"><i>وقفه</i><button onclick="abPause(-1)" title="یک ثانیه کمتر">&minus;</button><b id="abTp">0</b><button onclick="abPause(1)" title="یک ثانیه بیشتر">+</button><button id="abPEq" class="abeq" onclick="abPauseEq()" title="وقفه برابر طول بازه">=</button></span><span class="abcd" id="abCd"></span><button class="abgo" id="abOn" onclick="abActivate()" style="display:none">🔁 فعال</button><button class="abgo" id="abGo" onclick="abResume()" style="display:none">&#9654; ادامه</button><button class="abx" onclick="abClearAll()" title="حذف بازه">&#10006;</button></div><div class="tqp" id="tqPanel" style="display:none" dir="rtl"><b>✂ بخشهای تقلید:</b><span id="tqInfo"></span><button onclick="tqAddHere()" title="افزودن مرز در لحظهٔ فعلی پخش">➕ اینجا</button><button onclick="tqNone()" title="کل فراز بدون تقسیم">بدون تقسیم</button><button onclick="tqReset()" title="بازگشت به تقسیم خودکار">🔄 خودکار</button><button class="tqp-x" onclick="tqExitEdit();tTaqlid();" title="شروع تقلید با همین تنظیمات">🎯 شروع</button><button onclick="tTqSplit()" title="بستن">✔</button><span class="tqp-row"><b>تکرار هر بخش:</b><button class="tqp-sq" onclick="tqRepChg(-1)" title="کمتر">&minus;</button><b class="n" id="tqRepN">6</b><button class="tqp-sq" onclick="tqRepChg(1)" title="بیشتر">+</button><button id="tqPauseBtn" class="tqp-on" onclick="tqTogglePause()" title="با مکث: بعد از هر بار پخش، به اندازهٔ همان بخش سکوت تا شما بخوانید">🎤 با مکث</button></span><span class="tqp-hint">کشیدن ✂ = جابهجایی مرز · دو ضربه روی ✂ = حذف · حداکثر ۲ مرز (۳ بخش)</span></div>
+      <div class="tr"><span id="tTo">0:00</span><span id="tC">0:00</span></div><div class="abp" id="abPanel" style="display:none" dir="rtl"><span class="abk aba"><button onclick="abNudge('a',-0.5)" title="A نیم ثانیه عقب">&minus;</button><b id="abTa">0:00.0</b><button onclick="abNudge('a',0.5)" title="A نیم ثانیه جلو">+</button><i>A</i></span><span class="abk abb"><button class="abnb" onclick="abNudge('b',-0.5)" title="B نیم ثانیه عقب">&minus;</button><b id="abTb">—</b><button class="abnb" onclick="abNudge('b',0.5)" title="B نیم ثانیه جلو">+</button><i>B</i></span><span class="ablen" id="abLen"></span><i class="abbr"></i><span class="abk abw"><i>وقفه</i><button onclick="abPause(-1)" title="یک ثانیه کمتر">&minus;</button><b id="abTp">0</b><button onclick="abPause(1)" title="یک ثانیه بیشتر">+</button><button id="abPEq" class="abeq" onclick="abPauseEq()" title="وقفه برابر طول بازه">=</button></span><span class="abcd" id="abCd"></span><button class="abgo" id="abOn" onclick="abActivate()" style="display:none">🔁 فعال</button><button class="abgo" id="abGo" onclick="abResume()" style="display:none">&#9654; ادامه</button><button class="abx" onclick="abClearAll()" title="حذف بازه">&#10006;</button></div><div class="tqp" id="tqPanel" style="display:none" dir="rtl"><b>✂ بخشهای تقلید:</b><span id="tqInfo"></span><button onclick="tqAddHere()" title="افزودن مرز در لحظهٔ فعلی پخش">➕ اینجا</button><button onclick="tqNone()" title="کل فراز بدون تقسیم">بدون تقسیم</button><button onclick="tqReset()" title="بازگشت به تقسیم خودکار">🔄 خودکار</button><button class="tqp-x" onclick="tqExitEdit();tqLean=true;tTaqlid();" title="فقط بخشها با همین تنظیمات (بدون مقدمه و پایان)">▶ اجرا</button><button onclick="tTqSplit()" title="بستن">✔</button><span class="tqp-row"><b>تکرار هر بخش:</b><button class="tqp-sq" onclick="tqRepChg(-1)" title="کمتر">&minus;</button><b class="n" id="tqRepN">6</b><button class="tqp-sq" onclick="tqRepChg(1)" title="بیشتر">+</button><button id="tqPauseBtn" class="tqp-on" onclick="tqTogglePause()" title="با مکث: بعد از هر بار پخش، به اندازهٔ همان بخش سکوت تا شما بخوانید">🎤 با مکث</button></span><span class="tqp-hint">کشیدن ✂ = جابهجایی مرز · دو ضربه روی ✂ = حذف · حداکثر ۲ مرز (۳ بخش)</span></div>
 
     </div>
 
@@ -7674,6 +7674,7 @@ function tRep(){rp=!rp;const b=document.getElementById("rBtn");b.classList.toggl
 let tqEdit=false,tqWork=[],tqDragIdx=-1,tqLastTap=0,tqLastTapIdx=-1;
 let tqRep=Math.max(1,Math.min(12,parseInt(localStorage.getItem('nq_tq_rep')||'6',10)||6));
 let tqPause=localStorage.getItem('nq_tq_pause')!=='0';
+let tqLean=false;
 function tqRenderOpts(){const n=document.getElementById('tqRepN'),b=document.getElementById('tqPauseBtn');if(n)n.textContent=tqRep;if(b){b.textContent=tqPause?'🎤 با مکث':'🎧 بیمکث';b.classList.toggle('tqp-on',tqPause);}}
 function tqRepChg(d){tqRep=Math.max(1,Math.min(12,tqRep+d));try{localStorage.setItem('nq_tq_rep',String(tqRep));}catch(e){}tqRenderOpts();}
 function tqTogglePause(){tqPause=!tqPause;try{localStorage.setItem('nq_tq_pause',tqPause?'1':'0');}catch(e){}tqRenderOpts();}
@@ -7749,6 +7750,7 @@ function stopTaqlid(){
   document.getElementById('pBtn').innerHTML='<span>&#9654;</span>';
   const b=document.getElementById('tqlBtn');
   if(b){b.textContent='🎯';b.classList.remove('on');}
+  tqLean=false;
   tqRender();
 }
 function tTaqlid(){
@@ -7772,9 +7774,11 @@ function tTaqlid(){
     const bounds=[0].concat(marks).concat([dur]);
     const N=bounds.length-1;
     const st=[];
-    st.push({speed:0.75,start:0,end:null,pause:PAUSE_SHORT});
-    st.push({speed:1,start:0,end:null,pause:PAUSE_SHORT});
-    st.push({speed:1,start:0,end:null,pause:PAUSE_SHORT});
+    if(!tqLean){
+      st.push({speed:0.75,start:0,end:null,pause:PAUSE_SHORT});
+      st.push({speed:1,start:0,end:null,pause:PAUSE_SHORT});
+      st.push({speed:1,start:0,end:null,pause:PAUSE_SHORT});
+    }
     if(N<=1){
       const fp=tqPause?(Math.round(dur*1000)+PAUSE_MARGIN):PAUSE_SHORT;
       for(let k=0;k<tqRep;k++)st.push({speed:1,start:0,end:null,pause:fp});
@@ -7788,7 +7792,7 @@ function tTaqlid(){
       const eSec=(i===N-1)?null:bounds[i+1];
       segs.push({s:sSec/(dur||1),e:eSec===null?null:eSec/(dur||1),len:(eSec===null?dur:eSec)-sSec});
     }
-    if(tqPause){
+    if(tqPause&&!tqLean){
       // فاز شنیدن: هر بخش ×۳ بدون مکث
       for(let i=0;i<N;i++){
         for(let k=0;k<3;k++)st.push({speed:1,start:segs[i].s,end:segs[i].e,pause:PAUSE_SHORT});
@@ -7799,8 +7803,10 @@ function tTaqlid(){
       const segPause=tqPause?(Math.round(segs[i].len*1000)+PAUSE_MARGIN):PAUSE_SHORT;
       for(let k=0;k<tqRep;k++)st.push({speed:1,start:segs[i].s,end:segs[i].e,pause:segPause});
     }
-    const fullPause=tqPause?(Math.round(dur*1000)+PAUSE_MARGIN):PAUSE_SHORT;
-    for(let k=0;k<3;k++)st.push({speed:1,start:0,end:null,pause:fullPause});
+    if(!tqLean){
+      const fullPause=tqPause?(Math.round(dur*1000)+PAUSE_MARGIN):PAUSE_SHORT;
+      for(let k=0;k<3;k++)st.push({speed:1,start:0,end:null,pause:fullPause});
+    }
     return st;
   }
   function runStep(){
