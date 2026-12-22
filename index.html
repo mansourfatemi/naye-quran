@@ -7834,10 +7834,12 @@ function tTaqlid(){
     const _nc=document.getElementById('tqNavCur');if(_nc){const _mx=Math.max.apply(null,steps.map(x=>x.seg===undefined?-1:x.seg));_nc.textContent=(step.seg===undefined||step.seg<0)?'کل فراز':((step.seg+1)+' از '+(_mx+1));}
     const startSec=(step.start||0)*dur;
     const endSec=(step.end===null||step.end===undefined)?null:step.end*dur;
+    const _rate=Math.min(step.speed,curSpeed||1);
     PAUSE=step.pause;
+    if(PAUSE>PAUSE_SHORT&&_rate<1){PAUSE=Math.round((PAUSE-PAUSE_MARGIN)/_rate)+PAUSE_MARGIN;}
     taqlidResumePause=PAUSE;
     au.onended=null;
-    au.playbackRate=step.speed;
+    au.playbackRate=_rate;
     au.currentTime=startSec;
     taqlidResumeEndSec=endSec;
     taqlidResumeNext=runStep;
