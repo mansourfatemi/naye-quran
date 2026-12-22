@@ -8741,7 +8741,8 @@ au.addEventListener("ended",()=>{
 
   pl=false;document.getElementById("pBtn").innerHTML="<span>&#9654;</span>";
 
-  
+  // پایان تلاوت → بازگشت خودکار به فراز اول (بدون پخش)
+  if(!rp && !plMode && cT){var _mfiE=_maqamFilteredIndices();var _lastE=_mfiE?(_mfiE.length?_mfiE[_mfiE.length-1]:cI):(cT.faraz.length-1);if(cI>=_lastE){cI=_mfiE?_mfiE[0]:0;upd(false);return;}}
 
   if(rp && autoTimer){startCountdownRepeat();}
 
