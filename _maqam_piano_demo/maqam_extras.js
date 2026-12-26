@@ -164,12 +164,13 @@
     if(aj){ C.ajnas.forEach(function(j){
       var box=document.createElement('div'); box.className='jins-box';
       box.innerHTML='<div class="jins-head"><span class="jins-name">'+j.name+'</span><button class="jins-play" title="پخش">\u25B6</button></div>';
-      var items=j.pos||(j.degs||[]).map(function(d){ var dg=C.degrees[d-1]; return dg?{p:dg.p,acc:dg.acc}:null; }).filter(Boolean);
-      var n=items.length, JW=380, JH=150, jx0=70, jdx=n>1?(JW-140)/(n-1):0, s=el('svg',{viewBox:'0 0 '+JW+' '+JH,preserveAspectRatio:'xMidYMid meet'}); s.style.cssText='display:block;width:100%;height:auto';
+      var items=(j.pos||[]).map(function(q){ return {p:q.p,acc:q.acc,label:q.n||q.label||''}; }); if(!j.pos) items=(j.degs||[]).map(function(d){ var dg=C.degrees[d-1]; return dg?{p:dg.p,acc:dg.acc,label:dg.label||''}:null; }).filter(Boolean);
+      var n=items.length, JW=380, JH=166, jx0=70, jdx=n>1?(JW-140)/(n-1):0, s=el('svg',{viewBox:'0 0 '+JW+' '+JH,preserveAspectRatio:'xMidYMid meet'}); s.style.cssText='display:block;width:100%;height:auto';
       var ly=38; s.appendChild(el('line',{x1:jx0,y1:ly,x2:jx0+jdx*(n-1),y2:ly,stroke:'#222','stroke-width':2.5}));
       items.forEach(function(_,i){ var x=jx0+i*jdx; s.appendChild(el('line',{x1:x,y1:ly-7,x2:x,y2:ly+7,stroke:'#222','stroke-width':2.5})); s.appendChild(txt(x,ly-20,fa(i+1),13));
         if(i<n-1){ var ax=x+jdx-4; s.appendChild(el('path',{d:'M'+(ax-9)+' '+(ly-5)+' L'+ax+' '+ly+' L'+(ax-9)+' '+(ly+5)+' Z',fill:'#222'})); fraction(s,x+jdx/2,ly+20,(j.ivs||[])[i]||''); } });
       drawStaff(s,JW,92,8,jx0,jdx,items,false,0.8);
+      items.forEach(function(nt,i){ if(nt.label) s.appendChild(txt(jx0+i*jdx,92+8*6.6,nt.label,9,'bold','#8a6a1f')); }); // نام نُت زیر خط حامل
       box.appendChild(s); box.querySelector('.jins-play').addEventListener('click',function(e){ e.stopPropagation(); jinsPlay(j.degs||[],this,j.audio); });
       aj.appendChild(box); }); }
     return wrap;
