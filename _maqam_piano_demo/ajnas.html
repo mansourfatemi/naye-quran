@@ -12,29 +12,109 @@
   .header{background:linear-gradient(135deg,#1a1a2e,#16213e);color:#fff;padding:18px 20px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.3)}
   .header h1{font-size:1.15em;margin:0}
   .header .sub{font-size:.78em;opacity:.6;margin-top:4px}
-  .card{background:#fff;color:#222;border-radius:16px;margin:16px;padding:18px;box-shadow:0 8px 26px rgba(0,0,0,.35);text-align:center}
-  .card h2{font-size:1.05em;margin:0 0 8px;color:#1a1a2e}
-  .soon{font-size:2.2em;margin:10px 0}
-  .card p{font-size:.9em;line-height:1.9;color:#444;margin:6px 0}
-  .back{display:inline-block;margin-top:14px;padding:8px 18px;border-radius:10px;background:#1b5e20;color:#fff;text-decoration:none;font-size:.9em}
+  .grp{margin:18px 16px 6px;display:flex;align-items:center;gap:10px}
+  .grp .ln{flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9962b,transparent)}
+  .grp .t{font-size:.9em;font-weight:bold;color:#e0b453;white-space:nowrap}
+  .grp .s{font-size:.72em;color:#aaa;white-space:nowrap}
+  .card{background:#fff;color:#222;border-radius:16px;margin:12px 16px;padding:14px 14px 10px;box-shadow:0 8px 26px rgba(0,0,0,.35)}
+  .card h2{font-size:1.05em;margin:0 0 2px;display:flex;align-items:center;justify-content:space-between}
+  .card h2 .tn{font-size:.72em;font-weight:normal;color:#777}
+  .card .desc{font-size:.8em;color:#555;line-height:1.8;margin:4px 0 6px}
+  .card svg{display:block;width:100%}
+  .play{display:block;margin:6px auto 0;padding:6px 16px;border:none;border-radius:20px;background:#1b5e20;color:#fff;font-size:.82em;cursor:pointer}
+  .play:active{background:#2e7d32}
+  .hint{font-size:.72em;color:#888;text-align:center;margin:8px 16px}
+  .about{background:#fff;color:#222;border-radius:16px;margin:12px 16px;padding:14px;font-size:.85em;line-height:1.9}
+  .about b{color:#1b5e20}
 </style>
 <link rel="stylesheet" href="tazhib_demo.css">
 <script src="tazhib_demo.js"></script>
 </head>
 <body>
-<script>try{if(localStorage.getItem('nq_darkMode')==='1'||localStorage.getItem('nq_darkMode')==='true')document.body.classList.add('dark');}catch(e){}</script>
+<script>try{var _dm=localStorage.getItem('nq_darkMode');if(_dm==='1'||_dm==='true')document.body.classList.add('dark');}catch(e){}</script>
 <div class="app" id="mainView">
   <div class="header">
     <h1>اجناس مقامات</h1>
-    <div class="sub">شناخت اجناس سازندهٔ مقامهای قرآنی</div>
+    <div class="sub">آجرهای سازندهٔ مقامها — روی هر نُت بزنید تا صدایش را بشنوید</div>
   </div>
-  <div class="card">
-    <h2>بهزودی</h2>
-    <div class="soon">🎼</div>
-    <p>این بخش در حال آمادهسازی است.</p>
-    <p>در این صفحه اجناس اصلی (عجم، نهاوند، کرد، حجاز، بیات، رست، صبا، سهگاه، نکریز و ...) همراه با فاصلهها و نمونهٔ صوتی ارائه خواهد شد.</p>
-    <a class="back" href="javascript:history.back()">↩ بازگشت</a>
+
+  <div class="about">
+    <b>جنس چیست؟</b> هر مقام از دو (یا چند) قطعهٔ کوچک سهتا پنجنُتی ساخته میشود که به آنها «جنس» میگویند. شناخت اجناس، کلید شناخت همهٔ مقامهاست. در اینجا ۹ جنس اصلی در سه گروه آمدهاند.
   </div>
+
+  <div id="list"></div>
+  <div class="hint">فاصلهها: ۱ = یک پرده · 1⁄2 = نیمپرده · 3⁄4 = سهربع پرده · ۱1⁄2 = یکونیم پرده</div>
 </div>
+
+<script>
+var C4=261.626, D4=293.665, Bb3=233.082, Ehb=308.98;
+var SEMI={'1':2,'1⁄2':1,'11⁄2':3,'3⁄4':1.5};
+var GROUPS=[
+ {t:'گروه اول',s:'اجناس ربعپردهای',items:[
+   {n:'راست',c:'#1565c0',tonic:C4,tn:'دو',notes:['دو','ر','میکوک','فا'],iv:['1','3⁄4','3⁄4'],d:'پایهٔ مقام راست؛ درجهٔ سوم آن ربعپرده (میکوک) است.'},
+   {n:'بیات',c:'#2e7d32',tonic:D4,tn:'ر',notes:['ر','میکوک','فا','سل'],iv:['3⁄4','3⁄4','1'],d:'پرکاربردترین جنس در تلاوت؛ درجهٔ دوم آن ربعپرده است.'},
+   {n:'سه گاه',c:'#6a1b9a',tonic:Ehb,tn:'میکوک',notes:['میکوک','فا','سل'],iv:['3⁄4','1'],d:'جنس سهنُتی که از خودِ نُت ربعپرده شروع میشود.'},
+   {n:'صبا',c:'#00838f',tonic:D4,tn:'ر',notes:['ر','میکوک','فا','سلبمل'],iv:['3⁄4','3⁄4','1⁄2'],d:'مانند بیات، اما درجهٔ چهارم نیمپرده پایین میآید (سلبمل) — رنگ حزنآلود.'}
+ ]},
+ {t:'گروه دوم',s:'اجناس پردهای (بدون ربعپرده)',items:[
+   {n:'نهاوند',c:'#e65100',tonic:C4,tn:'دو',notes:['دو','ر','میبمل','فا'],iv:['1','1⁄2','1'],d:'مانند گام مینور غربی؛ نیمپرده میان درجهٔ ۲ و ۳.'},
+   {n:'کرد',c:'#37474f',tonic:D4,tn:'ر',notes:['ر','میبمل','فا','سل'],iv:['1⁄2','1','1'],d:'نیمپرده در همان ابتدا (میان درجهٔ ۱ و ۲).'},
+   {n:'عجم',c:'#00695c',tonic:Bb3,tn:'سیبمل',notes:['سیبمل','دو','ر','میبمل'],iv:['1','1','1⁄2'],d:'مانند گام ماژور غربی؛ نیمپرده در انتها (میان درجهٔ ۳ و ۴).'}
+ ]},
+ {t:'گروه سوم',s:'اجناس با فاصلهٔ یکونیم پرده',items:[
+   {n:'نکریز',c:'#8d6e63',tonic:C4,tn:'دو',notes:['دو','ر','میبمل','فا#','سل'],iv:['1','1⁄2','11⁄2','1⁄2'],d:'همان ساختار حجاز است، اما از «دو» شروع میشود و یک درجه پیش از حجاز دارد.'},
+   {n:'حجاز',c:'#c62828',tonic:D4,tn:'ر',notes:['ر','میبمل','فا#','سل'],iv:['1⁄2','11⁄2','1⁄2'],d:'فاصلهٔ یکونیم پرده میان درجهٔ ۲ و ۳ — امضای شنیداری حجاز.'}
+ ]}
+];
+var ctx=null; function ensureCtx(){ if(!ctx){ ctx=new (window.AudioContext||window.webkitAudioContext)(); } if(ctx.state==='suspended') ctx.resume(); return ctx; }
+function playNote(freq,dur){ var c=ensureCtx(); dur=dur||1.6; var o=c.createOscillator(), g=c.createGain(); o.type='triangle'; o.frequency.value=freq;
+  g.gain.setValueAtTime(0.0001,c.currentTime); g.gain.exponentialRampToValueAtTime(0.35,c.currentTime+0.01); g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+dur);
+  o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+dur+0.05); }
+function fa(n){ return String(n).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d];}); }
+function ivLabel(s){ return s==='1'?'۱':(s==='11⁄2'?'۱1⁄2':s); }
+var ns='http://www.w3.org/2000/svg';
+function el(tag,a){ var e=document.createElementNS(ns,tag); for(var k in a) e.setAttribute(k,a[k]); return e; }
+function txt(x,y,str,fs,fw,fill){ var t=el('text',{x:x,y:y,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Vazirmatn,Tahoma,sans-serif','font-size':fs||12,'font-weight':fw||'normal',fill:fill||'#333'}); t.textContent=str; return t; }
+function renderJins(j){
+  var N=j.notes.length, step=64, sx=34, noteY=52, H=118, W=sx*2+step*(N-1);
+  var svg=el('svg',{viewBox:'0 0 '+W+' '+H,preserveAspectRatio:'xMidYMid meet'}); svg.style.direction='ltr';
+  var cum=[0]; j.iv.forEach(function(v){ cum.push(cum[cum.length-1]+SEMI[v]); });
+  var X=function(i){ return sx+step*i; };
+  svg.appendChild(el('line',{x1:X(0),y1:noteY,x2:X(N-1),y2:noteY,stroke:'#999','stroke-width':2}));
+  var freqs=[];
+  j.notes.forEach(function(name,i){
+    var x=X(i), r=17, f=j.tonic*Math.pow(2,cum[i]/12); freqs.push(f);
+    var circ=el('circle',{cx:x,cy:noteY,r:r,fill:j.c,stroke:'#fff','stroke-width':2}); svg.appendChild(circ);
+    svg.appendChild(txt(x,noteY,fa(i+1),11,'bold','#fff'));
+    svg.appendChild(txt(x,noteY+r+13,name,10.5,'bold','#444'));
+    var hit=el('circle',{cx:x,cy:noteY,r:r+4,fill:'transparent'}); hit.style.cursor='pointer';
+    hit.addEventListener('click',function(){ playNote(f); circ.setAttribute('r',r+4); setTimeout(function(){circ.setAttribute('r',r);},250); });
+    svg.appendChild(hit);
+  });
+  j.iv.forEach(function(v,i){
+    var x=X(i)+step/2, y=noteY-30;
+    svg.appendChild(el('rect',{x:x-15,y:y-10,width:30,height:20,rx:10,fill:j.c,opacity:0.15}));
+    svg.appendChild(el('rect',{x:x-15,y:y-10,width:30,height:20,rx:10,fill:'none',stroke:j.c,'stroke-width':1.5}));
+    svg.appendChild(txt(x,y,ivLabel(v),11,'bold',j.c));
+  });
+  return {svg:svg,freqs:freqs};
+}
+(function(){
+  var list=document.getElementById('list');
+  GROUPS.forEach(function(g){
+    var h=document.createElement('div'); h.className='grp';
+    h.innerHTML='<span class="ln"></span><span class="t">'+g.t+'</span><span class="s">'+g.s+'</span><span class="ln"></span>';
+    list.appendChild(h);
+    g.items.forEach(function(j){
+      var c=document.createElement('div'); c.className='card';
+      c.innerHTML='<h2><span style="color:'+j.c+'">جنس '+j.n+'</span><span class="tn">پایه: '+j.tn+'</span></h2><div class="desc">'+j.d+'</div>';
+      var r=renderJins(j); c.appendChild(r.svg);
+      var b=document.createElement('button'); b.className='play'; b.textContent='▶ پخش جنس '+j.n;
+      b.onclick=function(){ ensureCtx(); var seq=r.freqs.concat(r.freqs.slice(0,-1).reverse()); seq.forEach(function(f,i){ setTimeout(function(){playNote(f,0.7);}, i*520); }); };
+      c.appendChild(b); list.appendChild(c);
+    });
+  });
+})();
+</script>
 </body>
 </html>
