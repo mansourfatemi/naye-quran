@@ -19,7 +19,7 @@
   .card{background:#fff;color:#222;border-radius:16px;margin:12px 16px;padding:14px 14px 10px;box-shadow:0 8px 26px rgba(0,0,0,.35)}
   .card h2{font-size:1.05em;margin:0 0 2px;display:flex;align-items:center;justify-content:space-between}
   .pbtn{width:34px;height:26px;border:1.5px solid #c9962b;border-radius:6px;background:#fffdf5;color:#1b5e20;font-size:.8em;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-  .pbtn:active{background:#f3e9c9}
+  .pbtn:active,.pbtn.on{background:#f3e9c9}
   .card .tn{font-size:.72em;font-weight:normal;color:#777;margin-right:8px}
   .card h2 .tn{font-size:.72em;font-weight:normal;color:#777}
   .card .desc{font-size:.8em;color:#555;line-height:1.8;margin:4px 0 6px}
@@ -52,25 +52,37 @@ var C4=261.626, D4=293.665, Bb3=233.082, Ehb=308.98;
 var SEMI={'1':2,'1⁄2':1,'11⁄2':3,'3⁄4':1.5};
 var GROUPS=[
  {t:'گروه اول',s:'اجناس ربعپردهای',items:[
-   {n:'راست',c:'#1565c0',tonic:C4,tn:'دو',notes:['دو','ر','مینیمبمل','فا'],iv:['1','3⁄4','3⁄4'],d:'پایهٔ مقام راست؛ درجهٔ سوم آن ربعپرده (میکوک) است.'},
-   {n:'بیات',c:'#2e7d32',tonic:D4,tn:'ر',notes:['ر','مینیمبمل','فا','سل'],iv:['3⁄4','3⁄4','1'],d:'پرکاربردترین جنس در تلاوت؛ درجهٔ دوم آن ربعپرده است.'},
-   {n:'سه گاه',c:'#6a1b9a',tonic:Ehb,tn:'مینیمبمل',notes:['مینیمبمل','فا','سل'],iv:['3⁄4','1'],d:'جنس سهنُتی که از خودِ نُت ربعپرده شروع میشود.'},
-   {n:'صبا',c:'#00838f',tonic:D4,tn:'ر',notes:['ر','مینیمبمل','فا','سلبمل'],iv:['3⁄4','3⁄4','1⁄2'],d:'مانند بیات، اما درجهٔ چهارم نیمپرده پایین میآید (سلبمل) — رنگ حزنآلود.'}
+   {n:'راست',vd:['rast/d01','rast/d02','rast/d03','rast/d04'],vj:'rast/jins_rast',c:'#1565c0',tonic:C4,tn:'دو',notes:['دو','ر','مینیمبمل','فا'],iv:['1','3⁄4','3⁄4'],d:'پایهٔ مقام راست؛ درجهٔ سوم آن ربعپرده (میکوک) است.'},
+   {n:'بیات',vd:['bayati/d01','bayati/d02','bayati/d03','bayati/d04'],vj:'bayati/jins_bayati',c:'#2e7d32',tonic:D4,tn:'ر',notes:['ر','مینیمبمل','فا','سل'],iv:['3⁄4','3⁄4','1'],d:'پرکاربردترین جنس در تلاوت؛ درجهٔ دوم آن ربعپرده است.'},
+   {n:'سه گاه',vd:['segah/d01','segah/d02','segah/d03'],vj:'segah/jins_segah',c:'#6a1b9a',tonic:Ehb,tn:'مینیمبمل',notes:['مینیمبمل','فا','سل'],iv:['3⁄4','1'],d:'جنس سهنُتی که از خودِ نُت ربعپرده شروع میشود.'},
+   {n:'صبا',vd:['saba/d01','saba/d02','saba/d03','saba/d04'],vj:'saba/jins_saba',c:'#00838f',tonic:D4,tn:'ر',notes:['ر','مینیمبمل','فا','سلبمل'],iv:['3⁄4','3⁄4','1⁄2'],d:'مانند بیات، اما درجهٔ چهارم نیمپرده پایین میآید (سلبمل) — رنگ حزنآلود.'}
  ]},
  {t:'گروه دوم',s:'اجناس پردهای (بدون ربعپرده)',items:[
-   {n:'نهاوند',c:'#e65100',tonic:C4,tn:'دو',notes:['دو','ر','میبمل','فا'],iv:['1','1⁄2','1'],d:'مانند گام مینور غربی؛ نیمپرده میان درجهٔ ۲ و ۳.'},
-   {n:'کرد',c:'#37474f',tonic:D4,tn:'ر',notes:['ر','میبمل','فا','سل'],iv:['1⁄2','1','1'],d:'نیمپرده در همان ابتدا (میان درجهٔ ۱ و ۲).'},
-   {n:'عجم',c:'#00695c',tonic:Bb3,tn:'سیبمل',notes:['سیبمل','دو','ر','میبمل'],iv:['1','1','1⁄2'],d:'مانند گام ماژور غربی؛ نیمپرده در انتها (میان درجهٔ ۳ و ۴).'}
+   {n:'نهاوند',vd:['nahawand/d01','nahawand/d02','nahawand/d03','nahawand/d04'],vj:'nahawand/jins_nahawand',c:'#e65100',tonic:C4,tn:'دو',notes:['دو','ر','میبمل','فا'],iv:['1','1⁄2','1'],d:'مانند گام مینور غربی؛ نیمپرده میان درجهٔ ۲ و ۳.'},
+   {n:'کرد',vd:['kurd/d01','kurd/d02','kurd/d03','kurd/d04'],vj:'kurd/jins_kurd',c:'#37474f',tonic:D4,tn:'ر',notes:['ر','میبمل','فا','سل'],iv:['1⁄2','1','1'],d:'نیمپرده در همان ابتدا (میان درجهٔ ۱ و ۲).'},
+   {n:'عجم',vd:['ajam/d01','ajam/d02','ajam/d03','ajam/d04'],vj:'ajam/jins_ajam',c:'#00695c',tonic:Bb3,tn:'سیبمل',notes:['سیبمل','دو','ر','میبمل'],iv:['1','1','1⁄2'],d:'مانند گام ماژور غربی؛ نیمپرده در انتها (میان درجهٔ ۳ و ۴).'}
  ]},
  {t:'گروه سوم',s:'اجناس با فاصلهٔ یکونیم پرده',items:[
-   {n:'نکریز',c:'#8d6e63',tonic:C4,tn:'دو',notes:['دو','ر','میبمل','فا#','سل'],iv:['1','1⁄2','11⁄2','1⁄2'],d:'همان ساختار حجاز است، اما از «دو» شروع میشود و یک درجه پیش از حجاز دارد.'},
-   {n:'حجاز',c:'#c62828',tonic:D4,tn:'ر',notes:['ر','میبمل','فا#','سل'],iv:['1⁄2','11⁄2','1⁄2'],d:'فاصلهٔ یکونیم پرده میان درجهٔ ۲ و ۳ — امضای شنیداری حجاز.'}
+   {n:'نکریز',vd:['nahawand/d01','nahawand/d02','nahawand/d03','hijaz/d03','hijaz/d04'],vj:null,c:'#8d6e63',tonic:C4,tn:'دو',notes:['دو','ر','میبمل','فا#','سل'],iv:['1','1⁄2','11⁄2','1⁄2'],d:'همان ساختار حجاز است، اما از «دو» شروع میشود و یک درجه پیش از حجاز دارد.'},
+   {n:'حجاز',vd:['hijaz/d01','hijaz/d02','hijaz/d03','hijaz/d04'],vj:'hijaz/jins_hijaz',c:'#c62828',tonic:D4,tn:'ر',notes:['ر','میبمل','فا#','سل'],iv:['1⁄2','11⁄2','1⁄2'],d:'فاصلهٔ یکونیم پرده میان درجهٔ ۲ و ۳ — امضای شنیداری حجاز.'}
  ]}
 ];
 var ctx=null; function ensureCtx(){ if(!ctx){ ctx=new (window.AudioContext||window.webkitAudioContext)(); } if(ctx.state==='suspended') ctx.resume(); return ctx; }
 function playNote(freq,dur){ var c=ensureCtx(); dur=dur||1.6; var o=c.createOscillator(), g=c.createGain(); o.type='triangle'; o.frequency.value=freq;
   g.gain.setValueAtTime(0.0001,c.currentTime); g.gain.exponentialRampToValueAtTime(0.35,c.currentTime+0.01); g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+dur);
   o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+dur+0.05); }
+var VOICE_BASE=(location.protocol==='file:')?'../demo_voice/':'https://archive.org/download/naye-quran-audio/demo_voice/';
+var curAu=null;
+function stopVoice(){ if(curAu){ try{curAu.pause();}catch(e){} curAu=null; } }
+// پخش فایل آوایی؛ در صورت خطا → صدای سازی (fallback)
+function playVoice(rel,fallbackFreq,onend){
+  stopVoice(); var au=new Audio(VOICE_BASE+rel+'.mp3'); curAu=au; var done=false;
+  function fb(){ if(done) return; done=true; if(fallbackFreq) playNote(fallbackFreq); if(onend) setTimeout(onend,700); }
+  au.onended=function(){ if(onend) onend(); }; au.onerror=fb;
+  var pr=au.play(); if(pr&&pr.catch) pr.catch(fb);
+  return au;
+}
+function playSeq(list,i,hl){ if(i>=list.length) return; if(hl) hl(i); playVoice(list[i].v,list[i].f,function(){ playSeq(list,i+1,hl); }); }
 function fa(n){ return String(n).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d];}); }
 function ivLabel(s){ return s==='1'?'۱':(s==='11⁄2'?'۱1⁄2':s); }
 var ns='http://www.w3.org/2000/svg';
@@ -123,10 +135,10 @@ function renderJins(j){
     svg.appendChild(txt(x,staffBottom+22,nm,10,'bold','#333'));
     flash.push(head);
     var hit=el('rect',{x:x-20,y:Math.min(y,staffTop)-30,width:40,height:staffBottom-Math.min(y,staffTop)+60,fill:'transparent'}); hit.style.cursor='pointer';
-    hit.addEventListener('click',function(){ playNote(f); head.setAttribute('rx',8); head.setAttribute('ry',6); setTimeout(function(){head.setAttribute('rx',5.5);head.setAttribute('ry',4);},250); });
+    hit.addEventListener('click',function(){ playVoice(j.vd[i],f); head.setAttribute('rx',8); head.setAttribute('ry',6); setTimeout(function(){head.setAttribute('rx',5.5);head.setAttribute('ry',4);},250); });
     svg.appendChild(hit);
     var hit2=el('circle',{cx:x,cy:lineY-18,r:12,fill:'transparent'}); hit2.style.cursor='pointer';
-    hit2.addEventListener('click',function(){ playNote(f); }); svg.appendChild(hit2);
+    hit2.addEventListener('click',function(){ playVoice(j.vd[i],f); }); svg.appendChild(hit2);
   });
   return {svg:svg,freqs:freqs,heads:flash};
 }
@@ -142,8 +154,15 @@ function renderJins(j){
       var hd=document.createElement('h2');
       hd.innerHTML='<span><span style="color:'+j.c+'">جنس '+j.n+'</span><span class="tn">پایه: '+j.tn+'</span></span>';
       var b=document.createElement('button'); b.className='pbtn'; b.innerHTML='&#9654;'; b.title='پخش جنس';
-      b.onclick=function(){ ensureCtx(); var seq=r.freqs.concat(r.freqs.slice(0,-1).reverse()); var hs=r.heads.concat(r.heads.slice(0,-1).reverse());
-        seq.forEach(function(f,i){ setTimeout(function(){ playNote(f,0.7); var hh=hs[i]; hh.setAttribute('rx',8); hh.setAttribute('ry',6); setTimeout(function(){hh.setAttribute('rx',5.5);hh.setAttribute('ry',4);},300); }, i*520); }); };
+      b.onclick=function(){
+        if(curAu&&!curAu.paused&&b.classList.contains('on')){ stopVoice(); b.classList.remove('on'); b.innerHTML='&#9654;'; return; }
+        document.querySelectorAll('.pbtn.on').forEach(function(x){x.classList.remove('on');x.innerHTML='&#9654;';});
+        b.classList.add('on'); b.innerHTML='&#10074;&#10074;';
+        var off=function(){ b.classList.remove('on'); b.innerHTML='&#9654;'; };
+        var hl=function(i){ var hh=r.heads[i]; if(!hh) return; hh.setAttribute('rx',8); hh.setAttribute('ry',6); setTimeout(function(){hh.setAttribute('rx',5.5);hh.setAttribute('ry',4);},450); };
+        if(j.vj){ playVoice(j.vj,null,off); }
+        else { var L=j.vd.map(function(v,i){return {v:v,f:r.freqs[i]};}); playSeq(L,0,function(i){ hl(i); if(i===L.length-1) setTimeout(off,900); }); }
+      };
       hd.appendChild(b); c.appendChild(hd);
       var ds=document.createElement('div'); ds.className='desc'; ds.textContent=j.d; c.appendChild(ds);
       c.appendChild(r.svg); list.appendChild(c);
