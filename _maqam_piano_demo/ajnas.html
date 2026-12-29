@@ -57,7 +57,7 @@ var GROUPS=[
  {t:'گروه اول',s:'اجناس ربع‌پرده‌ای',items:[
    {n:'راست',vd:['rast/d01','rast/d02','rast/d03','rast/d04'],vj:'rast/jins_rast',c:'#1565c0',tonic:C4,tn:'دو',notes:['دو','ر','می‌نیم‌بمل','فا'],iv:['1','3⁄4','3⁄4'],d:'پایهٔ مقام راست؛ درجهٔ سوم آن ربع‌پرده (میکوک) است.'},
    {n:'بیات',vd:['bayati/d01','bayati/d02','bayati/d03','bayati/d04'],vj:'bayati/jins_bayati',c:'#2e7d32',tonic:D4,tn:'ر',notes:['ر','می‌نیم‌بمل','فا','سل'],iv:['3⁄4','3⁄4','1'],d:'پرکاربردترین جنس در تلاوت؛ درجهٔ دوم آن ربع‌پرده است.'},
-   {n:'سه گاه',vd:['segah/d01','segah/d02','segah/d03','segah/d04'],vj:'segah/jins_segah',c:'#6a1b9a',tonic:Ehb,tn:'می‌نیم‌بمل',notes:['می‌نیم‌بمل','فا','سل','لا'],iv:['3⁄4','1','1'],d:'از خودِ نُت ربع‌پرده شروع می‌شود. درجهٔ چهارم آن (پس از سل) سه حالت دارد — حالت را انتخاب کنید:',variants:[{k:'فوق تام',note:'لا',iv:'1',vd:'segah/d04'},{k:'عراق',note:'لا‌نیم‌بمل',iv:'3⁄4',vd:null,synth:214.3},{k:'عزام',note:'لا‌بمل',iv:'1⁄2',vd:'nahawand/d06'}]},
+   {n:'سه گاه',vd:['segah/d01','segah/d02','segah/d03','segah/d04'],vj:null,c:'#6a1b9a',tonic:Ehb,tn:'می‌نیم‌بمل',notes:['می‌نیم‌بمل','فا','سل','لا'],iv:['3⁄4','1','1'],d:'از خودِ نُت ربع‌پرده شروع می‌شود. درجهٔ چهارم آن (پس از سل) سه حالت دارد — حالت را انتخاب کنید:',variants:[{k:'فوق تام',note:'لا',iv:'1',vd:'segah/d04'},{k:'عراق',note:'لا‌نیم‌بمل',iv:'3⁄4',vd:'segah/a_halfflat'},{k:'عزام',note:'لا‌بمل',iv:'1⁄2',vd:'nahawand/d06'}]},
    {n:'صبا',vd:['saba/d01','saba/d02','saba/d03','saba/d04'],vj:'saba/jins_saba',c:'#00838f',tonic:D4,tn:'ر',notes:['ر','می‌نیم‌بمل','فا','سل‌بمل'],iv:['3⁄4','3⁄4','1⁄2'],d:'مانند بیات، اما درجهٔ چهارم نیم‌پرده پایین می‌آید (سل‌بمل) — رنگ حزن‌آلود.'}
  ]},
  {t:'گروه دوم',s:'اجناس پردهای (بدون ربع‌پرده)',items:[
@@ -163,7 +163,7 @@ function renderJins(j){
           ch.onclick=function(){
             stopVoice(); chips.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');}); ch.classList.add('on');
             var L=j.notes.length-1; j.notes[L]=vr.note; j.iv[L-1]=vr.iv; j.vd[L]=vr.vd; j.sy={}; if(vr.synth) j.sy[L]=vr.synth;
-            j.vj=(vi===0)?'segah/jins_segah':null; // ضبط کامل فقط برای حالت پایه موجود است
+            j.vj=null;
             var nr=renderJins(j); c.replaceChild(nr.svg,r.svg); r.svg=nr.svg; r.freqs=nr.freqs; r.heads=nr.heads;
             ttl.innerHTML='<span style="color:'+j.c+'">جنس '+j.n+' — '+vr.k+'</span><span class="tn">پایه: '+j.tn+'</span>';
           };
