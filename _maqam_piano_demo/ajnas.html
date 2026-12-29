@@ -6,6 +6,7 @@
 <title>اجناس مقامات</title>
 <style>
   @font-face{font-family:'Vazirmatn';src:url('fonts/Vazirmatn-arabic.woff2') format('woff2'),url('fonts/Vazirmatn-latin.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+  @font-face{font-family:'Amiri';src:url('fonts/Amiri-Regular-arabic.woff2') format('woff2'),url('fonts/Amiri-Regular-latin.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
   *{box-sizing:border-box;font-family:'Vazirmatn',Tahoma,"Segoe UI",sans-serif}
   body{margin:0;background:#0f0f1a;color:#eee;min-height:100vh;display:flex;justify-content:center}
   .app{width:100%;max-width:420px;background:#16213e;min-height:100vh;padding-bottom:24px}
@@ -27,6 +28,17 @@
     .chips{display:flex;gap:6px;justify-content:center;margin:4px 0 6px;flex-wrap:wrap}
   .chip{padding:4px 12px;border-radius:14px;border:1.5px solid #c9962b;background:#fffdf5;color:#5d4a14;font-size:.78em;cursor:pointer}
   .chip.on{background:#6a1b9a;color:#fff;border-color:#6a1b9a}
+  .ex-t{font-size:.8em;font-weight:bold;color:#5d4a14;margin:12px 0 4px;display:flex;align-items:center;gap:8px}
+  .ex-t:before,.ex-t:after{content:'';flex:1;height:1px;background:#e3cf8f}
+  .ex{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px dashed #e3cf8f}
+  .ex:last-child{border-bottom:none}
+  .ex .eb{flex-shrink:0;width:34px;height:34px;border-radius:50%;border:1.5px solid #c9962b;background:#fffdf5;color:#1b5e20;font-size:.85em;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .ex .eb.on{background:#1b5e20;color:#fff}
+  .ex .ei{flex:1;min-width:0}
+  .ex .eq{font-size:.74em;color:#777;margin-bottom:2px}
+  .ex .ea{font-family:'Amiri','Scheherazade New',serif;font-size:1.15em;line-height:1.9;color:#1a1a2e}
+  .ex .etr{font-size:.76em;color:#555;line-height:1.7;margin-top:2px}
+  .ex .ed{font-size:.72em;color:#8d6e63;margin-top:2px}
   .hint{font-size:.72em;color:#888;text-align:center;margin:8px 16px}
   .about{background:#fff;color:#222;border-radius:16px;margin:12px 16px;padding:14px;font-size:.85em;line-height:1.9}
   .about b{color:#1b5e20}
@@ -55,8 +67,8 @@ var C4=261.626, D4=293.665, Bb3=233.082, Ehb=308.98;
 var SEMI={'1':2,'1⁄2':1,'11⁄2':3,'3⁄4':1.5};
 var GROUPS=[
  {t:'گروه اول',s:'اجناس ربع‌پرده‌ای',items:[
-   {n:'راست',vd:['rast/d01','rast/d02','rast/d03','rast/d04'],vj:'rast/jins_rast',c:'#1565c0',tonic:C4,tn:'دو',notes:['دو','ر','می‌نیم‌بمل','فا'],iv:['1','3⁄4','3⁄4'],d:'پایهٔ مقام راست؛ درجهٔ سوم آن ربع‌پرده (میکوک) است.'},
-   {n:'بیات',vd:['bayati/d01','bayati/d02','bayati/d03','bayati/d04'],vj:'bayati/jins_bayati',c:'#2e7d32',tonic:D4,tn:'ر',notes:['ر','می‌نیم‌بمل','فا','سل'],iv:['3⁄4','3⁄4','1'],d:'پرکاربردترین جنس در تلاوت؛ درجهٔ دوم آن ربع‌پرده است.'},
+   {n:'راست',vd:['rast/d01','rast/d02','rast/d03','rast/d04'],vj:'rast/jins_rast',c:'#1565c0',tonic:C4,tn:'دو',ex:[{q:'محمد صدیق منشاوی',t:'الزُّخرُف',n:8,a:'يُطَافُ عَلَيْهِم بِصِحَافٍ مِّن ذَهَبٍ وَأَكْوَابٍ',tr:'سینی‌هایی از طلا و جام‌هایی پیش آنان گردانیده می‌شود،',d:'قرار مقام رست',au:'manshawy/audio_t11/008.mp3'},{q:'مصطفی اسماعیل',t:'يُوسُف – الحَاقَّة',n:94,a:'قَالَتْ مَا جَزَاءُ مَنْ أَرَادَ بِأَهْلِكَ سُوءًا إِلَّا أَنْ يُسْجَنَ أَوْ عَذَابٌ أَلِيمٌ',tr:'گفت: «کیفر کسی که درباره زنت قصد بدی داشته باشد، جز زندان یا عذاب دردناک چه خواهد بود؟»',d:'نغمه راست راست (قرار راست) + زیر قرار',au:'mostafa_ismail/audio_t7/094.mp3'},{q:'شحات محمد انور',t:'الأَنعَام ٩٤–١٠٧',n:13,a:'وَلَقَدْ جِئْتُمُونَا فُرَادَىٰ كَمَا خَلَقْنَاكُمْ أَوَّلَ مَرَّةٍ',tr:'و همان گونه كه شما را نخستين بار آفريديم [اكنون نيز] تنها به سوى ما آمده‌ايد،',d:'عقد راست',au:'shahhat_anwar/audio_t2/013.mp3'}],notes:['دو','ر','می‌نیم‌بمل','فا'],iv:['1','3⁄4','3⁄4'],d:'پایهٔ مقام راست؛ درجهٔ سوم آن ربع‌پرده (میکوک) است.'},
+   {n:'بیات',vd:['bayati/d01','bayati/d02','bayati/d03','bayati/d04'],vj:'bayati/jins_bayati',c:'#2e7d32',tonic:D4,tn:'ر',ex:[{q:'محمد صدیق منشاوی',t:'مَريَم ١–٣٦',n:9,a:'قَالَ كَذَلِكَ قَالَ رَبُّكَ هُوَ عَلَيَّ هَيِّنٌ وَ قَدْ خَلَقْتُكَ مِنْ قَبْلُ وَ لَمْ تَكُ شَيْئاً ﴿٩﴾',tr:'[فرشته] گفت: «[فرمان] چنین است. پروردگار تو گفته که این [کار] بر من آسان است، و تو را در حالی که چیزی نبودی قبلاً آفریده‌ام.»',d:'جنس بیات',au:'manshawy/audio_t3/09.mp3'},{q:'مصطفی اسماعیل',t:'القَصَص – العَلَق – القَدر',n:3,a:'وَنُرِيدُ أَن نَّمُنَّ عَلَى الَّذِينَ اسْتُضْعِفُوا فِي الْأَرْضِ وَنَجْعَلَهُمْ أَئِمَّةً',tr:'و خواستیم بر کسانی که در آن سرزمین فرودست شده بودند منّت نهیم و آنان را پیشوایان [مردم] گردانیم',d:'بیات',au:'mostafa_ismail/audio_t12/003.mp3'},{q:'شحات محمد انور',t:'الأَنعَام ٩٤–١٠٧',n:3,a:'وَلَقَدْ جِئْتُمُونَا فُرَادَىٰ كَمَا خَلَقْنَاكُمْ أَوَّلَ مَرَّةٍ',tr:'و همان گونه كه شما را نخستين بار آفريديم [اكنون نيز] تنها به سوى ما آمده‌ايد،',d:'جنس بیات از درجه ۴ با فرود در قرار',au:'shahhat_anwar/audio_t2/003.mp3'}],notes:['ر','می‌نیم‌بمل','فا','سل'],iv:['3⁄4','3⁄4','1'],d:'پرکاربردترین جنس در تلاوت؛ درجهٔ دوم آن ربع‌پرده است.'},
    {n:'سه گاه',vd:['segah/d01','segah/d02','segah/d03','segah/d04'],vj:null,c:'#6a1b9a',tonic:Ehb,tn:'می‌نیم‌بمل',notes:['می‌نیم‌بمل','فا','سل','لا'],iv:['3⁄4','1','1'],d:'از خودِ نُت ربع‌پرده شروع می‌شود. درجهٔ چهارم آن (پس از سل) سه حالت دارد — حالت را انتخاب کنید:',variants:[{k:'فوق تام',note:'لا',iv:'1',vd:'segah/d04'},{k:'عراق',note:'لا‌نیم‌بمل',iv:'3⁄4',vd:'segah/a_halfflat'},{k:'عزام',note:'لا‌بمل',iv:'1⁄2',vd:'nahawand/d06'}]},
    {n:'صبا',vd:['saba/d01','saba/d02','saba/d03','saba/d04'],vj:'saba/jins_saba',c:'#00838f',tonic:D4,tn:'ر',notes:['ر','می‌نیم‌بمل','فا','سل‌بمل'],iv:['3⁄4','3⁄4','1⁄2'],d:'مانند بیات، اما درجهٔ چهارم نیم‌پرده پایین می‌آید (سل‌بمل) — رنگ حزن‌آلود.'}
  ]},
@@ -87,6 +99,7 @@ function playVoice(rel,fallbackFreq,onend){
   return au;
 }
 function playSeq(list,i,hl){ if(i>=list.length) return; if(hl) hl(i); playVoice(list[i].v,list[i].f,function(){ playSeq(list,i+1,hl); }); }
+var EX_BASE=(location.protocol==='file:')?'../qaris/':'https://archive.org/download/naye-quran-audio/qaris/';
 function fa(n){ return String(n).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d];}); }
 function ivLabel(s){ return s==='1'?'۱':(s==='11⁄2'?'۱1⁄2':s); }
 var ns='http://www.w3.org/2000/svg';
@@ -184,7 +197,25 @@ function renderJins(j){
       };
       hd.appendChild(b); c.appendChild(hd);
       var ds=document.createElement('div'); ds.className='desc'; ds.textContent=j.d; c.appendChild(ds); if(chips) c.appendChild(chips);
-      c.appendChild(r.svg); list.appendChild(c);
+      c.appendChild(r.svg);
+      if(j.ex&&j.ex.length){
+        var et=document.createElement('div'); et.className='ex-t'; et.textContent='نمونه'+'\u200c'+'ها از تلاوت اساتید'; c.appendChild(et);
+        j.ex.forEach(function(e){
+          var row=document.createElement('div'); row.className='ex';
+          var eb=document.createElement('button'); eb.className='eb'; eb.innerHTML='&#9654;';
+          eb.onclick=function(){
+            if(eb.classList.contains('on')){ stopVoice(); eb.classList.remove('on'); eb.innerHTML='&#9654;'; return; }
+            document.querySelectorAll('.eb.on,.pbtn.on').forEach(function(x){x.classList.remove('on');x.innerHTML='&#9654;';});
+            stopVoice(); var au=new Audio(EX_BASE+e.au); curAu=au; eb.classList.add('on'); eb.innerHTML='&#10074;&#10074;';
+            var off=function(){ eb.classList.remove('on'); eb.innerHTML='&#9654;'; }; au.onended=off; au.onerror=off; au.onpause=off;
+            var pr=au.play(); if(pr&&pr.catch) pr.catch(off);
+          };
+          var ei=document.createElement('div'); ei.className='ei';
+          ei.innerHTML='<div class="eq">'+e.q+' — '+e.t+' — فراز '+fa(e.n)+'</div><div class="ea">'+e.a+'</div><div class="etr">'+e.tr+'</div>'+(e.d?'<div class="ed">'+e.d+'</div>':'');
+          row.appendChild(eb); row.appendChild(ei); c.appendChild(row);
+        });
+      }
+      list.appendChild(c);
     });
   });
 })();
