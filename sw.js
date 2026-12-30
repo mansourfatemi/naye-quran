@@ -1,4 +1,4 @@
-﻿const CACHE='mt-mq-v20261229161500';
+const CACHE='mt-mq-v20261230151419';
 
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./avatar_manshawy.jpg','./avatar_mostafa_ismail.jpg','./avatar_hashemi.jpg','./avatar_shahhat_anwar.jpg','./creator.jpg','./tazhib/shamsa.png','./tazhib/cardframe.png','./tazhib/pageframe.png','./tazhib/div_R6_y.png','./tazhib/div_R6_yd.png'];
 
